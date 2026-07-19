@@ -75,12 +75,28 @@
 			decoration
 		}
 
+		itemDef
+		{
+			name				"active_dog_spawns_text"
+			type				ITEM_TYPE_TEXT
+			rect 				0 0 0 0			
+			forecolor			1 1 1 1
+			textscale			TEXTSIZE_DEFAULT
+			textstyle			ITEM_TEXTSTYLE_SHADOWED
+			textfont			UI_FONT_NORMAL
+			textalign			ITEM_ALIGN_TOP_LEFT
+			exp 				text(locString("MOD_ACTIVE_DOG_SPAWNS") + dvarString("st_hud_active_dog_spawns"))	
+			exp 				rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_enemy_counter_on) ) * HUD_OFFSET )
+			visible				when(dvarInt(st_hud_active_dog_spawns_counter_on) > 0)
+			decoration
+		}
+
 		itemDef 
 		{
 			name				"sph_text"
 			type				ITEM_TYPE_TEXT
 			rect 				0 0 0 0		
-			exp					rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_enemy_counter_on) ) * HUD_OFFSET )
+			exp					rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_enemy_counter_on) ) * HUD_OFFSET + (dvarInt(st_hud_active_dog_spawns_counter_on)) * HUD_OFFSET )
 			exp 				text(locString("MOD_SPH") + dvarString("st_hud_sph"))		//multiple exp's (expressions?) can be defined for different functions
 			forecolor			1 1 1 1
 			textscale			TEXTSIZE_DEFAULT
@@ -96,7 +112,7 @@
 			name				"kills_text"
 			type				ITEM_TYPE_TEXT
 			rect 				0 0 0 0		
-			exp					rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_enemy_counter_on)) * HUD_OFFSET + (dvarInt(st_hud_sph_on)) * HUD_OFFSET )
+			exp					rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_enemy_counter_on)) * HUD_OFFSET + (dvarInt(st_hud_active_dog_spawns_counter_on)) * HUD_OFFSET + (dvarInt(st_hud_sph_on)) * HUD_OFFSET )
 			exp 				text(locString("MOD_KILLS_PER_SHOT") + dvarString("st_hud_kills_per_shot"))		//multiple exp's (expressions?) can be defined for different functions
 			forecolor			1 1 1 1
 			textscale			TEXTSIZE_DEFAULT

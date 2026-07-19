@@ -1,9 +1,8 @@
-// MENU
-menufile,ui/options_game_pc.menu
+// MENUS
+menufile,ui/options_graphics_defaults.menu
 menufile,ui/hud_practice.menu
 menufile,ui/hud_zombie.menu
 menufile,ui/hud_zombie.txt
 
 // STRINGS
 localize,mod
-localize,reimagined
