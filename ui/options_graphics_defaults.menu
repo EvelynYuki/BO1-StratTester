@@ -328,15 +328,19 @@
 		#define	CHOICE_CAPTION_TEXT_COLOR_NO_HL	CHOICE_TEXTCOLOR
 		#define	CHOICE_CAPTION_TEXT_COLOR_HL	0 0 0 1
 
-		FRAME_CHOICE_DVARYESNO_VIS( 21, "@MENU_MATURE_CAPS", cg_mature, ;, 1 )
+		FRAME_CHOICE_SECTION_TITLE( 21, "@MOD_CAMPAIGN" )
 
-		FRAME_CHOICE_BUTTON_VIS( 23, "@MOD_HUD_OPTIONS", setdvar ui_options_game_popup "hud_options"; open mature_content_pc_disable_warning, 1 )
-		FRAME_CHOICE_BUTTON_VIS( 24, "@MOD_ROUND_OPTIONS", setdvar ui_options_game_popup "round_options"; open mature_content_pc_disable_warning, 1 )		
-		FRAME_CHOICE_BUTTON_VIS( 25, "@MOD_BOX_LOCATION_OPTIONS", setdvar ui_options_game_popup "initial_box_locations"; open mature_content_pc_disable_warning, 1)	
-		FRAME_CHOICE_BUTTON_VIS( 26, "@MOD_PERK_DROP_OPTIONS", setdvar ui_options_game_popup "perk_drop_options"; open mature_content_pc_disable_warning, 1)	
-		FRAME_CHOICE_BUTTON_VIS( 27, "@MOD_GAME_OPTIONS", setdvar ui_options_game_popup "game_options"; open mature_content_pc_disable_warning, 1)	
-		FRAME_CHOICE_BUTTON_VIS( 28, "@MOD_WEAPON_OPTIONS", setdvar ui_options_game_popup "weapon_options"; open mature_content_pc_disable_warning, 1)	
-		FRAME_CHOICE_BUTTON_VIS( 29, "@MOD_MAP_OPTIONS", setdvar ui_options_game_popup "map_options"; open mature_content_pc_disable_warning, 1)
+		FRAME_CHOICE_SECTION_TITLE( 23, "@MOD_DEAD_OPS_ARCADE" )
+
+		FRAME_CHOICE_SECTION_TITLE( 25, "@MOD_ZOMBIES" )
+
+		FRAME_CHOICE_BUTTON_VIS( 26, "@MOD_HUD_OPTIONS", setdvar ui_options_game_popup "hud_options"; open mature_content_pc_disable_warning, 1 )
+		FRAME_CHOICE_BUTTON_VIS( 27, "@MOD_ROUND_OPTIONS", setdvar ui_options_game_popup "round_options"; open mature_content_pc_disable_warning, 1 )		
+		FRAME_CHOICE_BUTTON_VIS( 28, "@MOD_BOX_LOCATION_OPTIONS", setdvar ui_options_game_popup "initial_box_locations"; open mature_content_pc_disable_warning, 1)	
+		FRAME_CHOICE_BUTTON_VIS( 29, "@MOD_PERK_DROP_OPTIONS", setdvar ui_options_game_popup "perk_drop_options"; open mature_content_pc_disable_warning, 1)	
+		FRAME_CHOICE_BUTTON_VIS( 30, "@MOD_GAME_OPTIONS", setdvar ui_options_game_popup "game_options"; open mature_content_pc_disable_warning, 1)	
+		FRAME_CHOICE_BUTTON_VIS( 31, "@MOD_WEAPON_OPTIONS", setdvar ui_options_game_popup "weapon_options"; open mature_content_pc_disable_warning, 1)	
+		FRAME_CHOICE_BUTTON_VIS( 32, "@MOD_MAP_OPTIONS", setdvar ui_options_game_popup "map_options"; open mature_content_pc_disable_warning, 1)
 	}
 	
 #undef	CHOICE_TEXT_COLOR_NO_HL
