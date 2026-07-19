@@ -1,3 +1,0 @@
-strattester_init()
-{
-}
