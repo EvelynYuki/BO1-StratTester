@@ -4,6 +4,9 @@
 *.ff
 *.log
 
+parsed/
+gsc-tool.exe
+
 missingasset.csv
 weapons/sp/desktop.ini
 .vscode/

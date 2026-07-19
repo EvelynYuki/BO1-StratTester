@@ -6,8 +6,7 @@
 #include scripts\sp\zom\_st_utility;
 #include scripts\sp\zom\_st_hud;
 
-// TODO: use gsc-tool to preprocess this:
-// #define ST_VERSION 2.5
+#define ST_VERSION "2.5"
 
 /*
 	Entry point for the mod, initial setup takes place here.
@@ -51,7 +50,7 @@ hook_functions()
 init_dvars()
 {
 	SetDvar( "sv_cheats", "1" );
-	SetDvar( "st_version", "2.5" );
+	SetDvar( "st_version", ST_VERSION );
 
 	// this is removed in the _zombiemode::init_dvars hook
 	init_dvar( "magic_chest_movable", "1", true );
