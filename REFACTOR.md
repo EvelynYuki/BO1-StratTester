@@ -6,11 +6,72 @@
     - [x] Link the mod and create `mod.iwd` with all scripts and locstrings.
     - [x] Copy the compiled mod to the Plutonium `mods` folder.
 - [ ] Start from zero and remake the mod using Plutonium's modding features.
+    - [x] HUD Options
+        - [x] Game Timer
+        - [x] Round Timer
+        - [x] Zombie Counter
+        - [x] Seconds Per Horde (account for bleedouts in this)
+        - [x] Sprint Meter
+        - [x] Zones & Health
+    - [ ] Round Options
+        - [ ] Round Number
+        - [ ] Start Delay
+        - [ ] Zombies Per Horde
+        - [ ] Insta Kill Round
+        - [ ] Special Round Frequency
+        - [ ] Finish The Round
+    - [ ] Box Options
+        - [x] Box Can Move
+        - [ ] Perfect Trades
+        - [ ] Current Location
+    - [ ] Perks & Drops
+        - [ ] Set Perks
+            - [ ] Retain perks on down
+        - [ ] Powerups
+        - [ ] Carpenters
+        - [ ] Fire Sales
+        - [ ] Death Machines
+    - [ ] Game Options
+        - [x] Mule Kick
+        - [ ] Power
+        - [ ] Open Doors
+        - [ ] Open Windows
+        - [ ] Fixed Backspeed
+        - [ ] Infinite Ammo (use player_sustainAmmo instead)
+    - [ ] Weapon Options
+        - [ ] Give Weapons
+        - [ ] Give Melee Weapon
+        - [ ] Give Claymores
+        - [ ] Give Tacticals
+        - [ ] Use Config Weapons
+        - [ ] Weapon Preset
+    - [ ] Map Specific Options
+        - [x] Active Dog Spawns (Der Riese)
+        - [ ] Kills Per Shot (Moon, Der Riese, Nacht, Shi No Numa, Ascension, Kino Der Toten)
+        - [ ] Disable George (Call of The Dead)
+        - [ ] Excavators (Moon)
+        - [ ] Disable Astronaut (Moon)
+        - [ ] Disable Novas (Kino Der Toten, "FIVE", Moon)
+        - [ ] Disable Special Zombies (Shangri-La)
+        - [ ] Inactive Windows ("FIVE")
 - [ ] Split localized strings into multiple files for better readability.
-- [ ] Implement Dead Ops Arcade support.
-- [ ] Add Campaign support by allowing to skip to certain points of a mission.
 
 Stuff that can happen in later prs:
+- [ ] Add Dead Ops Arcade support.
+    - [ ] Round Options
+        - [ ] Round Number
+        - [ ] Persistent Boss Rounds
+        - [ ] Challenge Round
+    - [ ] Arena Options
+        - [ ] Arena
+        - [ ] Arena Stage
+        - [ ] Spawn Poles
+    - [ ] Equipment
+        - [ ] Fate
+        - [ ] Lives
+        - [ ] Nukes
+        - [ ] Boosts
+- [ ] Add Campaign support by allowing to skip to certain points of a mission.
 - [ ] Remove weapon presets system, create menu that allows players to select which weapons they want given.
 - [ ] Remove perks option and replace with a menu that allows players to select which perks they want given.
 - [ ] Remove "Open Doors" option and replace with a menu that allows players to select which doors they want opened.
