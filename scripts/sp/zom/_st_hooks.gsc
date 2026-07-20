@@ -22,7 +22,6 @@ replace_func_safe( script_name, func_name, hook, priority )
 /*
     Disables the replacement of a replaced function once.
     Usecase would be making a quick change in the top of a function and then letting it continue as normal.
-    self is just in case, can be undefined though.
 */
 invoke_replaced_func( script_name, func_name, args )
 {

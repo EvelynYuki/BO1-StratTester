@@ -69,9 +69,9 @@
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_TOP_LEFT
-			exp 				text(locString("MOD_ENEMIES_REMAINING") + dvarString("st_hud_enemy_counter_value"))	
+			exp 				text(locString("MOD_ZOMBIES_LEFT") + dvarString("st_hud_zombie_counter_value"))	
 			exp 				rect Y(dvarInt(st_hud_command_print_offset) * 50)
-			visible				when(dvarInt(st_hud_enemy_counter_on) > 0)
+			visible				when(dvarInt(st_hud_zombie_counter) > 0)
 			decoration
 		}
 
@@ -85,8 +85,8 @@
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_TOP_LEFT
-			exp 				text(locString("MOD_ACTIVE_DOG_SPAWNS") + dvarString("st_hud_active_dog_spawns"))	
-			exp 				rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_enemy_counter_on) ) * HUD_OFFSET )
+			exp 				text(locString("MOD_ACTIVE_DOG_SPAWNS") + dvarString("st_hud_active_dog_spawns_value"))	
+			exp 				rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_zombie_counter) ) * HUD_OFFSET )
 			visible				when(dvarInt(st_hud_active_dog_spawns_counter_on) > 0)
 			decoration
 		}
@@ -96,7 +96,7 @@
 			name				"sph_text"
 			type				ITEM_TYPE_TEXT
 			rect 				0 0 0 0		
-			exp					rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_enemy_counter_on) ) * HUD_OFFSET + (dvarInt(st_hud_active_dog_spawns_counter_on)) * HUD_OFFSET )
+			exp					rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_zombie_counter) ) * HUD_OFFSET + (dvarInt(st_hud_active_dog_spawns_counter_on)) * HUD_OFFSET )
 			exp 				text(locString("MOD_SPH") + dvarString("st_hud_sph"))		//multiple exp's (expressions?) can be defined for different functions
 			forecolor			1 1 1 1
 			textscale			TEXTSIZE_DEFAULT
@@ -112,7 +112,7 @@
 			name				"kills_text"
 			type				ITEM_TYPE_TEXT
 			rect 				0 0 0 0		
-			exp					rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_enemy_counter_on)) * HUD_OFFSET + (dvarInt(st_hud_active_dog_spawns_counter_on)) * HUD_OFFSET + (dvarInt(st_hud_sph_on)) * HUD_OFFSET )
+			exp					rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_zombie_counter)) * HUD_OFFSET + (dvarInt(st_hud_active_dog_spawns_counter_on)) * HUD_OFFSET + (dvarInt(st_hud_sph_on)) * HUD_OFFSET )
 			exp 				text(locString("MOD_KILLS_PER_SHOT") + dvarString("st_hud_kills_per_shot"))		//multiple exp's (expressions?) can be defined for different functions
 			forecolor			1 1 1 1
 			textscale			TEXTSIZE_DEFAULT
@@ -128,7 +128,7 @@
 	{
 		name "sprintMeter"
 		fullScreen MENU_FALSE
-		visible when(dvarInt(st_hud_drawsprint) > 0)
+		visible when(dvarInt(st_hud_sprint_meter) > 0)
 		rect 0 0 40 10 HORIZONTAL_ALIGN_CENTER VERTICAL_ALIGN_CENTER
 
 		itemDef 
@@ -144,7 +144,7 @@
 			decoration
 			exp rect W(62 * (dvarInt("has_longersprint") + 1))
 			exp rect X(-62 * (dvarInt("has_longersprint") + 1) / 2)
-			exp rect Y(30 + ((dvarInt(st_hud_drawsprint) - 1) * 135))
+			exp rect Y(30 + ((dvarInt(st_hud_sprint_meter) - 1) * 135))
 		}
 
 		itemDef 
@@ -158,7 +158,7 @@
 			ownerdraw CG_PLAYER_SPRINT_METER
 			decoration
 			exp rect X(-60 * (dvarInt("has_longersprint") + 1) / 2)
-			exp rect Y(30 + ((dvarInt(st_hud_drawsprint) - 1) * 135) + 1)
+			exp rect Y(30 + ((dvarInt(st_hud_sprint_meter) - 1) * 135) + 1)
 		}
 	}
 
@@ -195,8 +195,8 @@
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_TOP_RIGHT
-			exp 				text(locString("MOD_GAME_TIME") + dvarString("hud_total_time"))
-			visible				when(dvarInt(st_hud_total_timer_on) > 0 )
+			exp 				text(locString("MOD_GAME_TIME") + dvarString("st_hud_game_timer_value"))
+			visible				when(dvarInt(st_game_timer) > 0 )
 			decoration
 		}
 
@@ -204,15 +204,15 @@
 		{
 			name		"round_timer"
 			rect 		0 0 0 0
-			exp			rect Y(2 + (dvarInt("cg_drawFPS") * 18) + (dvarInt("cg_drawFPS") * dvarInt("onlinegame") * 9) + (dvarInt("st_hud_total_timer_on") * HUD_OFFSET) + 25 + dvarInt("cg_drawreset") * 35)
+			exp			rect Y(2 + (dvarInt("cg_drawFPS") * 18) + (dvarInt("cg_drawFPS") * dvarInt("onlinegame") * 9) + (dvarInt("st_game_timer") * HUD_OFFSET) + 25 + dvarInt("cg_drawreset") * 35)
 			forecolor 	1 1 1 1
 			type 		ITEM_TYPE_TEXT
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
 			textscale 	TEXTSIZE_DEFAULT
 			textfont	UI_FONT_NORMAL
 			textalign	ITEM_ALIGN_TOP_RIGHT
-			exp			text(locString("MOD_ROUND_TIME") + dvarString("hud_round_time"))
-			visible 	when(dvarInt(st_hud_round_timer_on) > 0)	
+			exp			text(locString("MOD_ROUND_TIME") + dvarString("st_hud_round_timer_value"))
+			visible 	when(dvarInt(st_round_timer) > 0)	
 			decoration
 		}
 	}
@@ -235,7 +235,7 @@
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_LEFT
-			exp					text(locString(toUpper(dvarString("st_hud_zone_name"))))
+			exp					text(toUpper(dvarString("st_hud_zone_name")))
 			visible				1
 			decoration
 
@@ -253,7 +253,7 @@
 		}
 	}
 
-	#define HEALTH_BAR_W	111
+	#define HEALTH_BAR_W	110
 	#define HEALTH_BAR_H	5
 	#define HEALTH_VALUE_X	(HEALTH_BAR_W + 5.5)
 	#define HEALTH_VALUE_Y	(HEALTH_Y + 10.2)

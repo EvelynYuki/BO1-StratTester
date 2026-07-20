@@ -2,24 +2,27 @@
 #include common_scripts\utility;
 #include maps\_zombiemode_utility;
 
+#include scripts\sp\zom\_st_hud;
 #include scripts\sp\zom\_st_hooks;
 #include scripts\sp\zom\_st_utility;
-#include scripts\sp\zom\_st_hud;
 
 #define ST_VERSION "2.5"
+#define DEBUG 1
 
 /*
 	Entry point for the mod, initial setup takes place here.
 */
 init()
 {
-	init_dvars();
-	hook_functions();
-
-	level thread init_client_dvars();
-	level thread on_player_connect();
-
 	registerClientSys( "client_systems" );
+
+	init_dvars();
+	init_hooks();
+	init_hud();
+
+	level thread on_player_connect();
+	level thread init_client_dvars();
+	level thread player_hud_init();
 }
 
 on_player_connect()
@@ -38,13 +41,14 @@ on_player_spawned()
 	for ( ;; )
 	{
 		self waittill( "spawned_player" );
-		self thread init_player_hud();
+		level notify( "st_spawned_player", self );
 	}
 }
 
-hook_functions()
+init_hooks()
 {
 	// _zombiemode.gsc
+
 }
 
 init_dvars()
@@ -57,13 +61,13 @@ init_dvars()
 
 	// hud
 	init_dvar( "st_hud_command_print_offset", 0 );
-    init_dvar( "st_hud_total_timer_on", "1" );
-    init_dvar( "st_hud_round_timer_on", "1" );
-    init_dvar( "st_hud_enemy_counter_on", "0" );
+    init_dvar( "st_game_timer", "1" );
+    init_dvar( "st_round_timer", "1" );
+    init_dvar( "st_hud_zombie_counter", "0" );
     init_dvar( "st_hud_sph_on", "0" );
     init_dvar( "st_hud_kills_per_shot_on", "0" );
     init_dvar( "st_hud_zone_health_bar", "none" );
-    init_dvar( "st_hud_drawsprint", "0" );
+    init_dvar( "st_hud_sprint_meter", "0" );
 }
 
 init_client_dvars()
@@ -73,11 +77,13 @@ init_client_dvars()
     players = get_players();
     for ( i = 0; i < players.size; i++ )
     {
-        players[i] init_client_dvar( "st_hud_enemy_counter_value", 		"0" );
-        players[i] init_client_dvar( "st_hud_sph", 						"0" );
-        players[i] init_client_dvar( "st_hud_kills_per_shot", 			"0" );
-        players[i] init_client_dvar( "st_hud_zone_name", 				"" );
-        players[i] init_client_dvar( "st_hud_health_bar_value", 		"100" );
-        players[i] init_client_dvar( "st_hud_health_bar_width", 		"100" );
+        players[i] init_client_dvar( "st_hud_game_timer_value", 			"0:00" );
+        players[i] init_client_dvar( "st_hud_round_timer_value", 			"0:00" );
+        players[i] init_client_dvar( "st_hud_zombie_counter_value", 		"0" );
+        players[i] init_client_dvar( "st_hud_sph", 							"0" );
+        players[i] init_client_dvar( "st_hud_kills_per_shot", 				"0" );
+        players[i] init_client_dvar( "st_hud_zone_name", 					"" );
+        players[i] init_client_dvar( "st_hud_health_bar_value", 			"100" );
+        players[i] init_client_dvar( "st_hud_health_bar_width", 			"100" );
     }
 }

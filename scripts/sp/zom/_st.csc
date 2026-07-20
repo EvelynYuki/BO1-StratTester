@@ -31,11 +31,8 @@ client_systems_message_handler( clientnum, state, oldState )
 	}
 }
 
-// MUST MATCH MENU FILE DEFINES
 hud_message_handler( clientnum, state )
 {
-	printf( "Received state \"" + state + "\" from client " + clientnum );
-
 	menu_name = "";
 	item_name = "";
 	fade_type = "";

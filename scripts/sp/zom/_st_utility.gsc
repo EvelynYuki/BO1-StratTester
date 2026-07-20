@@ -2,9 +2,6 @@
 #include common_scripts\utility;
 #include maps\_zombiemode_utility;
 
-/*
-	Formatter for raw seconds, useful for the timers.
-*/
 format_seconds( seconds )
 {
 	hours = Int( seconds / 3600 );
@@ -59,5 +56,38 @@ init_client_dvar( name, value )
     else
 	{
 		self SetClientDvar( name, GetDvar( name ) );
+	}
+}
+
+set_timer( timer_dvar, seconds )
+{
+	players = get_players();
+
+	for ( i = 0; i < players.size; i++ )
+	{
+		players[i] SetClientDvar( timer_dvar, format_seconds( seconds ) );
+	}
+}
+
+/*
+	Sends a message to clientscripts, see _st.csc for how this is handled on the client's end.
+	Format is <name>:<message>.
+*/
+send_message_to_csc( name, message )
+{
+	csc_message = name + ":" + message;
+
+	if( IsDefined( self ) && IsPlayer( self ) )
+	{
+		SetClientSysState( "client_systems", csc_message, self );
+	}
+	else
+	{
+		players = get_players();
+
+		for ( i = 0; i < players.size; i++ )
+		{
+			SetClientSysState( "client_systems", csc_message, players[i] );
+		}
 	}
 }

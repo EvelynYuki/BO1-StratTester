@@ -16,6 +16,6 @@ Stuff that can happen in later prs:
 - [ ] Remove "Open Doors" option and replace with a menu that allows players to select which doors they want opened.
 
 ## Compiling
-1. Place [`gsc-tool.exe`](https://github.com/xensik/gsc-tool) next to `mod.csv`
+1. Place [`gsc-tool.exe`](https://github.com/xensik/gsc-tool) in the root of the project, right next to the `mod.csv` file.
 2. Run `compile.py` as admin (or run VS Code as admin and run it from there), it needs elevated permissions due to how game_mod's launcher works.
 3. Files will automatically get moved to `%LocalAppData%\Plutonium\storage\t5\mods\Strat Tester` for convenience.

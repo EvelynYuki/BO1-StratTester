@@ -4,15 +4,118 @@
 
 #include scripts\sp\zom\_st_utility;
 
-init_player_hud()
+init_hud()
 {
-	self thread zone_hud();
+	level._st_hud = [];
+
+	// campaign
+	
+	// dead ops arcade
+	
+	// zombies
+	level._st_hud[ level._st_hud.size ] = ::seconds_per_horde;
+	level._st_hud[ level._st_hud.size ] = ::active_dog_spawns;
+	level._st_hud[ level._st_hud.size ] = ::zombie_counter;
+	level._st_hud[ level._st_hud.size ] = ::current_zone;
+	level._st_hud[ level._st_hud.size ] = ::health_bar;
+
+	level._st_round_over = false;
+
+	level thread round_start_watcher();
+	level thread round_end_watcher();
+	level thread game_timer();
+	level thread round_timer();
 }
 
-/*
-	Shows the current zone volume that the player is standing in.
-*/
-zone_hud()
+player_hud_init()
+{
+	for ( ;; )
+	{
+		level waittill( "st_spawned_player", player );
+
+		if ( IsDefined( player.st_init ) )
+		{
+			return;
+		}
+
+		for ( i = 0; i < level._st_hud.size; i++ )
+		{
+			player thread [[ level._st_hud[i] ]]();
+		}
+	}
+}
+
+round_start_watcher()
+{
+	for ( ;; )
+	{
+		level waittill( "start_of_round" );
+		level._st_round_over = false;
+	}
+}
+
+round_end_watcher()
+{
+	for ( ;; )
+	{
+		level waittill( "end_of_round" );
+		level._st_round_over = true;
+	}
+}
+
+game_timer()
+{
+	level endon( "end_game" );
+	level waittill( "fade_introblack" );
+
+	start_time = Int( GetTime() / 1000 );
+
+	while ( true )
+	{
+		wait_network_frame();
+		total_time = Int( GetTime() / 1000 ) - start_time;
+		set_timer( "st_hud_game_timer_value", total_time );
+	}
+}
+
+round_timer()
+{
+	level endon( "end_game" );
+	level waittill( "fade_introblack" );
+
+	while ( true )
+	{
+		level waittill( "start_of_round" );
+
+		start_time = Int( GetTime() / 1000 );
+
+		while ( !is_true( level._st_round_over ) )
+		{
+			wait_network_frame();
+			round_time = Int( GetTime() / 1000 ) - start_time;
+			set_timer( "st_hud_round_timer_value", round_time );
+		}
+	}
+}
+
+health_bar()
+{
+	self endon( "death" );
+	self endon( "disconnect" );
+
+	max_width = 110;
+
+	while ( true )
+	{
+		wait_network_frame();
+		
+		health_ratio = self.health / self.maxhealth;
+		self SetClientDvar( "st_hud_health_bar_value", self.health );
+		self SetClientDvar( "st_hud_health_bar_width", max_width * health_ratio );
+	}
+}
+
+current_zone()
 {
 	self endon( "disconnect" );
 	
@@ -24,7 +127,7 @@ zone_hud()
 
 		name = get_current_zone();
 
-		if ( current_name == name )
+		if ( !IsDefined( name ) || current_name == name )
 		{
 			continue;
 		}
@@ -38,15 +141,32 @@ zone_hud()
 	}
 }
 
-// self = timer
-set_time( seconds )
+zombie_counter()
 {
-	players = get_players();
+	self endon( "disconnect" );
+	
+	prev_zombies = 0;
+	zombies = 0;
 
-	for ( i = 0; i < players.size; i++ )
+	while ( true )
 	{
-		players[i] SetClientDvar( self, format_seconds( seconds ) );
+		wait_network_frame();
+
+		zombies = level.zombie_total + get_enemy_count();
+		if ( prev_zombies == zombies )
+		{
+			continue;
+		}
+
+		prev_zombies = zombies;
+		self SetClientDvar( "st_hud_zombie_counter_value", zombies );
 	}
+}
+
+// TODO: account for respawners, those should not be counted towards sph
+seconds_per_horde()
+{
+	
 }
 
 /*
@@ -105,25 +225,24 @@ get_active_dog_spawn_count()
 	return spawns;
 }
 
-/*
-	Sends messages to clientscripts for processing.
-	This is used ONLY on the zone hud for fading in and out.
-*/
-send_message_to_csc( name, message )
+active_dog_spawns()
 {
-	csc_message = name + ":" + message;
+	self endon( "disconnect" );
+	
+	prev_count = 0;
+	count = 0;
 
-	if( IsDefined( self ) && IsPlayer( self ) )
+	while ( true )
 	{
-		SetClientSysState( "client_systems", csc_message, self );
-	}
-	else
-	{
-		players = get_players();
+		wait_network_frame();
 
-		for ( i = 0; i < players.size; i++ )
+		count = get_active_dog_spawn_count();
+		if ( prev_count == count )
 		{
-			SetClientSysState( "client_systems", csc_message, players[i] );
+			continue;
 		}
+
+		prev_count = count;
+		self SetClientDvar( "st_hud_active_dog_spawns_value", count );
 	}
 }
