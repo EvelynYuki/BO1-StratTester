@@ -7,6 +7,7 @@
 init_hud()
 {
 	level._st_hud = [];
+	level._st_bleedouts = [];
 
 	// campaign
 	
@@ -50,7 +51,9 @@ round_start_watcher()
 	for ( ;; )
 	{
 		level waittill( "start_of_round" );
+		level._st_round_kills = 0;
 		level._st_round_over = false;
+		level._st_round_start_time = Int( GetTime() / 1000 );
 	}
 }
 
@@ -60,6 +63,7 @@ round_end_watcher()
 	{
 		level waittill( "end_of_round" );
 		level._st_round_over = true;
+		level._st_round_end_time = Int( GetTime() / 1000 );
 	}
 }
 
@@ -152,7 +156,7 @@ zombie_counter()
 	{
 		wait_network_frame();
 
-		zombies = level.zombie_total + get_enemy_count();
+		zombies = get_zombie_count();
 		if ( prev_zombies == zombies )
 		{
 			continue;
@@ -163,66 +167,36 @@ zombie_counter()
 	}
 }
 
-// TODO: account for respawners, those should not be counted towards sph
 seconds_per_horde()
 {
-	
-}
+	level endon( "end_game" );
 
-/*
-	Useful for Der Riese, the more dog spawns that are active, the faster a player can play.
-	Credit: FurretCanWalk
-*/
-get_active_dog_spawn_count()
-{
-	keys = GetArrayKeys( level.zones );
-	players = GetPlayers();
-	counted = [];
-	spawns = 0;
+	level._st_round_start_time = 0;
+	level._st_round_end_time = 0;
+	level._st_round_kills = 0;
 
-	for ( z = 0; z < keys.size; z++ )
+	while ( true )
 	{
-		if ( !level.zones[ keys[z] ].is_occupied )
+		wait_network_frame();
+
+		kills_this_round = level._st_round_kills; // actual kills, not distance despawners or bleedouts
+		hordes_killed = kills_this_round / 24;
+		round_time = Int( GetTime() / 1000 ) - level._st_round_start_time;
+
+		// the round is over
+		if ( is_true( level._st_round_over ) )
 		{
-			continue;
+			round_time = level._st_round_end_time - level._st_round_start_time;
 		}
 
-		akeys = GetArrayKeys( level.zones[ keys[z] ].adjacent_zones );
-
-		for ( k = 0; k < akeys.size; k++ )
+		sph = 0;
+		if ( hordes_killed > 0 )
 		{
-			// _zombiemode::round_spawning check
-			if ( !level.zones[ akeys[k] ].is_active ||
-				level.zones[ akeys[k] ].is_occupied ||
-				level.zones[ akeys[k] ].dog_locations.size <= 0 )
-			{
-				continue;
-			}
-
-			for ( i = 0; i < level.enemy_dog_locations.size; i++ )
-			{
-				if ( IsDefined( counted[i] ) )
-				{
-					continue;
-				}
-
-				// special_dog_spawn has a distance check inside of it
-				for ( p = 0; p < players.size; p++ )
-				{
-					distSquared = DistanceSquared( level.enemy_dog_locations[i].origin, players[p].origin );
-
-					if ( distSquared > ( 400 * 400 ) && distSquared < ( 1000 * 1000 ) )
-					{
-						counted[i] = true;
-						spawns++;
-						break;
-					}
-				}
-			}
+			sph = Int( round_time / hordes_killed * 100 ) / 100;
 		}
+
+		self SetClientDvar( "st_hud_sph_value", sph );
 	}
-
-	return spawns;
 }
 
 active_dog_spawns()

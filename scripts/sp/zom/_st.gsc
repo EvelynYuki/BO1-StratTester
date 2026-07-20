@@ -47,8 +47,9 @@ on_player_spawned()
 
 init_hooks()
 {
-	// _zombiemode.gsc
+	replace_func_safe( "maps/_zombiemode", "round_spawn_failsafe", scripts\sp\zom\hooks\_st_zombiemode::round_spawn_failsafe_hook, -1 ); // sph hud
 
+	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\zom\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 ); // sph hud
 }
 
 init_dvars()
@@ -64,7 +65,7 @@ init_dvars()
     init_dvar( "st_game_timer", "1" );
     init_dvar( "st_round_timer", "1" );
     init_dvar( "st_hud_zombie_counter", "0" );
-    init_dvar( "st_hud_sph_on", "0" );
+    init_dvar( "st_hud_sph", "0" );
     init_dvar( "st_hud_kills_per_shot_on", "0" );
     init_dvar( "st_hud_zone_health_bar", "none" );
     init_dvar( "st_hud_sprint_meter", "0" );
@@ -80,7 +81,7 @@ init_client_dvars()
         players[i] init_client_dvar( "st_hud_game_timer_value", 			"0:00" );
         players[i] init_client_dvar( "st_hud_round_timer_value", 			"0:00" );
         players[i] init_client_dvar( "st_hud_zombie_counter_value", 		"0" );
-        players[i] init_client_dvar( "st_hud_sph", 							"0" );
+        players[i] init_client_dvar( "st_hud_sph_value", 					"0" );
         players[i] init_client_dvar( "st_hud_kills_per_shot", 				"0" );
         players[i] init_client_dvar( "st_hud_zone_name", 					"" );
         players[i] init_client_dvar( "st_hud_health_bar_value", 			"100" );
