@@ -4,6 +4,7 @@
 
 #include scripts\sp\zom\_st_hud;
 #include scripts\sp\zom\_st_hooks;
+#include scripts\sp\zom\_st_dvars;
 #include scripts\sp\zom\_st_utility;
 
 #define ST_VERSION "2.5"
@@ -16,8 +17,8 @@ init()
 {
 	registerClientSys( "client_systems" );
 
-	init_dvars();
 	init_hooks();
+	init_dvars();
 	init_hud();
 
 	level thread on_player_connect();
@@ -25,40 +26,24 @@ init()
 	level thread player_hud_init();
 }
 
-on_player_connect()
-{
-	for ( ;; )
-	{
-		level waittill( "connecting", player );
-		player thread on_player_spawned();
-	}
-}
-
-on_player_spawned()
-{
-	self endon( "disconnect" );
-
-	for ( ;; )
-	{
-		self waittill( "spawned_player" );
-		level notify( "st_spawned_player", self );
-	}
-}
-
 init_hooks()
 {
-	replace_func_safe( "maps/_zombiemode", "round_spawn_failsafe", scripts\sp\zom\hooks\_st_zombiemode::round_spawn_failsafe_hook, -1 ); // sph hud
+	// remove magic_chest_movable init
+	replace_func_safe( "maps/_zombiemode", "init_dvars", scripts\sp\zom\hooks\_st_zombiemode::init_dvars_hook, -1 );
 
+	replace_func_safe( "maps/_zombiemode", "round_spawn_failsafe", scripts\sp\zom\hooks\_st_zombiemode::round_spawn_failsafe_hook, -1 ); // sph hud
 	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\zom\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 ); // sph hud
 }
 
 init_dvars()
 {
+	level thread dvar_watcher();
+
 	SetDvar( "sv_cheats", "1" );
 	SetDvar( "st_version", ST_VERSION );
 
 	// this is removed in the _zombiemode::init_dvars hook
-	init_dvar( "magic_chest_movable", "1", true );
+	init_dvar( "magic_chest_movable", "1", ::chest_movable_callback );
 
 	// hud
 	init_dvar( "st_hud_command_print_offset", 0 );
@@ -87,4 +72,32 @@ init_client_dvars()
         players[i] init_client_dvar( "st_hud_health_bar_value", 			"100" );
         players[i] init_client_dvar( "st_hud_health_bar_width", 			"100" );
     }
+}
+
+on_player_connect()
+{
+	for ( ;; )
+	{
+		level waittill( "connecting", player );
+		player thread on_player_spawned();
+	}
+}
+
+on_player_spawned()
+{
+	self endon( "disconnect" );
+
+	for ( ;; )
+	{
+		self waittill( "spawned_player" );
+		level notify( "st_spawned_player", self );
+	}
+}
+
+chest_movable_callback( new_value )
+{
+	if ( new_value != "0" && level.script == "zombie_cod5_prototype" )
+	{
+		SetDvar( "magic_chest_movable", "0" );
+	}
 }

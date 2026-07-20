@@ -28,37 +28,6 @@ format_seconds( seconds )
 	return time;
 }
 
-init_dvar( name, value, watch )
-{
-    if ( GetDvar( name ) == "" )
-	{
-        SetDvar( name, value );
-	}
-
-	// TODO: use Plutonium's new dvar_changed notify
-    if ( is_true( watch ) )
-	{
-        //level thread watch_dvar( dvar );
-	}
-}
-
-init_client_dvar( name, value )
-{
-    if ( !IsDefined( value ) )
-	{
-        value = "0";
-	}
-
-    if ( GetDvar( name ) == "" )
-	{
-        self SetClientDvar( name, value );
-	}
-    else
-	{
-		self SetClientDvar( name, GetDvar( name ) );
-	}
-}
-
 set_timer( timer_dvar, seconds )
 {
 	players = get_players();
