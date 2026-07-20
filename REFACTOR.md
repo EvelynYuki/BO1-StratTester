@@ -16,10 +16,10 @@
     - [ ] Round Options
         - [x] Round Number
         - [x] Start Delay
-        - [ ] Zombies Per Horde
-        - [ ] Insta Kill Round
+        - [x] Zombies Per Horde
+        - [x] Insta Kill Round
         - [ ] Special Round Frequency
-        - [ ] Finish The Round
+        - [x] Finish The Round
     - [ ] Box Options
         - [x] Box Can Move
         - [ ] Perfect Trades

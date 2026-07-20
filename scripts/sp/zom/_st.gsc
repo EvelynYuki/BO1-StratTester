@@ -28,13 +28,21 @@ init()
 
 init_hooks()
 {
+	// post zm setup, can't really hook main with replaceFunc, but this will suffice.
+	replace_func_safe( "maps/_zombiemode", "round_start", scripts\sp\zom\hooks\_st_zombiemode::round_start_hook, -1 );
 	// remove magic_chest_movable init
 	replace_func_safe( "maps/_zombiemode", "init_dvars", scripts\sp\zom\hooks\_st_zombiemode::init_dvars_hook, -1 );
+	// center the start delay timer
 	replace_func_safe( "maps/_zombiemode", "round_pause", scripts\sp\zom\hooks\_st_zombiemode::round_pause_hook, -1 );
+	// various round options
 	replace_func_safe( "maps/_zombiemode", "round_think", scripts\sp\zom\hooks\_st_zombiemode::round_think_hook, -1 );
+	// make window bleedouts count towards sph
+	replace_func_safe( "maps/_zombiemode", "round_spawn_failsafe", scripts\sp\zom\hooks\_st_zombiemode::round_spawn_failsafe_hook, -1 );
+	// insta kill rounds
+	replace_func_safe( "maps/_zombiemode", "ai_calculate_health", scripts\sp\zom\hooks\_st_zombiemode::ai_calculate_health_hook, -1 );
 
-	replace_func_safe( "maps/_zombiemode", "round_spawn_failsafe", scripts\sp\zom\hooks\_st_zombiemode::round_spawn_failsafe_hook, -1 ); // sph hud
-	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\zom\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 ); // sph hud
+	// sph hud
+	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\zom\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 );
 }
 
 init_dvars()
@@ -44,18 +52,25 @@ init_dvars()
 	SetDvar( "sv_cheats", "1" );
 	SetDvar( "st_version", ST_VERSION );
 
-	// this is removed in the _zombiemode::init_dvars hook
-	init_dvar( "magic_chest_movable", "1", ::chest_movable_callback );
+	init_dvar( "magic_chest_movable", 			"1", 			::chest_movable_callback );
 
-	// hud
-	init_dvar( "st_hud_command_print_offset", 0 );
-    init_dvar( "st_game_timer", "1" );
-    init_dvar( "st_round_timer", "1" );
-    init_dvar( "st_hud_zombie_counter", "0" );
-    init_dvar( "st_hud_sph", "0" );
-    init_dvar( "st_hud_kills_per_shot_on", "0" );
-    init_dvar( "st_hud_zone_health_bar", "none" );
-    init_dvar( "st_hud_sprint_meter", "0" );
+	// hud options
+	init_dvar( "st_hud_command_print_offset", 	"0" );
+    init_dvar( "st_game_timer", 				"1" );
+    init_dvar( "st_round_timer", 				"1" );
+    init_dvar( "st_hud_zombie_counter", 		"0" );
+    init_dvar( "st_hud_sph", 					"0" );
+    init_dvar( "st_hud_kills_per_shot_on", 		"0" );
+    init_dvar( "st_hud_zone_health_bar", 		"none" );
+    init_dvar( "st_hud_sprint_meter", 			"0" );
+
+	// round options
+	init_dvar( "st_round_number", 				"100" );
+    init_dvar( "st_start_delay", 				"3" );
+    init_dvar( "st_zombies_per_horde", 			"24", 			::horde_count_callback );
+    init_dvar( "st_insta_round", 				"normal", 		::insta_round_callback );
+    init_dvar( "st_next_special_round", 		"0" );
+    init_dvar( "st_finish_round", 				"0", 			::insta_round_callback );
 }
 
 init_client_dvars()
@@ -102,5 +117,34 @@ chest_movable_callback( new_value )
 	if ( new_value != "0" && level.script == "zombie_cod5_prototype" )
 	{
 		SetDvar( "magic_chest_movable", "0" );
+	}
+}
+
+horde_count_callback( new_value )
+{
+	limit = Int( new_value );
+
+	// the engine limits this to 32, but idk if script does
+	if ( limit > 32 )
+	{
+		limit = 32;
+	}
+
+	level.zombie_ai_limit = limit;
+	SetAILimit( level.zombie_ai_limit );
+}
+
+insta_round_callback( new_value )
+{
+	finish_round();
+}
+
+post_zm_init()
+{
+	// some vanilla values have to be set here, such as level.zombie_ai_limit
+	keys = GetArrayKeys( level._st_dvar_watchers );
+	for ( i = 0; i < level._st_dvar_watchers.size; i++ )
+	{
+		[[ level._st_dvar_watchers[ keys[ i ] ].callback ]]( GetDvar( keys[ i ] ) );
 	}
 }

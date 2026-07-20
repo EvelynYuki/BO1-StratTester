@@ -101,9 +101,9 @@
 				setDvar st_open_windows 1;
 			}
 
-			if(dvarString(st_round_insta) == "")
+			if(dvarString(st_insta_round) == "")
 			{
-				setDvar st_round_insta "normal";
+				setDvar st_insta_round "normal";
 			}
 
 			if(dvarString(st_round_number) == "")
@@ -392,7 +392,7 @@
 		FRAME_CHOICE_DVAREDIT_NUMERIC_VIS( 3, "@MOD_ZOMBIES_PER_HORDE", st_zombies_per_horde, 	2, ;, ( dvarString( "ui_options_game_popup" ) == "round_options" ) )
 #define BG_BACKCOLOR		0 0 0 0.3
 		
-		CHOICE_DVARSTRINGLIST_VIS( 4, "@MOD_ROUND_INSTA", st_round_insta, { "@MOD_UNCHANGED"; "normal"; "@MOD_OFF"; "off"; "@MOD_ON"; "on" }, ;, when(dvarString("ui_options_game_popup") == "round_options"))
+		CHOICE_DVARSTRINGLIST_VIS( 4, "@MOD_ROUND_INSTA", st_insta_round, { "@MOD_UNCHANGED"; "normal"; "@MOD_OFF"; "off"; "@MOD_ON"; "on" }, ;, when(dvarString("ui_options_game_popup") == "round_options"))
 		CHOICE_DVARFLOATLIST_VIS( 5, "@MOD_SPECIAL_ROUND", st_next_special_round, { "@MOD_OFF" 0 "4/5" 1 "4" 2 "5" 3 "EVERY ROUND" 4 }, ;, when(dvarString("ui_options_game_popup") == "round_options"))
 		CHOICE_DVARFLOATLIST_VIS( 6, "@MOD_FINISH_ROUND", st_finish_round, { "@MOD_PRESS_ME" 1 "@MOD_PRESS_ME" 0 }, ;, when(dvarString("ui_options_game_popup") == "round_options"))
  

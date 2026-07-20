@@ -136,6 +136,59 @@ get_active_dog_spawn_count()
 	return spawns;
 }
 
+finish_round()
+{
+    level endon("end_game");
+
+	if ( IsDefined( level.on_the_moon ) && !is_true( level.on_the_moon ) )
+	{
+		return;
+	}
+
+	level.zombie_total = 0;
+	test_ent = undefined;
+
+	ai = GetAiSpeciesArray( "axis" );
+	for ( i = 0; i < ai.size; i++ )
+	{
+		if ( !IsDefined( ai[i].animname ) )
+		{
+			continue;
+		}
+
+		switch ( ai[i].animname )
+		{
+			case "director_zombie":
+			case "ape_zombie":
+			case "monkey_zombie":
+			case "zombie_dog":
+			case "thief_zombie":
+			case "astro_zombie":
+				is_special = true;
+				break;
+			default:
+				is_special = false;
+		}
+
+		if ( !is_true( is_special ) )
+		{
+			damage = ai[i].health + 666;
+
+			if ( damage < 150 || damage > 2147483647 )
+			{
+				damage = 2147483647;
+			}
+
+			ai[i] DoDamage( damage, ai[i].origin );
+
+			if ( IsAlive( ai[ i ] ) )
+			{
+				test_ent = ai[i];
+			}
+		}
+	}
+}
+
 nullstub()
 {
 }

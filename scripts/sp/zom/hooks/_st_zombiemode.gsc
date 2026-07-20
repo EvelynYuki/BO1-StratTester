@@ -32,6 +32,12 @@ init_dvars_hook()
 	//setDvar( "ik_enable", "0" );
 }
 
+round_start_hook()
+{
+	scripts\sp\zom\_st::post_zm_init();
+	scripts\sp\zom\_st_hooks::invoke_replaced_func( "maps/_zombiemode", "round_start" );
+}
+
 round_think_hook()
 {
 	// set the round
@@ -193,4 +199,34 @@ round_pause_hook( delay )
 	wait 1;
 
 	level.countdown_hud destroy_hud();
+}
+
+ai_calculate_health_hook( round_number )
+{
+	level.zombie_health = level.zombie_vars[ "zombie_health_start" ];
+
+	insta_rounds = GetDvar( "st_insta_round" );
+
+	if ( insta_rounds == "on" )
+	{
+		return;
+	}
+
+	if ( insta_rounds == "off" )
+	{
+		round_number = 162;
+	}
+
+	for ( i = 2; i <= round_number; i++ )
+	{
+		// After round 10, get exponentially harder
+		if ( i >= 10 )
+		{
+			level.zombie_health += Int( level.zombie_health * level.zombie_vars[ "zombie_health_increase_multiplier" ] ); 
+		}
+		else
+		{
+			level.zombie_health = Int( level.zombie_health + level.zombie_vars[ "zombie_health_increase" ] ); 
+		}
+	}
 }
