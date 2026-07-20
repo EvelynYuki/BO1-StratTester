@@ -116,9 +116,9 @@
 				setDvar st_next_special_round 0;
 			}
 
-			if(dvarString(st_round_start_delay) == "")
+			if(dvarString(st_start_delay) == "")
 			{
-				setDvar st_round_start_delay 3;
+				setDvar st_start_delay 3;
 			}
 
 			if(dvarString(st_point_drop_increment) == "")
@@ -388,7 +388,7 @@
 		
 #define BG_BACKCOLOR		0 0 0 0.1
 		FRAME_CHOICE_DVAREDIT_NUMERIC_VIS( 1, "@MOD_ROUND_NUMBER", 		st_round_number, 		5, ;, ( dvarString( "ui_options_game_popup" ) == "round_options" ) )
-		FRAME_CHOICE_DVAREDIT_NUMERIC_VIS( 2, "@MOD_ROUND_START_DELAY", st_round_start_delay, 	3, ;, ( dvarString( "ui_options_game_popup" ) == "round_options" ) )
+		FRAME_CHOICE_DVAREDIT_NUMERIC_VIS( 2, "@MOD_ROUND_START_DELAY", st_start_delay, 	3, ;, ( dvarString( "ui_options_game_popup" ) == "round_options" ) )
 		FRAME_CHOICE_DVAREDIT_NUMERIC_VIS( 3, "@MOD_ZOMBIES_PER_HORDE", st_zombies_per_horde, 	2, ;, ( dvarString( "ui_options_game_popup" ) == "round_options" ) )
 #define BG_BACKCOLOR		0 0 0 0.3
 		

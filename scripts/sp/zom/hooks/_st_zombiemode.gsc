@@ -32,6 +32,44 @@ init_dvars_hook()
 	//setDvar( "ik_enable", "0" );
 }
 
+round_think_hook()
+{
+	// set the round
+	level.round_number = GetDvarInt( "st_round_number" );
+	if ( level.round_number != 1 )
+	{
+		level.first_round = false;
+	}
+
+	// set the spawn delay and move speed, correctly calculates for the set round
+	level.zombie_vars[ "zombie_spawn_delay" ] = 2;
+	level.zombie_move_speed = 1;
+	timer = level.zombie_vars[ "zombie_spawn_delay" ];
+	
+	for ( i = 1; i < level.round_number; i++ )
+	{
+		if ( level.zombie_vars[ "zombie_spawn_delay" ] > .08 )
+		{
+			level.zombie_vars[ "zombie_spawn_delay" ] = level.zombie_vars[ "zombie_spawn_delay" ] * .95;
+		}			
+		else if ( level.zombie_vars[ "zombie_spawn_delay" ] < .08 )
+		{
+			level.zombie_vars[ "zombie_spawn_delay" ] = .08;
+		}
+
+		level.zombie_move_speed = i * level.zombie_vars[ "zombie_move_speed_multiplier" ];
+	}
+
+	// starting delay, but only if its not 0 (refactor change)
+	start_delay = GetDvarInt( "st_start_delay" );
+	if ( start_delay > 0 )
+	{
+		maps\_zombiemode::round_pause( start_delay );
+	}
+
+	scripts\sp\zom\_st_hooks::invoke_replaced_func( "maps/_zombiemode", "round_think" );
+}
+
 round_spawn_failsafe_hook()
 {
 	printf( "round_spawn_failsafe_hook" );
@@ -114,4 +152,45 @@ round_spawn_failsafe_hook()
 	//////////////////////////////////////////////////////////////
 	//END OF FAILSAFE "hack shit"
 	//////////////////////////////////////////////////////////////
+}
+
+round_pause_hook( delay )
+{
+	if ( !IsDefined( delay ) )
+	{
+		delay = 30;
+	}
+
+	level.countdown_hud = create_counter_hud();
+	level.countdown_hud.horzAlign = "center";
+	level.countdown_hud.vertAlign = "top";
+	level.countdown_hud.color = ( 1, 1, 1 );
+	level.countdown_hud.alpha = 1;
+	level.countdown_hud SetValue( delay );
+	level.countdown_hud FadeOverTime( 2.0 );
+	wait 2;
+
+	level.countdown_hud.color = ( 0.21, 0, 0 );
+	level.countdown_hud FadeOverTime( 3.0 );
+	wait 3;
+
+	while ( delay >= 1 )
+	{
+		wait 1;
+		delay--;
+		level.countdown_hud SetValue( delay );
+	}
+
+	players = GetPlayers();
+	for ( i = 0; i < players.size; i++ )
+	{
+		players[i] playlocalsound( "zmb_perks_packa_ready" );
+	}
+
+	level.countdown_hud FadeOverTime( 1.0 );
+	level.countdown_hud.color = ( 1, 1, 1 );
+	level.countdown_hud.alpha = 0;
+	wait 1;
+
+	level.countdown_hud destroy_hud();
 }

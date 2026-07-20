@@ -14,8 +14,8 @@
         - [x] Sprint Meter
         - [x] Zones & Health
     - [ ] Round Options
-        - [ ] Round Number
-        - [ ] Start Delay
+        - [x] Round Number
+        - [x] Start Delay
         - [ ] Zombies Per Horde
         - [ ] Insta Kill Round
         - [ ] Special Round Frequency
@@ -32,9 +32,10 @@
         - [ ] Fire Sales
         - [ ] Death Machines
     - [ ] Game Options
+        - [x] Starting Points
         - [x] Mule Kick
         - [ ] Power
-        - [ ] Open Doors
+        - [ ] Open Doors (abuse zombie_unlock_all for this one)
         - [ ] Open Windows
         - [ ] Fixed Backspeed
         - [ ] Infinite Ammo (use player_sustainAmmo instead)
