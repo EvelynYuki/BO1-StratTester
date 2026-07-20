@@ -203,8 +203,7 @@ active_dog_spawns()
 {
 	self endon( "disconnect" );
 	
-	prev_count = 0;
-	count = 0;
+	prev_count = -1;
 
 	while ( true )
 	{
