@@ -42,6 +42,9 @@ init_hooks()
 	replace_func_safe( "maps/_zombiemode", "round_spawn_failsafe", scripts\sp\zom\hooks\_st_zombiemode::round_spawn_failsafe_hook, -1 );
 	// insta kill rounds
 	replace_func_safe( "maps/_zombiemode", "ai_calculate_health", scripts\sp\zom\hooks\_st_zombiemode::ai_calculate_health_hook, -1 );
+	// kill out of bounds and weapons monitors
+	replace_func_safe( "maps/_zombiemode", "player_too_many_weapons_monitor", scripts\sp\zom\_st_utility::nullstub, -1 );
+	replace_func_safe( "maps/_zombiemode", "player_out_of_playable_area_monitor", scripts\sp\zom\_st_utility::nullstub, -1 );
 
 	// sph hud
 	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\zom\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 );
