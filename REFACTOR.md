@@ -10,7 +10,7 @@
     - [x] Round Options
     - [ ] Box Options
         - [x] Box Can Move
-        - [ ] Perfect Trades
+        - [x] Perfect Trades
         - [ ] Current Location
     - [ ] Perks & Drops
         - [ ] Set Perks

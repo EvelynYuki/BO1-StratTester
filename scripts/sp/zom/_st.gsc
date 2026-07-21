@@ -46,6 +46,9 @@ init_hooks()
 	replace_func_safe( "maps/_zombiemode", "player_too_many_weapons_monitor", scripts\sp\zom\_st_utility::nullstub, -1 );
 	replace_func_safe( "maps/_zombiemode", "player_out_of_playable_area_monitor", scripts\sp\zom\_st_utility::nullstub, -1 );
 
+	// perfect trades
+	replace_func_safe( "maps/_zombiemode_weapons", "treasure_chest_ChooseWeightedRandomWeapon", scripts\sp\zom\hooks\_st_zombiemode_weapons::treasure_chest_ChooseWeightedRandomWeapon_hook, -1 );
+
 	// sph hud
 	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\zom\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 );
 }
@@ -56,6 +59,7 @@ init_dvars()
 
 	SetDvar( "sv_cheats", "1" );
 	SetDvar( "st_version", ST_VERSION );
+	SetDvar( "scr_force_weapon", get_wonder_weapon() );
 
 	init_dvar( "magic_chest_movable", 			"1", 			::chest_movable_callback );
 

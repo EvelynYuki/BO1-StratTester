@@ -2,6 +2,8 @@
 #include common_scripts\utility;
 #include maps\_zombiemode_utility;
 
+#include scripts\sp\zom\_st_hooks;
+
 init_dvars_hook()
 {
 	setSavedDvar( "fire_world_damage", "0" );	
@@ -35,7 +37,7 @@ init_dvars_hook()
 round_start_hook()
 {
 	scripts\sp\zom\_st::post_zm_init();
-	scripts\sp\zom\_st_hooks::invoke_replaced_func( "maps/_zombiemode", "round_start" );
+	invoke_replaced_func( "maps/_zombiemode", "round_start" );
 }
 
 round_think_hook()
