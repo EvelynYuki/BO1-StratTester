@@ -22,8 +22,9 @@ init_hud()
 
 	level._st_round_over = false;
 
-	level thread round_start_watcher();
-	level thread round_end_watcher();
+	scripts\sp\zom\_st_callbacks::register_callback( "start_of_round", ::round_start_callback );
+	scripts\sp\zom\_st_callbacks::register_callback( "end_of_round", ::round_end_callback );
+
 	level thread game_timer();
 	level thread round_timer();
 }
@@ -46,25 +47,17 @@ player_hud_init()
 	}
 }
 
-round_start_watcher()
+round_start_callback()
 {
-	for ( ;; )
-	{
-		level waittill( "start_of_round" );
-		level._st_round_kills = 0;
-		level._st_round_over = false;
-		level._st_round_start_time = Int( GetTime() / 1000 );
-	}
+	level._st_round_kills = 0;
+	level._st_round_over = false;
+	level._st_round_start_time = Int( GetTime() / 1000 );
 }
 
-round_end_watcher()
+round_end_callback()
 {
-	for ( ;; )
-	{
-		level waittill( "end_of_round" );
-		level._st_round_over = true;
-		level._st_round_end_time = Int( GetTime() / 1000 );
-	}
+	level._st_round_over = true;
+	level._st_round_end_time = Int( GetTime() / 1000 );
 }
 
 game_timer()

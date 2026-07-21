@@ -47,6 +47,8 @@ round_think_hook()
 		level.first_round = false;
 	}
 
+	scripts\sp\zom\_st::override_next_special_round();
+
 	// set the spawn delay and move speed, correctly calculates for the set round
 	level.zombie_vars[ "zombie_spawn_delay" ] = 2;
 	level.zombie_move_speed = 1;
@@ -73,7 +75,72 @@ round_think_hook()
 		maps\_zombiemode::round_pause( start_delay );
 	}
 
-	scripts\sp\zom\_st_hooks::invoke_replaced_func( "maps/_zombiemode", "round_think" );
+	// VANILLA
+	for ( ;; )
+	{
+		// Strat Tester: run the callbacks before the notify, as the special rounds need to be set
+		scripts\sp\zom\_st_callbacks::invoke_callbacks( "between_round_over" );
+		level notify( "between_round_over" );
+
+		maxreward = 50 * level.round_number;
+		if ( maxreward > 500 )
+		{
+			maxreward = 500;
+		}
+		level.zombie_vars[ "rebuild_barrier_cap_per_round" ] = maxreward;
+
+		level.pro_tips_start_time = GetTime();
+		level.zombie_last_run_time = GetTime();
+	
+        level thread maps\_zombiemode_audio::change_zombie_music( "round_start" );
+		maps\_zombiemode::chalk_one_up();
+		maps\_zombiemode_powerups::powerup_round_start();
+
+		players = get_players();
+		array_thread( players, maps\_zombiemode_blockers::rebuild_barrier_reward_reset );
+
+		level thread maps\_zombiemode::award_grenades_for_survivors();
+
+		bbPrint( "zombie_rounds: round %d player_count %d", level.round_number, players.size );
+
+		level.round_start_time = GetTime();
+		level thread [[ level.round_spawn_func ]]();
+
+		level notify( "start_of_round" );
+		scripts\sp\zom\_st_callbacks::invoke_callbacks( "start_of_round" );
+
+		[[ level.round_wait_func ]]();
+
+		level.first_round = false;
+		level notify( "end_of_round" );
+		scripts\sp\zom\_st_callbacks::invoke_callbacks( "end_of_round" );
+		
+		level thread maps\_zombiemode_audio::change_zombie_music( "round_end" );
+		
+		UploadStats();
+
+		if ( 1 != players.size )
+		{
+			level thread maps\_zombiemode::spectators_respawn();
+		}
+
+		level maps\_zombiemode::chalk_round_over();
+
+		// here's the difficulty increase over time area
+		timer = level.zombie_vars["zombie_spawn_delay"];
+		if ( timer > 0.08 )
+		{
+			level.zombie_vars["zombie_spawn_delay"] = timer * 0.95;
+		}
+		else if ( timer < 0.08 )
+		{
+			level.zombie_vars["zombie_spawn_delay"] = 0.08;
+		}
+
+		// Increase the zombie move speed
+		level.zombie_move_speed = level.round_number * level.zombie_vars["zombie_move_speed_multiplier"];
+		level.round_number++;
+	}
 }
 
 round_spawn_failsafe_hook()
