@@ -8,10 +8,7 @@
 - [ ] Start from zero and remake the mod using Plutonium's modding features.
     - [x] HUD Options
     - [x] Round Options
-    - [ ] Box Options
-        - [x] Box Can Move
-        - [x] Perfect Trades
-        - [ ] Current Location
+    - [x] Box Options
     - [ ] Perks & Drops
         - [ ] Set Perks
             - [ ] Retain perks on down
