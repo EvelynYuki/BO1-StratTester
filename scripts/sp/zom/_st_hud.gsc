@@ -29,21 +29,11 @@ init_hud()
 	level thread round_timer();
 }
 
-player_hud_init()
+init_player_hud()
 {
-	for ( ;; )
+	for ( i = 0; i < level._st_hud.size; i++ )
 	{
-		level waittill( "st_spawned_player", player );
-
-		if ( IsDefined( player.st_init ) )
-		{
-			return;
-		}
-
-		for ( i = 0; i < level._st_hud.size; i++ )
-		{
-			player thread [[ level._st_hud[i] ]]();
-		}
+		self thread [[ level._st_hud[i] ]]();
 	}
 }
 
