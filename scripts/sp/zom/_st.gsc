@@ -52,6 +52,10 @@ init_hooks()
 	// perfect trades
 	replace_func_safe( "maps/_zombiemode_weapons", "treasure_chest_ChooseWeightedRandomWeapon", scripts\sp\zom\hooks\_st_zombiemode_weapons::treasure_chest_ChooseWeightedRandomWeapon_hook, -1 );
 
+	// powerup stuff
+	replace_func_safe( "maps/_zombiemode_powerups", "get_valid_powerup", scripts\sp\zom\hooks\_st_zombiemode_powerups::get_valid_powerup_hook, -1 );
+	replace_func_safe( "maps/_zombiemode_powerups", "watch_for_drop", scripts\sp\zom\hooks\_st_zombiemode_powerups::watch_for_drop_hook, -1 );
+
 	// sph hud
 	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\zom\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 );
 }
@@ -88,6 +92,7 @@ init_dvars()
 	init_dvar( "st_perk_setup", 				"all" );
 
 	// powerup options
+    init_dvar( "st_disable_powerups", 			"1", 			::disable_powerups_callback );
     init_dvar( "st_disable_carpenter", 			"1" );
     init_dvar( "st_disable_firesale", 			"1" );
     init_dvar( "st_disable_death_machine", 		"1" );
@@ -166,11 +171,19 @@ next_special_callback( new_value )
 	override_next_special_round();
 }
 
+disable_powerups_callback( new_value )
+{
+	level.mutators[ "mutator_noPowerups" ] = new_value == "1";
+}
+
 post_zm_init()
 {
 	// max out the perk limit depending on whats in the map, customs can have a ton more
 	vending_triggers = GetEntArray( "zombie_vending", "targetname" );
 	level.max_perks = vending_triggers.size;
+
+	// disable powerups
+	disable_powerups_callback( GetDvar( "st_disable_powerups" ) );
 
 	// some vanilla values have to be set here, such as level.zombie_ai_limit
 	keys = GetArrayKeys( level._st_dvar_watchers );

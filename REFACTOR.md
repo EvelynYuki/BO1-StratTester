@@ -9,13 +9,7 @@
     - [x] HUD Options
     - [x] Round Options
     - [x] Box Options
-    - [ ] Perks & Drops
-        - [ ] Set Perks
-            - [ ] Retain perks on down
-        - [ ] Powerups
-        - [ ] Carpenters
-        - [ ] Fire Sales
-        - [ ] Death Machines
+    - [x] Perks & Drops
     - [ ] Game Options
         - [x] Starting Points
         - [x] Mule Kick
