@@ -3,10 +3,11 @@
 #include maps\_zombiemode_utility;
 
 #include scripts\sp\zom\_st_hud;
-#include scripts\sp\zom\_st_hooks;
-#include scripts\sp\zom\_st_dvars;
-#include scripts\sp\zom\_st_utility;
 #include scripts\sp\zom\_st_box;
+#include scripts\sp\zom\_st_perks;
+#include scripts\sp\zom\_st_dvars;
+#include scripts\sp\zom\_st_hooks;
+#include scripts\sp\zom\_st_utility;
 
 #define ST_VERSION "2.5"
 #define DEBUG 1
@@ -21,12 +22,13 @@ init()
 	init_hooks();
 	init_dvars();
 	init_hud();
+	init_perk_setups();
 
 	scripts\sp\zom\_st_callbacks::register_callback( "between_round_over", ::override_next_special_round );
 
 	level thread on_player_connect();
 	level thread init_client_dvars();
-	level thread watch_for_new_box_location(); // _st_box
+	level thread watch_for_new_box_location();
 }
 
 init_hooks()
@@ -81,6 +83,14 @@ init_dvars()
     init_dvar( "st_insta_round", 				"normal", 		::insta_round_callback );
     init_dvar( "st_next_special_round", 		"0", 			::next_special_callback );
     init_dvar( "st_finish_round", 				"0", 			::insta_round_callback );
+
+	// perk options
+	init_dvar( "st_perk_setup", 				"all" );
+
+	// powerup options
+    init_dvar( "st_disable_carpenter", 			"1" );
+    init_dvar( "st_disable_firesale", 			"1" );
+    init_dvar( "st_disable_death_machine", 		"1" );
 }
 
 init_client_dvars()
@@ -117,8 +127,10 @@ on_player_spawned()
 	for ( ;; )
 	{
 		self waittill( "spawned_player" );
+		
 		self.score = 500000;
-		self init_player_hud();
+		self thread init_player_hud();
+		self thread give_perks();
 	}
 }
 
