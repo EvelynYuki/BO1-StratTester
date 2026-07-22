@@ -168,6 +168,10 @@ next_special_callback( new_value )
 
 post_zm_init()
 {
+	// max out the perk limit depending on whats in the map, customs can have a ton more
+	vending_triggers = GetEntArray( "zombie_vending", "targetname" );
+	level.max_perks = vending_triggers.size;
+
 	// some vanilla values have to be set here, such as level.zombie_ai_limit
 	keys = GetArrayKeys( level._st_dvar_watchers );
 	for ( i = 0; i < level._st_dvar_watchers.size; i++ )
