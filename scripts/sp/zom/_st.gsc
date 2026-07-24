@@ -5,6 +5,7 @@
 #include scripts\sp\zom\_st_hud;
 #include scripts\sp\zom\_st_box;
 #include scripts\sp\zom\_st_perks;
+#include scripts\sp\zom\_st_power;
 #include scripts\sp\zom\_st_dvars;
 #include scripts\sp\zom\_st_hooks;
 #include scripts\sp\zom\_st_utility;
@@ -23,6 +24,7 @@ init()
 	init_dvars();
 	init_hud();
 	init_perk_setups();
+	init_power_setups();
 
 	scripts\sp\zom\_st_callbacks::register_callback( "between_round_over", ::override_next_special_round );
 
@@ -58,17 +60,21 @@ init_hooks()
 
 	// sph hud
 	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\zom\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 );
+
+	// stop large amounts of dogs from spawning in on der riese
+	replace_func_safe( "maps/zombie_cod5_factory_teleporter", "player_teleporting", scripts\sp\zom\hooks\_st_zombie_cod5_factory_teleporter::player_teleporting_hook, -1 );
 }
 
 init_dvars()
 {
 	level thread dvar_watcher();
 
-	SetDvar( "sv_cheats", "1" );
-	SetDvar( "st_version", ST_VERSION );
-	SetDvar( "scr_force_weapon", get_wonder_weapon() );
+	SetDvar( "sv_cheats", 						"1" );
+	SetDvar( "st_version", 						ST_VERSION );
 
+	// vanilla dvars
 	init_dvar( "magic_chest_movable", 			"1", 			::chest_movable_callback );
+    init_dvar( "scr_zm_extra_perk_all", 		"1" ); 			// fast_restart required
 
 	// hud options
 	init_dvar( "st_hud_command_print_offset", 	"0" );
@@ -81,8 +87,8 @@ init_dvars()
     init_dvar( "st_hud_sprint_meter", 			"0" );
 
 	// round options
-	init_dvar( "st_round_number", 				"100" );
-    init_dvar( "st_start_delay", 				"3" );
+	init_dvar( "st_round_number", 				"100" ); 		// fast_restart required
+    init_dvar( "st_start_delay", 				"3" ); 			// fast_restart required
     init_dvar( "st_zombies_per_horde", 			"24", 			::horde_count_callback );
     init_dvar( "st_insta_round", 				"normal", 		::insta_round_callback );
     init_dvar( "st_next_special_round", 		"0", 			::next_special_callback );
@@ -96,6 +102,11 @@ init_dvars()
     init_dvar( "st_disable_carpenter", 			"1" );
     init_dvar( "st_disable_firesale", 			"1" );
     init_dvar( "st_disable_death_machine", 		"1" );
+
+	// game options
+    init_dvar( "st_starting_points", 			"500000" ); 	// fast_restart required
+    init_dvar( "st_turn_power_on", 				"1" ); 			// fast_restart required
+    //init_dvar( "st_open_doors", 				"1" ); 			// fast_restart required
 }
 
 init_client_dvars()
@@ -133,7 +144,7 @@ on_player_spawned()
 	{
 		self waittill( "spawned_player" );
 		
-		self.score = 500000;
+		self.score = GetDvarInt( "st_starting_points" );
 		self thread init_player_hud();
 		self thread give_perks();
 	}
@@ -185,6 +196,9 @@ post_zm_init()
 	// disable powerups
 	disable_powerups_callback( GetDvar( "st_disable_powerups" ) );
 
+	// game options
+	level thread turn_on_power();
+
 	// some vanilla values have to be set here, such as level.zombie_ai_limit
 	keys = GetArrayKeys( level._st_dvar_watchers );
 	for ( i = 0; i < level._st_dvar_watchers.size; i++ )
@@ -195,6 +209,10 @@ post_zm_init()
 
 override_next_special_round()
 {
+	level.dog_health = 1600;
+	level.dog_round_count = 5;
+	level.monkeys_encountered = 4;
+
 	switch ( GetDvarInt( "st_next_special_round" ) )
 	{
 	case 1: // 1 => 4/5 rounders like normal
@@ -232,4 +250,48 @@ override_next_special_round()
 		level.prev_thief_round = level.next_thief_round;
 		break;
 	}
+}
+
+pre_round_think()
+{
+	// set the round
+	level.round_number = GetDvarInt( "st_round_number" );
+	if ( level.round_number != 1 )
+	{
+		level.first_round = false;
+	}
+
+	// set the spawn delay and move speed, correctly calculates for the set round
+	level.zombie_move_speed = 1;
+	level.zombie_vars[ "zombie_spawn_delay" ] = 2;
+	timer = level.zombie_vars[ "zombie_spawn_delay" ];
+	
+	for ( i = 1; i < level.round_number; i++ )
+	{
+		if ( level.zombie_vars[ "zombie_spawn_delay" ] > .08 )
+		{
+			level.zombie_vars[ "zombie_spawn_delay" ] = level.zombie_vars[ "zombie_spawn_delay" ] * .95;
+		}			
+		else if ( level.zombie_vars[ "zombie_spawn_delay" ] < .08 )
+		{
+			level.zombie_vars[ "zombie_spawn_delay" ] = .08;
+		}
+
+		level.zombie_move_speed = i * level.zombie_vars[ "zombie_move_speed_multiplier" ];
+	}
+
+	// starting delay, but only if its not 0 (refactor change)
+	start_delay = GetDvarInt( "st_start_delay" );
+	if ( start_delay > 0 )
+	{
+		maps\_zombiemode::round_pause( start_delay );
+	}
+
+	// have to wait on five, as the doc rounds get reset
+	if ( level.script == "zombie_pentagon" && GetDvar( "st_turn_power_on" ) == "1" )
+	{
+		flag_wait( "power_on" );
+	}
+
+	override_next_special_round();
 }

@@ -3,17 +3,15 @@
 #include maps\_zombiemode_utility;
 #include maps\_zombiemode_weapons;
 
-#include scripts\sp\zom\_st_hooks;
-#include scripts\sp\zom\_st_utility;
-
 treasure_chest_ChooseWeightedRandomWeapon_hook( player )
 {
     // Strat Tester: give the wonder weapon every single time
     if ( GetDvar( "st_perfect_trades" ) == "1" )
     {
-        return get_wonder_weapon();
+        return scripts\sp\zom\_st_utility::get_wonder_weapon();
     }
     
+	// VANILLA
 	keys = GetArrayKeys( level.zombie_weapons );
 
 	toggle_weapons_in_use = 0;

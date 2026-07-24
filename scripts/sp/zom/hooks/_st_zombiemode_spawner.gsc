@@ -6,7 +6,6 @@
 
 zombie_death_event_hook( zombie )
 {
-	printf( "zombie_death_event_hook" );
 	zombie waittill( "death" );
 
 	// Need to check in case he got deleted earlier

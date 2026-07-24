@@ -4,6 +4,7 @@
 
 #include scripts\sp\zom\_st_hooks;
 
+// change: removed init of magic_chest_movable, moved to _st.gsc
 init_dvars_hook()
 {
 	setSavedDvar( "fire_world_damage", "0" );	
@@ -42,40 +43,8 @@ round_start_hook()
 
 round_think_hook()
 {
-	// set the round
-	level.round_number = GetDvarInt( "st_round_number" );
-	if ( level.round_number != 1 )
-	{
-		level.first_round = false;
-	}
-
-	scripts\sp\zom\_st::override_next_special_round();
-
-	// set the spawn delay and move speed, correctly calculates for the set round
-	level.zombie_vars[ "zombie_spawn_delay" ] = 2;
-	level.zombie_move_speed = 1;
-	timer = level.zombie_vars[ "zombie_spawn_delay" ];
-	
-	for ( i = 1; i < level.round_number; i++ )
-	{
-		if ( level.zombie_vars[ "zombie_spawn_delay" ] > .08 )
-		{
-			level.zombie_vars[ "zombie_spawn_delay" ] = level.zombie_vars[ "zombie_spawn_delay" ] * .95;
-		}			
-		else if ( level.zombie_vars[ "zombie_spawn_delay" ] < .08 )
-		{
-			level.zombie_vars[ "zombie_spawn_delay" ] = .08;
-		}
-
-		level.zombie_move_speed = i * level.zombie_vars[ "zombie_move_speed_multiplier" ];
-	}
-
-	// starting delay, but only if its not 0 (refactor change)
-	start_delay = GetDvarInt( "st_start_delay" );
-	if ( start_delay > 0 )
-	{
-		maps\_zombiemode::round_pause( start_delay );
-	}
+	// Strat Tester: override the round and other variables
+	scripts\sp\zom\_st::pre_round_think();
 
 	// VANILLA
 	for ( ;; )
@@ -147,7 +116,6 @@ round_think_hook()
 
 round_spawn_failsafe_hook()
 {
-	printf( "round_spawn_failsafe_hook" );
 	self endon("death");//guy just died
 
 	//////////////////////////////////////////////////////////////

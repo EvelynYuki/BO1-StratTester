@@ -34,29 +34,9 @@
 				setDvar magic_chest_movable 1;
 			}
 
-			if(dvarString(cg_fov_enable) == "")
+			if(dvarString(scr_zm_extra_perk_all) == "")
 			{
-				setDvar cg_fov_enable 0;
-			}
-
-			if(dvarString(com_maxfps) == "")
-			{
-				setDvar com_maxfps 125;
-			}
-
-			if(dvarString(cg_fov_settings) == "")
-			{
-				setDvar cg_fov_settings 65.01;
-			}
-
-			if(dvarString(cg_fovScale_settings) == "")
-			{
-				setDvar cg_fovScale_settings 1;
-			}
-
-			if(dvarString(mulekick_enabled) == "")
-			{
-				setDvar mulekick_enabled 1;
+				setDvar scr_zm_extra_perk_all 1;
 			}
 
 			// Strattester DVARS
@@ -550,7 +530,7 @@
 
 		POPUP_TITLE_VIS( 90 10 120 80, "@MOD_GAME_OPTIONS", when(dvarString("ui_options_game_popup") == "game_options") )
 
-		CHOICE_DVARSTRINGLIST_VIS(1, "@MOD_MULE_KICK_ENABLED", mulekick_enabled, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
+		CHOICE_DVARSTRINGLIST_VIS(1, "@MOD_MULE_KICK_ENABLED", scr_zm_extra_perk_all, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
 		CHOICE_DVARSTRINGLIST_VIS(2, "@MOD_POWER_ON", st_turn_power_on, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
 		CHOICE_DVARSTRINGLIST_VIS(3, "@MOD_DOORS_OPEN", st_open_doors, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
 		CHOICE_DVARSTRINGLIST_VIS(4, "@MOD_WINDOWS_OPEN", st_open_windows, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
