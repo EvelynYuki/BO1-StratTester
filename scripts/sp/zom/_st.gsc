@@ -97,7 +97,7 @@ init_dvars()
     init_dvar( "st_finish_round", 				"0", 			::insta_round_callback );
 
 	// perk options
-	init_dvar( "st_perk_setup", 				"all" );
+	init_dvar( "st_perk_setup", 				"setup" );
 
 	// powerup options
     init_dvar( "st_disable_powerups", 			"1", 			::disable_powerups_callback );

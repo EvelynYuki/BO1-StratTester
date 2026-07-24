@@ -153,7 +153,7 @@
 
 			if(dvarString(st_perk_setup) == "") 
 			{
-				setDvar st_perk_setup "all";
+				setDvar st_perk_setup "setup";
 			}
 
 			if(dvarString(st_disable_carpenter) == "") 
@@ -496,8 +496,8 @@
 		POPUP_TITLE_VIS( 90 10 120 80, "@MOD_PERK_DROP_OPTIONS", when(dvarString("ui_options_game_popup") == "perk_drop_options") )
 
 		CHOICE_DVARSTRINGLIST_VIS( 1, "@MOD_SET_PERKS", st_perk_setup, {
-			"@ALL"; "all";
 			"@SETUP"; "setup";
+			"@ALL"; "all";
 			"@NONE"; "none";
 		}, ;, when(dvarString("ui_options_game_popup") == "perk_drop_options"))
 
