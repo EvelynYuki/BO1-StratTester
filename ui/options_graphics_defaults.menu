@@ -530,7 +530,7 @@
 
 		POPUP_TITLE_VIS( 90 10 120 80, "@MOD_GAME_OPTIONS", when(dvarString("ui_options_game_popup") == "game_options") )
 
-		CHOICE_DVARSTRINGLIST_VIS(1, "@MOD_MULE_KICK_ENABLED", scr_zm_extra_perk_all, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
+		CHOICE_DVARSTRINGLIST_VIS(1, "@MOD_MULE_KICK_ENABLED", scr_zm_extra_perk_all, { "@MOD_ON"; 1; "@MOD_OFF"; 0 }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
 		CHOICE_DVARSTRINGLIST_VIS(2, "@MOD_POWER_ON", st_turn_power_on, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
 		CHOICE_DVARSTRINGLIST_VIS(3, "@MOD_DOORS_OPEN", st_open_doors, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
 		CHOICE_DVARSTRINGLIST_VIS(4, "@MOD_WINDOWS_OPEN", st_open_windows, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
