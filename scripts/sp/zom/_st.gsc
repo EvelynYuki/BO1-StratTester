@@ -50,6 +50,8 @@ init_hooks()
 	// kill out of bounds and weapons monitors
 	replace_func_safe( "maps/_zombiemode", "player_too_many_weapons_monitor", scripts\sp\zom\_st_utility::nullstub, -1 );
 	replace_func_safe( "maps/_zombiemode", "player_out_of_playable_area_monitor", scripts\sp\zom\_st_utility::nullstub, -1 );
+	// dont take mule weapon on down
+	replace_func_safe( "maps/_zombiemode", "take_additionalprimaryweapon", scripts\sp\zom\hooks\_st_zombiemode::take_additionalprimaryweapon_hook, -1 );
 
 	// perfect trades
 	replace_func_safe( "maps/_zombiemode_weapons", "treasure_chest_ChooseWeightedRandomWeapon", scripts\sp\zom\hooks\_st_zombiemode_weapons::treasure_chest_ChooseWeightedRandomWeapon_hook, -1 );

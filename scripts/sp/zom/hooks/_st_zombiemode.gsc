@@ -267,3 +267,8 @@ ai_calculate_health_hook( round_number )
 		}
 	}
 }
+
+take_additionalprimaryweapon_hook()
+{
+	return undefined;
+}
