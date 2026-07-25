@@ -6,6 +6,8 @@
 #include scripts\sp\zom\_st_box;
 #include scripts\sp\zom\_st_perks;
 #include scripts\sp\zom\_st_power;
+#include scripts\sp\zom\_st_blockers;
+
 #include scripts\sp\zom\_st_dvars;
 #include scripts\sp\zom\_st_hooks;
 #include scripts\sp\zom\_st_utility;
@@ -25,6 +27,7 @@ init()
 	init_hud();
 	init_perk_setups();
 	init_power_setups();
+	init_excluded_blockers();
 
 	scripts\sp\zom\_st_callbacks::register_callback( "between_round_over", ::override_next_special_round );
 
@@ -200,6 +203,7 @@ post_zm_init()
 
 	// game options
 	level thread turn_on_power();
+	level thread open_blockers();
 
 	// some vanilla values have to be set here, such as level.zombie_ai_limit
 	keys = GetArrayKeys( level._st_dvar_watchers );

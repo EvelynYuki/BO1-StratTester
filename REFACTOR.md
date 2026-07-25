@@ -13,8 +13,8 @@
     - [ ] Game Options
         - [x] Starting Points
         - [x] Mule Kick
-        - [ ] Power
-        - [ ] Open Doors (abuse zombie_unlock_all for this one)
+        - [x] Power
+        - [x] Open Doors
         - [ ] Open Windows
         - [ ] Fixed Backspeed
         - [ ] Infinite Ammo (use player_sustainAmmo instead)

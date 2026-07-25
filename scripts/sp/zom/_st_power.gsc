@@ -1,6 +1,5 @@
 #include maps\_utility;
 #include common_scripts\utility;
-#include maps\_zombiemode_utility;
 
 // every map has a power switch, but some need some additional setup
 // such as ascension with opening pack a punch.
