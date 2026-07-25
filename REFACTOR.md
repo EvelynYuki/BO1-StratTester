@@ -17,7 +17,7 @@
         - [x] Open Doors
         - [ ] Open Windows
         - [ ] Fixed Backspeed
-        - [ ] Infinite Ammo (use player_sustainAmmo instead)
+        - [x] Infinite Ammo (use player_sustainAmmo instead)
     - [ ] Weapon Options
         - [ ] Give Weapons
         - [ ] Give Melee Weapon
