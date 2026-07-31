@@ -80,7 +80,7 @@ sumpf_power_on()
 
 factory_power_on()
 {
-    trig = getent( "use_power_switch", "targetname" );
+    trig = GetEnt( "use_power_switch", "targetname" );
     trig notify( "trigger" );
 
     wait 0.5;

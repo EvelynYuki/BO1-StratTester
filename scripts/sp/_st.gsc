@@ -1,24 +1,30 @@
 #include maps\_utility;
 #include common_scripts\utility;
-#include maps\_zombiemode_utility;
 
-#include scripts\sp\zom\_st_hud;
-#include scripts\sp\zom\_st_box;
-#include scripts\sp\zom\_st_perks;
-#include scripts\sp\zom\_st_power;
-#include scripts\sp\zom\_st_blockers;
+#include scripts\sp\_st_hud;
+#include scripts\sp\_st_box;
+#include scripts\sp\_st_perks;
+#include scripts\sp\_st_power;
+#include scripts\sp\_st_blockers;
 
-#include scripts\sp\zom\_st_dvars;
-#include scripts\sp\zom\_st_hooks;
-#include scripts\sp\zom\_st_utility;
+#include scripts\sp\_st_dvars;
+#include scripts\sp\_st_hooks;
+#include scripts\sp\_st_utility;
 
 #define ST_VERSION "2.5"
-#define DEBUG 1
 
 /*
 	Entry point for the mod, initial setup takes place here.
 */
 init()
+{
+	if ( GetDvar( "zombiemode" ) == "1" )
+	{
+		init_zm();
+	}
+}
+
+init_zm()
 {
 	registerClientSys( "client_systems" );
 
@@ -29,7 +35,7 @@ init()
 	init_power_setups();
 	init_excluded_blockers();
 
-	scripts\sp\zom\_st_callbacks::register_callback( "between_round_over", ::override_next_special_round );
+	scripts\sp\_st_callbacks::register_callback( "between_round_over", ::override_next_special_round );
 
 	level thread on_player_connect();
 	level thread init_client_dvars();
@@ -39,35 +45,35 @@ init()
 init_hooks()
 {
 	// post zm setup, can't really hook main with replaceFunc, but this will suffice.
-	replace_func_safe( "maps/_zombiemode", "round_start", scripts\sp\zom\hooks\_st_zombiemode::round_start_hook, -1 );
+	replace_func_safe( "maps/_zombiemode", "round_start", scripts\sp\hooks\_st_zombiemode::round_start_hook, -1 );
 	// remove magic_chest_movable init
-	replace_func_safe( "maps/_zombiemode", "init_dvars", scripts\sp\zom\hooks\_st_zombiemode::init_dvars_hook, -1 );
+	replace_func_safe( "maps/_zombiemode", "init_dvars", scripts\sp\hooks\_st_zombiemode::init_dvars_hook, -1 );
 	// center the start delay timer
-	replace_func_safe( "maps/_zombiemode", "round_pause", scripts\sp\zom\hooks\_st_zombiemode::round_pause_hook, -1 );
+	replace_func_safe( "maps/_zombiemode", "round_pause", scripts\sp\hooks\_st_zombiemode::round_pause_hook, -1 );
 	// various round options
-	replace_func_safe( "maps/_zombiemode", "round_think", scripts\sp\zom\hooks\_st_zombiemode::round_think_hook, -1 );
+	replace_func_safe( "maps/_zombiemode", "round_think", scripts\sp\hooks\_st_zombiemode::round_think_hook, -1 );
 	// make window bleedouts count towards sph
-	replace_func_safe( "maps/_zombiemode", "round_spawn_failsafe", scripts\sp\zom\hooks\_st_zombiemode::round_spawn_failsafe_hook, -1 );
+	replace_func_safe( "maps/_zombiemode", "round_spawn_failsafe", scripts\sp\hooks\_st_zombiemode::round_spawn_failsafe_hook, -1 );
 	// insta kill rounds
-	replace_func_safe( "maps/_zombiemode", "ai_calculate_health", scripts\sp\zom\hooks\_st_zombiemode::ai_calculate_health_hook, -1 );
+	replace_func_safe( "maps/_zombiemode", "ai_calculate_health", scripts\sp\hooks\_st_zombiemode::ai_calculate_health_hook, -1 );
 	// kill out of bounds and weapons monitors
-	replace_func_safe( "maps/_zombiemode", "player_too_many_weapons_monitor", scripts\sp\zom\_st_utility::nullstub, -1 );
-	replace_func_safe( "maps/_zombiemode", "player_out_of_playable_area_monitor", scripts\sp\zom\_st_utility::nullstub, -1 );
+	replace_func_safe( "maps/_zombiemode", "player_too_many_weapons_monitor", scripts\sp\_st_utility::nullstub, -1 );
+	replace_func_safe( "maps/_zombiemode", "player_out_of_playable_area_monitor", scripts\sp\_st_utility::nullstub, -1 );
 	// dont take mule weapon on down
-	replace_func_safe( "maps/_zombiemode", "take_additionalprimaryweapon", scripts\sp\zom\hooks\_st_zombiemode::take_additionalprimaryweapon_hook, -1 );
+	replace_func_safe( "maps/_zombiemode", "take_additionalprimaryweapon", scripts\sp\hooks\_st_zombiemode::take_additionalprimaryweapon_hook, -1 );
 
 	// perfect trades
-	replace_func_safe( "maps/_zombiemode_weapons", "treasure_chest_ChooseWeightedRandomWeapon", scripts\sp\zom\hooks\_st_zombiemode_weapons::treasure_chest_ChooseWeightedRandomWeapon_hook, -1 );
+	replace_func_safe( "maps/_zombiemode_weapons", "treasure_chest_ChooseWeightedRandomWeapon", scripts\sp\hooks\_st_zombiemode_weapons::treasure_chest_ChooseWeightedRandomWeapon_hook, -1 );
 
 	// powerup stuff
-	replace_func_safe( "maps/_zombiemode_powerups", "get_valid_powerup", scripts\sp\zom\hooks\_st_zombiemode_powerups::get_valid_powerup_hook, -1 );
-	replace_func_safe( "maps/_zombiemode_powerups", "watch_for_drop", scripts\sp\zom\hooks\_st_zombiemode_powerups::watch_for_drop_hook, -1 );
+	replace_func_safe( "maps/_zombiemode_powerups", "get_valid_powerup", scripts\sp\hooks\_st_zombiemode_powerups::get_valid_powerup_hook, -1 );
+	replace_func_safe( "maps/_zombiemode_powerups", "watch_for_drop", scripts\sp\hooks\_st_zombiemode_powerups::watch_for_drop_hook, -1 );
 
 	// sph hud
-	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\zom\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 );
+	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 );
 
 	// stop large amounts of dogs from spawning in on der riese
-	replace_func_safe( "maps/zombie_cod5_factory_teleporter", "player_teleporting", scripts\sp\zom\hooks\_st_zombie_cod5_factory_teleporter::player_teleporting_hook, -1 );
+	replace_func_safe( "maps/zombie_cod5_factory_teleporter", "player_teleporting", scripts\sp\hooks\_st_zombie_cod5_factory_teleporter::player_teleporting_hook, -1 );
 }
 
 init_dvars()
@@ -290,7 +296,7 @@ pre_round_think()
 	start_delay = GetDvarInt( "st_start_delay" );
 	if ( start_delay > 0 )
 	{
-		maps\_zombiemode::round_pause( start_delay );
+		[[ getFunction( "maps/_zombiemode", "round_pause" ) ]]( start_delay );
 	}
 
 	// have to wait on five, as the doc rounds get reset

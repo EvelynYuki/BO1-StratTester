@@ -1,6 +1,5 @@
 #include maps\_utility;
 #include common_scripts\utility;
-#include maps\_zombiemode_utility;
 
 watch_for_new_box_location()
 {
@@ -15,8 +14,8 @@ watch_for_new_box_location()
 
 			choose_next_chest_location();
 
-			level.chests[ level.chest_index ] maps\_zombiemode_weapons::show_chest();
-			level.chests[ level.chest_index ] maps\_zombiemode_weapons::hide_rubble();
+			level.chests[ level.chest_index ] [[ getFunction( "maps/_zombiemode_weapons", "show_chest" ) ]]();
+			level.chests[ level.chest_index ] [[ getFunction( "maps/_zombiemode_weapons", "hide_rubble" ) ]]();
 		}
 
 		wait 1;
@@ -46,6 +45,7 @@ hide_current_chest()
 	}
 
 	self SetVisibleToAll();
-	self maps\_zombiemode_weapons::hide_chest();
-	self maps\_zombiemode_weapons::show_rubble();
+
+	self [[ getFunction( "maps/_zombiemode_weapons", "show_chest" ) ]]();
+	self [[ getFunction( "maps/_zombiemode_weapons", "hide_rubble" ) ]]();
 }

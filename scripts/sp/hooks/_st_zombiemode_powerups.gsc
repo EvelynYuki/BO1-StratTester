@@ -1,9 +1,7 @@
 #include maps\_utility;
 #include common_scripts\utility;
-#include maps\_zombiemode_utility;
-#include maps\_zombiemode_powerups;
 
-#include scripts\sp\zom\_st_hooks;
+#include scripts\sp\_st_hooks;
 
 get_valid_powerup_hook()
 {
@@ -21,13 +19,13 @@ get_valid_powerup_hook()
 		return powerup;
 	}
 
-	powerup = get_next_powerup();
+	powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 	while( 1 )
 	{
 		// Carpenter needs 5 destroyed windows
-		if( powerup == "carpenter" && ( get_num_window_destroyed() < 5 || GetDvar( "st_disable_carpenter" ) == "1" ) )
+		if( powerup == "carpenter" && ( [[ getFunction( "maps/_zombiemode_powerups", "get_num_window_destroyed" ) ]]() < 5 || GetDvar( "st_disable_carpenter" ) == "1" ) )
 		{	
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
 		
 		// Don't bring up fire_sale if the box hasn't moved or it it's already on
@@ -36,54 +34,54 @@ get_valid_powerup_hook()
 				   level.chest_moves < 1 ||
 				   GetDvar( "st_disable_firesale" ) == "1" ) )
 		{
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
 		else if( powerup == "all_revive" )
 		{
 			if ( !maps\_laststand::player_num_in_laststand() ) //PI ESM - at least one player have to be down for this power-up to appear
 			{
-				powerup = get_next_powerup();
+				powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 			}
 		}
 		else if ( powerup == "bonfire_sale" )	// never drops with regular powerups
 		{
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
-		else if( powerup == "minigun" && ( minigun_no_drop() || GetDvar( "st_disable_death_machine" ) == "1" ) ) // don't drop unless life bought in solo, or power has been turned on
+		else if( powerup == "minigun" && ( [[ getFunction( "maps/_zombiemode_powerups", "minigun_no_drop" ) ]]() || GetDvar( "st_disable_death_machine" ) == "1" ) ) // don't drop unless life bought in solo, or power has been turned on
 		{			
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
 		else if ( powerup == "free_perk" )		// never drops with regular powerups
 		{
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
 		else if( powerup == "tesla" )					// never drops with regular powerups
 		{
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
 		else if( powerup == "random_weapon" )					// never drops with regular powerups
 		{
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
 		else if( powerup == "bonus_points_player" )					// never drops with regular powerups
 		{
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
 		else if( powerup == "bonus_points_team" )					// never drops with regular powerups
 		{
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
 		else if( powerup == "lose_points_team" )					// never drops with regular powerups
 		{
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
 		else if( powerup == "lose_perk" )					// never drops with regular powerups
 		{
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
 		else if( powerup == "empty_clip" )					// never drops with regular powerups
 		{
-			powerup = get_next_powerup();
+			powerup = [[ getFunction( "maps/_zombiemode_powerups", "get_next_powerup" ) ]]();
 		}
 		else
 		{

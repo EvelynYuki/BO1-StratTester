@@ -1,8 +1,7 @@
 #include maps\_utility;
 #include common_scripts\utility;
-#include maps\_zombiemode_utility;
 
-#include scripts\sp\zom\_st_utility;
+#include scripts\sp\_st_utility;
 
 init_hud()
 {
@@ -22,8 +21,8 @@ init_hud()
 
 	level._st_round_over = false;
 
-	scripts\sp\zom\_st_callbacks::register_callback( "start_of_round", ::round_start_callback );
-	scripts\sp\zom\_st_callbacks::register_callback( "end_of_round", ::round_end_callback );
+	scripts\sp\_st_callbacks::register_callback( "start_of_round", ::round_start_callback );
+	scripts\sp\_st_callbacks::register_callback( "end_of_round", ::round_end_callback );
 
 	level thread game_timer();
 	level thread round_timer();
@@ -112,7 +111,7 @@ current_zone()
 	{
 		wait_network_frame();
 
-		name = get_current_zone();
+		name = [[ getFunction( "maps/_zombiemode_utility", "get_current_zone" ) ]]();
 
 		if ( !IsDefined( name ) || current_name == name )
 		{

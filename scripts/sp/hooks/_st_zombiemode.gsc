@@ -1,8 +1,7 @@
 #include maps\_utility;
 #include common_scripts\utility;
-#include maps\_zombiemode_utility;
 
-#include scripts\sp\zom\_st_hooks;
+#include scripts\sp\_st_hooks;
 
 // change: removed init of magic_chest_movable, moved to _st.gsc
 init_dvars_hook()
@@ -37,20 +36,20 @@ init_dvars_hook()
 
 round_start_hook()
 {
-	scripts\sp\zom\_st::post_zm_init();
+	scripts\sp\_st::post_zm_init();
 	invoke_replaced_func( "maps/_zombiemode", "round_start" );
 }
 
 round_think_hook()
 {
 	// Strat Tester: override the round and other variables
-	scripts\sp\zom\_st::pre_round_think();
+	scripts\sp\_st::pre_round_think();
 
 	// VANILLA
 	for ( ;; )
 	{
 		// Strat Tester: run the callbacks before the notify, as the special rounds need to be set
-		scripts\sp\zom\_st_callbacks::invoke_callbacks( "between_round_over" );
+		scripts\sp\_st_callbacks::invoke_callbacks( "between_round_over" );
 		level notify( "between_round_over" );
 
 		maxreward = 50 * level.round_number;
@@ -63,14 +62,14 @@ round_think_hook()
 		level.pro_tips_start_time = GetTime();
 		level.zombie_last_run_time = GetTime();
 	
-        level thread maps\_zombiemode_audio::change_zombie_music( "round_start" );
-		maps\_zombiemode::chalk_one_up();
-		maps\_zombiemode_powerups::powerup_round_start();
+        level thread [[ getFunction( "maps/_zombiemode_audio", "change_zombie_music" ) ]]( "round_start" );
+		[[ getFunction( "maps/_zombiemode", "chalk_one_up" ) ]]();
+		[[ getFunction( "maps/_zombiemode_powerups", "powerup_round_start" ) ]]();
 
 		players = get_players();
-		array_thread( players, maps\_zombiemode_blockers::rebuild_barrier_reward_reset );
+		array_thread( players, getFunction( "maps/_zombiemode_blockers", "rebuild_barrier_reward_reset" ) );
 
-		level thread maps\_zombiemode::award_grenades_for_survivors();
+		level thread [[ getFunction( "maps/_zombiemode", "award_grenades_for_survivors" ) ]]();
 
 		bbPrint( "zombie_rounds: round %d player_count %d", level.round_number, players.size );
 
@@ -78,24 +77,24 @@ round_think_hook()
 		level thread [[ level.round_spawn_func ]]();
 
 		level notify( "start_of_round" );
-		scripts\sp\zom\_st_callbacks::invoke_callbacks( "start_of_round" );
+		scripts\sp\_st_callbacks::invoke_callbacks( "start_of_round" );
 
 		[[ level.round_wait_func ]]();
 
 		level.first_round = false;
 		level notify( "end_of_round" );
-		scripts\sp\zom\_st_callbacks::invoke_callbacks( "end_of_round" );
+		scripts\sp\_st_callbacks::invoke_callbacks( "end_of_round" );
 		
-		level thread maps\_zombiemode_audio::change_zombie_music( "round_end" );
+		level thread [[ getFunction( "maps/_zombiemode_audio", "change_zombie_music" ) ]]( "round_end" );
 		
 		UploadStats();
 
 		if ( 1 != players.size )
 		{
-			level thread maps\_zombiemode::spectators_respawn();
+			level thread [[ getFunction( "maps/_zombiemode", "spectators_respawn" ) ]]();
 		}
 
-		level maps\_zombiemode::chalk_round_over();
+		level [[ getFunction( "maps/_zombiemode", "chalk_round_over" ) ]]();
 
 		// here's the difficulty increase over time area
 		timer = level.zombie_vars["zombie_spawn_delay"];
@@ -204,7 +203,7 @@ round_pause_hook( delay )
 		delay = 30;
 	}
 
-	level.countdown_hud = create_counter_hud();
+	level.countdown_hud = [[ getFunction( "maps/_zombiemode_utility", "create_counter_hud" ) ]]();
 	level.countdown_hud.horzAlign = "center";
 	level.countdown_hud.vertAlign = "top";
 	level.countdown_hud.color = ( 1, 1, 1 );
@@ -224,7 +223,7 @@ round_pause_hook( delay )
 		level.countdown_hud SetValue( delay );
 	}
 
-	players = GetPlayers();
+	players = get_players();
 	for ( i = 0; i < players.size; i++ )
 	{
 		players[i] playlocalsound( "zmb_perks_packa_ready" );
@@ -235,7 +234,7 @@ round_pause_hook( delay )
 	level.countdown_hud.alpha = 0;
 	wait 1;
 
-	level.countdown_hud destroy_hud();
+	level.countdown_hud [[ getFunction( "maps/_zombiemode_utility", "destroy_hud" ) ]]();
 }
 
 ai_calculate_health_hook( round_number )

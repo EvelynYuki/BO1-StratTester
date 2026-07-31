@@ -1,6 +1,5 @@
 #include maps\_utility;
 #include common_scripts\utility;
-#include maps\_zombiemode_utility;
 
 format_seconds( seconds )
 {
@@ -77,7 +76,7 @@ did_zombie_bleedout()
 
 get_zombie_count()
 {
-	return level.zombie_total + get_enemy_count();
+	return level.zombie_total + [[ getFunction( "maps/_zombiemode_utility", "get_enemy_count" ) ]]();
 }
 
 /*
@@ -87,7 +86,7 @@ get_zombie_count()
 get_active_dog_spawn_count()
 {
 	keys = GetArrayKeys( level.zones );
-	players = GetPlayers();
+	players = get_players();
 	counted = [];
 	spawns = 0;
 

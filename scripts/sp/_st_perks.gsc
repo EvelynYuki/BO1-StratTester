@@ -1,6 +1,5 @@
 #include maps\_utility;
 #include common_scripts\utility;
-#include maps\_zombiemode_utility;
 
 init_perk_setups()
 {
@@ -36,15 +35,13 @@ give_perks()
             continue;
         }
 
-        self maps\_zombiemode_perks::give_perk( perks[i], true );
+        self [[ getFunction( "maps/_zombiemode_perks", "give_perk" ) ]]( perks[i], true );
     }
 
-    if ( IsDefined( self._st_retaining_perks ) )
+    if ( !IsDefined( self._st_retaining_perks ) )
     {
-        return;
+        self thread player_retain_perks();
     }
-
-    self thread player_retain_perks();
 }
 
 player_retain_perks()
