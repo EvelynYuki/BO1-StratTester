@@ -32,6 +32,7 @@ open_blockers()
     open_doors();
     open_debris();
     open_airlocks();
+    open_windows();
 
     SetDvar( "zombie_unlock_all", "0" );
 }
@@ -124,4 +125,46 @@ open_airlocks()
         airlocks[i] notify( "trigger", get_players()[0], true );
         wait 0.05;
     }
+}
+
+open_windows()
+{
+    if ( !IsDefined( level.exterior_goals ) || GetDvar( "st_open_windows" ) == "0" )
+    {
+        return;
+    }
+
+	for ( i = 0; i < level.exterior_goals.size; i++ )
+	{
+		level.exterior_goals[i] thread destroy_window_chunks();
+	}
+}
+
+destroy_window_chunks()
+{
+	if ( !IsDefined( self.barrier_chunks ) )
+	{
+		return;
+	}
+
+	for ( i = 0; i < self.barrier_chunks.size; i++ )
+	{
+		chunk = self.barrier_chunks[i];
+
+		if ( chunk [[ getFunction( "maps/_zombiemode_utility", "get_chunk_state" ) ]]() == "destroyed" )
+		{
+			continue;
+		}
+
+		level thread [[ getFunction( "maps/_zombiemode_blockers", "remove_chunk" ) ]]( chunk, self, true );
+
+        // has to wait twice here, otherwise you'll encounter a g_spawn error from too many sounds played
+        wait_network_frame();
+        wait 0.05;
+	}
+
+	if ( IsDefined( self.clip ) )
+	{
+		self.clip ConnectPaths();
+	}
 }
