@@ -16,23 +16,30 @@ replace_func_safe( script_name, func_name, hook, priority )
     replaceFunc( func, hook, priority );
 }
 
-invoke_replaced_func( script_name, func_name, arg )
+invoke_replaced_func( script_name, func_name, arg1, arg2, arg3 )
 {
     func = getFunction( script_name, func_name );
 
     if ( !IsDefined( func ) )
     {
         printf( "ERROR: ^1Tried to invoke undefined func '" + script_name + "::" + func_name + "'" );
+        return undefined;
     }
 
     disableDetourOnce( func );
 
-    if ( IsDefined( arg ) )
+    if ( IsDefined( arg3 ) )
     {
-        [[ func ]]( arg );
+        return self [[ func ]]( arg1, arg2, arg3 );
     }
-    else
+    else if ( IsDefined( arg2 ) )
     {
-        [[ func ]]();
+        return self [[ func ]]( arg1, arg2 );
     }
+    else if ( IsDefined( arg1 ) )
+    {
+        return self [[ func ]]( arg1 );
+    }
+
+    return self [[ func ]]();
 }

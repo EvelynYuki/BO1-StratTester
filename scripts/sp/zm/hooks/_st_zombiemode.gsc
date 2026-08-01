@@ -269,5 +269,10 @@ ai_calculate_health_hook( round_number )
 
 take_additionalprimaryweapon_hook()
 {
-	return undefined;
+	if ( GetDvar( "st_retain_perks" ) == "1" )
+	{
+		return undefined;
+	}
+
+	return invoke_replaced_func( "maps/_zombiemode", "take_additionalprimaryweapon" );
 }
