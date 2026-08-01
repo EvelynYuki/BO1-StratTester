@@ -27,9 +27,13 @@ init_excluded_blockers()
 
 open_blockers()
 {
+    SetDvar( "zombie_unlock_all", "1" ); // so we don't lose points
+
     open_doors();
     open_debris();
     open_airlocks();
+
+    SetDvar( "zombie_unlock_all", "0" );
 }
 
 open_doors()
