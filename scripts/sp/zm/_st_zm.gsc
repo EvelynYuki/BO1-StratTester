@@ -88,6 +88,7 @@ zm_init_dvars()
 
 	// perk options
 	init_dvar( "st_perk_setup", 				"setup" );
+	init_dvar( "st_retain_perks", 				"1" );
 
 	// powerup options
     init_dvar( "st_disable_powerups", 			"1", 			::disable_powerups_callback );

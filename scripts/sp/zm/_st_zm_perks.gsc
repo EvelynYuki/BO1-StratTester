@@ -52,7 +52,11 @@ player_retain_perks()
     for ( ;; )
     {
         self waittill( "player_revived" );
-        self thread give_perks();
+
+        if ( GetDvar( "st_retain_perks" ) == "1" )
+        {
+            self thread give_perks();
+        }
     }
 }
 
