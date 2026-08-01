@@ -36,14 +36,14 @@ init_dvars_hook()
 
 round_start_hook()
 {
-	scripts\sp\_st::post_zm_init();
+	scripts\sp\zm\_st_zm::pre_round_start();
 	invoke_replaced_func( "maps/_zombiemode", "round_start" );
 }
 
 round_think_hook()
 {
 	// Strat Tester: override the round and other variables
-	scripts\sp\_st::pre_round_think();
+	scripts\sp\zm\_st_zm::pre_round_think();
 
 	// VANILLA
 	for ( ;; )

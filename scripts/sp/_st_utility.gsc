@@ -1,6 +1,29 @@
 #include maps\_utility;
 #include common_scripts\utility;
 
+/*
+	Sends a message to clientscripts, see _st.csc for how this is handled on the client's end.
+	Format is <name>:<message>.
+*/
+send_message_to_csc( name, message )
+{
+	csc_message = name + ":" + message;
+
+	if( IsDefined( self ) && IsPlayer( self ) )
+	{
+		SetClientSysState( "client_systems", csc_message, self );
+	}
+	else
+	{
+		players = get_players();
+
+		for ( i = 0; i < players.size; i++ )
+		{
+			SetClientSysState( "client_systems", csc_message, players[i] );
+		}
+	}
+}
+
 format_seconds( seconds )
 {
 	hours = Int( seconds / 3600 );
@@ -37,28 +60,13 @@ set_timer( timer_dvar, seconds )
 	}
 }
 
-/*
-	Sends a message to clientscripts, see _st.csc for how this is handled on the client's end.
-	Format is <name>:<message>.
-*/
-send_message_to_csc( name, message )
+nullstub()
 {
-	csc_message = name + ":" + message;
-
-	if( IsDefined( self ) && IsPlayer( self ) )
-	{
-		SetClientSysState( "client_systems", csc_message, self );
-	}
-	else
-	{
-		players = get_players();
-
-		for ( i = 0; i < players.size; i++ )
-		{
-			SetClientSysState( "client_systems", csc_message, players[i] );
-		}
-	}
 }
+
+//////////////////////////////////
+//				ZM
+/////////////////////////////////
 
 // self = zombie
 did_zombie_bleedout()
@@ -79,10 +87,7 @@ get_zombie_count()
 	return level.zombie_total + [[ getFunction( "maps/_zombiemode_utility", "get_enemy_count" ) ]]();
 }
 
-/*
-	Useful for Der Riese, the more dog spawns that are active, the faster a player can play.
-	Credit: FurretCanWalk
-*/
+// from a furret test build
 get_active_dog_spawn_count()
 {
 	keys = GetArrayKeys( level.zones );
@@ -214,8 +219,4 @@ finish_round()
 			}
 		}
 	}
-}
-
-nullstub()
-{
 }

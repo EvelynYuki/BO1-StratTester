@@ -1,6 +1,3 @@
-#include maps\_utility;
-#include common_scripts\utility;
-
 register_callback( name, callback )
 {
     if ( !IsDefined( level._st_callbacks ) )
@@ -32,7 +29,7 @@ invoke_callbacks( name, threaded )
 
     for ( i = 0; i < level._st_callbacks[ name ].size; i++ )
     {
-        if ( is_true( threaded ) )
+        if ( threaded )
         {
             level thread [[ level._st_callbacks[ name ][i] ]]();
         }
