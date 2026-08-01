@@ -25,28 +25,39 @@ zm_init_hooks()
 {
 	// post zm setup, can't really hook main with replaceFunc, but this will suffice.
 	replace_func_safe( "maps/_zombiemode", "round_start", scripts\sp\zm\hooks\_st_zombiemode::round_start_hook, -1 );
+	
 	// remove magic_chest_movable init
 	replace_func_safe( "maps/_zombiemode", "init_dvars", scripts\sp\zm\hooks\_st_zombiemode::init_dvars_hook, -1 );
+	
 	// center the start delay timer
 	replace_func_safe( "maps/_zombiemode", "round_pause", scripts\sp\zm\hooks\_st_zombiemode::round_pause_hook, -1 );
+	
 	// various round options
 	replace_func_safe( "maps/_zombiemode", "round_think", scripts\sp\zm\hooks\_st_zombiemode::round_think_hook, -1 );
+	
 	// make window bleedouts count towards sph
 	replace_func_safe( "maps/_zombiemode", "round_spawn_failsafe", scripts\sp\zm\hooks\_st_zombiemode::round_spawn_failsafe_hook, -1 );
+	
 	// insta kill rounds
 	replace_func_safe( "maps/_zombiemode", "ai_calculate_health", scripts\sp\zm\hooks\_st_zombiemode::ai_calculate_health_hook, -1 );
+	
 	// kill out of bounds and weapons monitors
 	replace_func_safe( "maps/_zombiemode", "player_too_many_weapons_monitor", scripts\sp\_st_utility::nullstub, -1 );
 	replace_func_safe( "maps/_zombiemode", "player_out_of_playable_area_monitor", scripts\sp\_st_utility::nullstub, -1 );
+	
 	// dont take mule weapon on down
 	replace_func_safe( "maps/_zombiemode", "take_additionalprimaryweapon", scripts\sp\zm\hooks\_st_zombiemode::take_additionalprimaryweapon_hook, -1 );
+	
 	// perfect trades
 	replace_func_safe( "maps/_zombiemode_weapons", "treasure_chest_ChooseWeightedRandomWeapon", scripts\sp\zm\hooks\_st_zombiemode_weapons::treasure_chest_ChooseWeightedRandomWeapon_hook, -1 );
+	
 	// powerup stuff
 	replace_func_safe( "maps/_zombiemode_powerups", "get_valid_powerup", scripts\sp\zm\hooks\_st_zombiemode_powerups::get_valid_powerup_hook, -1 );
 	replace_func_safe( "maps/_zombiemode_powerups", "watch_for_drop", scripts\sp\zm\hooks\_st_zombiemode_powerups::watch_for_drop_hook, -1 );
+	
 	// sph hud
 	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\zm\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 );
+	
 	// stop large amounts of dogs from spawning in on der riese
 	replace_func_safe( "maps/zombie_cod5_factory_teleporter", "player_teleporting", scripts\sp\zm\hooks\_st_zombie_cod5_factory_teleporter::player_teleporting_hook, -1 );
 }
@@ -87,7 +98,7 @@ zm_init_dvars()
 	// game options
     init_dvar( "st_starting_points", 			"500000" ); 	// fast_restart required
     init_dvar( "st_turn_power_on", 				"1" ); 			// fast_restart required
-    //init_dvar( "st_open_doors", 				"1" ); 			// fast_restart required
+    init_dvar( "st_open_doors", 				"1" ); 			// fast_restart required
 }
 
 zm_on_player_spawned()
