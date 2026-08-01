@@ -12,9 +12,6 @@
 
 #define ST_VERSION "2.5"
 
-/*
-	Entry point for the mod, determines which mode to target.
-*/
 init()
 {
 	registerClientSys( "client_systems" ); // used for the hud across all modes
@@ -23,6 +20,7 @@ init()
 	SetDvar( "sv_cheats",  "1" );
 	SetDvar( "st_version", ST_VERSION );
 
+	// specific modes require specific setup
 	init_gametype();
 
 	level thread dvar_watcher();

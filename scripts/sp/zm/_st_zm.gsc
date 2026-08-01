@@ -126,7 +126,7 @@ horde_count_callback( new_value )
 
 insta_round_callback( new_value )
 {
-	finish_round();
+	scripts\sp\zm\_st_zm_utility::finish_round();
 }
 
 next_special_callback( new_value )
@@ -157,51 +157,6 @@ pre_round_start()
 	for ( i = 0; i < level._st_dvar_watchers.size; i++ )
 	{
 		[[ level._st_dvar_watchers[ keys[ i ] ].callback ]]( GetDvar( keys[ i ] ) );
-	}
-}
-
-override_next_special_round()
-{
-	level.dog_health = 1600;
-	level.dog_round_count = 5;
-	level.monkeys_encountered = 4;
-
-	switch ( GetDvarInt( "st_next_special_round" ) )
-	{
-	case 1: // 1 => 4/5 rounders like normal
-		level.next_dog_round = level.round_number + RandomIntRange( 3, 5 );
-		level.next_thief_round = level.round_number + RandomIntRange( 3, 5 );
-		level.next_monkey_round = level.round_number + RandomIntRange( 3, 5 );
-		level.prev_thief_round = level.next_thief_round;
-		break;
-
-	case 2: // 2 => 4 rounders
-		level.next_dog_round = level.round_number + 3;
-		level.next_thief_round = level.round_number + 3;
-		level.next_monkey_round = level.round_number + 3;
-		level.prev_thief_round = level.next_thief_round;
-		break;
-
-	case 3: // 3 => 5 rounders
-		level.next_dog_round = level.round_number + 4;
-		level.next_thief_round = level.round_number + 4;
-		level.next_monkey_round = level.round_number + 4;
-		level.prev_thief_round = level.next_thief_round;
-		break;
-
-	case 4: // 4 => every round
-		level.next_dog_round = level.round_number;
-		level.next_thief_round = level.round_number;
-		level.next_monkey_round = level.round_number;
-		level.prev_thief_round = level.next_thief_round;
-		break;
-
-	default:
-		level.next_dog_round = level.round_number + 1;
-		level.next_thief_round = level.round_number + 1;
-		level.next_monkey_round = level.round_number + 1;
-		level.prev_thief_round = level.next_thief_round;
-		break;
 	}
 }
 
@@ -247,4 +202,49 @@ pre_round_think()
 	}
 
 	override_next_special_round();
+}
+
+override_next_special_round()
+{
+	level.dog_health = 1600;
+	level.dog_round_count = 5;
+	level.monkeys_encountered = 4;
+
+	switch ( GetDvarInt( "st_next_special_round" ) )
+	{
+	case 1: // 1 => 4/5 rounders like normal
+		level.next_dog_round = level.round_number + RandomIntRange( 3, 5 );
+		level.next_thief_round = level.round_number + RandomIntRange( 3, 5 );
+		level.next_monkey_round = level.round_number + RandomIntRange( 3, 5 );
+		level.prev_thief_round = level.next_thief_round;
+		break;
+
+	case 2: // 2 => 4 rounders
+		level.next_dog_round = level.round_number + 3;
+		level.next_thief_round = level.round_number + 3;
+		level.next_monkey_round = level.round_number + 3;
+		level.prev_thief_round = level.next_thief_round;
+		break;
+
+	case 3: // 3 => 5 rounders
+		level.next_dog_round = level.round_number + 4;
+		level.next_thief_round = level.round_number + 4;
+		level.next_monkey_round = level.round_number + 4;
+		level.prev_thief_round = level.next_thief_round;
+		break;
+
+	case 4: // 4 => every round
+		level.next_dog_round = level.round_number;
+		level.next_thief_round = level.round_number;
+		level.next_monkey_round = level.round_number;
+		level.prev_thief_round = level.next_thief_round;
+		break;
+
+	default:
+		level.next_dog_round = level.round_number + 1;
+		level.next_thief_round = level.round_number + 1;
+		level.next_monkey_round = level.round_number + 1;
+		level.prev_thief_round = level.next_thief_round;
+		break;
+	}
 }

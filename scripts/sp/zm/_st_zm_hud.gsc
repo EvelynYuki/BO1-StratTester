@@ -138,7 +138,7 @@ zombie_counter()
 	{
 		wait_network_frame();
 
-		zombies = get_zombie_count();
+		zombies = scripts\sp\zm\_st_zm_utility::get_zombie_count();
 		if ( prev_zombies == zombies )
 		{
 			continue;
@@ -191,7 +191,7 @@ active_dog_spawns()
 	{
 		wait_network_frame();
 
-		count = get_active_dog_spawn_count();
+		count = scripts\sp\zm\_st_zm_utility::get_active_dog_spawn_count();
 		if ( prev_count == count )
 		{
 			continue;

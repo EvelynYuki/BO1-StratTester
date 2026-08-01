@@ -1,6 +1,3 @@
-/*
-    Safe replacement of any function in a loaded script.
-*/
 replace_func_safe( script_name, func_name, hook, priority )
 {
     func = getFunction( script_name, func_name );
@@ -19,10 +16,6 @@ replace_func_safe( script_name, func_name, hook, priority )
     replaceFunc( func, hook, priority );
 }
 
-/*
-    Disables the replacement of a replaced function once.
-    Usecase would be making a quick change in the top of a function and then letting it continue as normal.
-*/
 invoke_replaced_func( script_name, func_name, arg )
 {
     func = getFunction( script_name, func_name );
