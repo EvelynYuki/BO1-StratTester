@@ -583,14 +583,14 @@
 		CHOICE_DVARSTRINGLIST_VIS(6, "@MOD_GIVE_WEAPONS_PRESET", st_weapon_preset, { 
 			"@MOD_PRESET_HIGHROUND"; "highround"; 
 			"@MOD_PRESET_INSTA"; "instas"; 
-			"@MOD_PRESET_30SR"; "30sr"; 
+			"@MOD_PRESET_ROUND_SPEEDRUN"; "speedrun"; 
 			"@MOD_PRESET_NOPOWER"; "nopower";
 		}, ;, when(dvarString("ui_options_game_popup") == "weapon_options" && (dvarString("mapname") != "zombie_coast" || dvarString("mapname") != "zombie_theater") ) )
 		
 		CHOICE_DVARSTRINGLIST_VIS(6, "@MOD_GIVE_WEAPONS_PRESET", st_weapon_preset, { 
 			"@MOD_PRESET_HIGHROUND"; "highround"; 
 			"@MOD_PRESET_INSTA"; "instas"; 
-			"@MOD_PRESET_30SR"; "30sr"; 
+			"@MOD_PRESET_ROUND_SPEEDRUN"; "speedrun"; 
 			"@MOD_PRESET_NOPOWER"; "nopower";
 			"@MOD_PRESET_NOVAS"; "novas";
 		}, ;, when(dvarString("ui_options_game_popup") == "weapon_options" && dvarString("mapname") == "zombie_theater") )
@@ -598,7 +598,7 @@
 		CHOICE_DVARSTRINGLIST_VIS(6, "@MOD_GIVE_WEAPONS_PRESET", st_weapon_preset, { 
 			"@MOD_PRESET_HIGHROUND"; "highround"; 
 			"@MOD_PRESET_INSTA"; "instas"; 
-			"@MOD_PRESET_30SR"; "30sr"; 
+			"@MOD_PRESET_ROUND_SPEEDRUN"; "speedrun"; 
 			"@MOD_PRESET_NOPOWER"; "nopower";
 			"@MOD_PRESET_BOAT"; "boat"
 		}, ;, when(dvarString("ui_options_game_popup") == "weapon_options" && dvarString("mapname") == "zombie_coast") )

@@ -16,6 +16,7 @@ zm_init()
 	scripts\sp\zm\_st_zm_perks::init_perk_setups();
 	scripts\sp\zm\_st_zm_power::init_power_setups();
 	scripts\sp\zm\_st_zm_blockers::init_excluded_blockers();
+	scripts\sp\zm\_st_zm_weapons::init_weapon_presets();
 
 	level thread scripts\sp\zm\_st_zm_box::watch_for_new_box_location();
 	level thread zm_on_player_spawned();
@@ -100,8 +101,13 @@ zm_init_dvars()
     init_dvar( "st_starting_points", 			"500000" ); 	// fast_restart required
     init_dvar( "st_turn_power_on", 				"1" ); 			// fast_restart required
     init_dvar( "st_open_doors", 				"1" ); 			// fast_restart required
-
 	init_dvar( "st_fixed_backspeed", 			"1",			::set_backspeed );
+
+	// weapon options
+	init_dvar( "st_weapon_preset", 				"highround" );
+	init_dvar( "st_award_melee", 				"1" );
+	init_dvar( "st_award_mines", 				"1" );
+	init_dvar( "st_award_tacticals", 			"1" );
 }
 
 zm_on_player_spawned()
@@ -113,6 +119,7 @@ zm_on_player_spawned()
 		player.score = GetDvarInt( "st_starting_points" );
 		player thread scripts\sp\zm\_st_zm_hud::init_player_hud();
 		player thread scripts\sp\zm\_st_zm_perks::give_perks();
+		player thread scripts\sp\zm\_st_zm_weapons::give_weapon_preset();
 		
 		player thread set_backspeed( GetDvar( "st_fixed_backspeed" ) );
 	}
