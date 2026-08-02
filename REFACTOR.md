@@ -17,7 +17,7 @@
         - [x] Give Claymores
         - [x] Give Tacticals
         - [ ] Use Config Weapons
-        - [ ] Weapon Presets
+        - [x] Weapon Preset
     - [ ] Map Specific Options
         - [x] Active Dog Spawns (Der Riese)
         - [ ] Kills Per Shot (Moon, Der Riese, Nacht, Shi No Numa, Ascension, Kino Der Toten)

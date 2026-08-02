@@ -3,12 +3,21 @@
 
 // have to include these so that they load
 #include scripts\sp\zm\presets\_st_preset_zombie_theater;
+#include scripts\sp\zm\presets\_st_preset_zombie_pentagon;
+#include scripts\sp\zm\presets\_st_preset_zombie_cosmodrome;
+#include scripts\sp\zm\presets\_st_preset_zombie_coast;
+#include scripts\sp\zm\presets\_st_preset_zombie_temple;
+#include scripts\sp\zm\presets\_st_preset_zombie_moon;
+#include scripts\sp\zm\presets\_st_preset_zombie_cod5_prototype;
+#include scripts\sp\zm\presets\_st_preset_zombie_cod5_asylum;
+#include scripts\sp\zm\presets\_st_preset_zombie_cod5_sumpf;
+#include scripts\sp\zm\presets\_st_preset_zombie_cod5_factory;
 
 init_weapon_presets()
 {
     level._st_weapon_presets = [];
-    level._st_melee_weapon  = [];
-    level._st_mine_trigger  = [];
+    level._st_melee_weapon = undefined;
+    level._st_mine_trigger = undefined;
 
     register_presets();
 }
@@ -23,22 +32,22 @@ register_presets()
     }
 }
 
-register_solo_preset( preset_name, index, wpn1, wpn2, wpn3, tactical_id )
+register_solo_preset( preset_name, wpn1, wpn2, wpn3, tactical )
 {
-    register_weapon_preset( "solo", preset_name, index, wpn1, wpn2, wpn3, tactical_id );
+    register_weapon_preset( "solo", preset_name, 0, wpn1, wpn2, wpn3, tactical );
 }
 
-register_coop_preset( preset_name, index, wpn1, wpn2, wpn3, tactical_id )
+register_coop_preset( preset_name, index, wpn1, wpn2, wpn3, tactical )
 {
-    register_weapon_preset( "coop", preset_name, index, wpn1, wpn2, wpn3, tactical_id );
+    register_weapon_preset( "coop", preset_name, index, wpn1, wpn2, wpn3, tactical );
 }
 
-register_weapon_preset( mode, preset_name, index, wpn1, wpn2, wpn3, tactical_id )
+register_weapon_preset( mode, preset_name, index, wpn1, wpn2, wpn3, tactical )
 {
-    level._st_weapon_presets[ mode ][ preset_name ][ index ] = build_weapon_preset( wpn1, wpn2, wpn3, tactical_id );
+    level._st_weapon_presets[ mode ][ preset_name ][ index ] = build_weapon_preset( wpn1, wpn2, wpn3, tactical );
 }
 
-build_weapon_preset( wpn1, wpn2, wpn3, tactical_id )
+build_weapon_preset( wpn1, wpn2, wpn3, tactical )
 {
     weapons = [];
 
@@ -57,14 +66,14 @@ build_weapon_preset( wpn1, wpn2, wpn3, tactical_id )
         weapons[ weapons.size ] = wpn3;
     }
 
-    if ( !IsDefined( tactical_id ) )
+    if ( !IsDefined( tactical ) )
     {
-        tactical_id = "";
+        tactical = "";
     }
 
     preset = SpawnStruct();
     preset.weapons = weapons;
-    preset.tactical_id = tactical_id;
+    preset.tactical = tactical;
     
     return preset;
 }
@@ -98,6 +107,12 @@ get_weapon_preset( mode, index )
         preset_name = "highround";
     }
 
+    // COTD no bleeds doesn't exist in coop
+    if ( get_player_mode() == "coop" && preset_name == "nobleeds" )
+    {
+        preset_name = "highround";
+    }
+
     return level._st_weapon_presets[ mode ][ preset_name ][ index ];
 }
 
@@ -116,22 +131,7 @@ give_weapon_preset()
 
     if ( GetDvar( "st_give_weapons" ) == "1" )
     {
-        self TakeWeapon( "m1911_zm" );
-
-        for ( i = 0; i < preset.weapons.size; i++ )
-        {
-            if ( i == 2 && !self HasPerk( "specialty_additionalprimaryweapon" ) )
-            {
-                continue;
-            }
-
-            self give_weapon( preset.weapons[i] );
-        }
-
-        if ( preset.weapons.size > 0 )
-        {
-            self SwitchToWeapon( preset.weapons[0] );
-        }
+        self apply_weapons( index, preset );
     }
 
     if ( GetDvar( "st_award_melee" ) == "1" )
@@ -146,8 +146,97 @@ give_weapon_preset()
 
     if ( GetDvar( "st_award_tacticals" ) == "1" )
     {
-        self thread give_tactical( preset.tactical_id );
+        self thread give_tactical( get_player_tactical( index, preset ) );
     }
+}
+
+apply_weapons( index, preset )
+{
+    self TakeWeapon( "m1911_zm" );
+
+    weapons = get_player_weapons( index, preset );
+
+    for ( i = 0; i < weapons.size; i++ )
+    {
+        if ( i == 2 && !self HasPerk( "specialty_additionalprimaryweapon" ) )
+        {
+            continue;
+        }
+
+        self give_weapon( weapons[i] );
+    }
+
+    if ( weapons.size > 0 )
+    {
+        self SwitchToWeapon( weapons[0] );
+    }
+}
+
+get_player_weapons( index, preset )
+{
+    weapons = [];
+
+    for ( slot = 0; slot < 3; slot++ )
+    {
+        weapon = get_weapon_override( index, slot );
+
+        if ( !IsDefined( weapon ) && slot < preset.weapons.size )
+        {
+            weapon = preset.weapons[ slot ];
+        }
+
+        if ( IsDefined( weapon ) && weapon != "" )
+        {
+            weapons[ weapons.size ] = weapon;
+        }
+    }
+
+    return weapons;
+}
+
+get_weapon_override( index, slot )
+{
+    if ( GetDvar( "st_use_cfg_weapons" ) == "1" )
+    {
+        return undefined;
+    }
+
+    dvar_name = "st_" + index + "_wpn" + ( slot + 1 );
+    weapon = GetDvar( dvar_name );
+
+    if ( weapon == "" )
+    {
+        return undefined;
+    }
+
+    if ( !is_weapon_valid_for_map( weapon ) )
+    {
+        return undefined;
+    }
+
+    return weapon;
+}
+
+get_player_tactical( index, preset )
+{
+    tactical = GetDvar( "st_" + index + "_tact" );
+
+    if ( tactical != "" )
+    {
+        return tactical;
+    }
+
+    return preset.tactical;
+}
+
+is_weapon_valid_for_map( weapon )
+{
+    if ( IsDefined( level.zombie_weapons[ weapon ] ) )
+    {
+        return true;
+    }
+
+    return [[ getFunction( "maps/_zombiemode_weapons", "is_weapon_upgraded" ) ]]( weapon );
 }
 
 give_weapon( weapon )
@@ -211,23 +300,23 @@ award_mines()
     }
 }
 
-give_tactical( tactical_id )
+give_tactical( tactical )
 {
     level endon( "end_game" );
     self endon( "disconnect" );
 
     level waittill( "start_of_round" );
 
-    func = get_tacticle_func( tactical_id );
+    func = get_tacticle_func( tactical );
     if ( IsDefined( func ) )
     {
         self [[ func ]]();
     }
 }
 
-get_tacticle_func( tactical_id )
+get_tacticle_func( tactical )
 {
-    switch ( tactical_id )
+    switch ( tactical )
     {
         case "zombie_black_hole_bomb":
             return getFunction( "maps/_zombiemode_weap_black_hole_bomb", "player_give_black_hole_bomb" );

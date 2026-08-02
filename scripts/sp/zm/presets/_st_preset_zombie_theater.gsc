@@ -4,10 +4,10 @@ preset_zombie_theater()
 {
     tacticle = "zombie_cymbal_monkey";
 
-    register_solo_preset( "nopower",     0,  "thundergun_zm",                    "ray_gun_zm",                       "",                     tacticle );
-    register_solo_preset( "speedrun",    0,  "thundergun_upgraded_zm",           "ray_gun_upgraded_zm",              "mp40_zm",              tacticle );
-    register_solo_preset( "novas",       0,  "thundergun_upgraded_zm",           "crossbow_explosive_upgraded_zm",   "cz75dw_upgraded_zm",   tacticle );
     register_solo_preset( "highround",   0,  "thundergun_zm",                    "mpl_zm",                           "",                     tacticle );
+    register_solo_preset( "speedrun",    0,  "thundergun_upgraded_zm",           "ray_gun_upgraded_zm",              "m1911_upgraded_zm",    tacticle );
+    register_solo_preset( "nopower",     0,  "thundergun_zm",                    "ray_gun_zm",                       "",                     tacticle );
+    register_solo_preset( "novas",       0,  "thundergun_upgraded_zm",           "crossbow_explosive_upgraded_zm",   "cz75dw_upgraded_zm",   tacticle );
 
     register_coop_preset( "highround",   0,  "thundergun_zm",                    "mpl_zm",                           "ray_gun_zm",           tacticle );
     register_coop_preset( "highround",   1,  "ray_gun_zm",                       "mpl_zm",                           "",                     tacticle );
