@@ -555,7 +555,7 @@
 
 		POPUP_TITLE_VIS( 90 10 120 80, "@MOD_WEAPON_OPTIONS", when(dvarString("ui_options_game_popup") == "weapon_options") )
 
-		CHOICE_DVARSTRINGLIST_VIS(1, "@MOD_GIVE_WEAPON", st_give_weapons, { 
+		CHOICE_DVARSTRINGLIST_VIS(1, "@MOD_GIVE_WEAPONS", st_give_weapons, { 
 			"@MOD_ENABLED"; "1"; 
 			"@MOD_DISABLED"; "0" 
 		}, ;, when(dvarString("ui_options_game_popup") == "weapon_options"))
@@ -565,7 +565,7 @@
 			"@MOD_DISABLED"; "0" 
 		}, ;, when(dvarString("ui_options_game_popup") == "weapon_options"))
 
-		CHOICE_DVARSTRINGLIST_VIS(3, "@MOD_GIVE_WEAPON_MINE", st_award_mines, { 
+		CHOICE_DVARSTRINGLIST_VIS(3, "@MOD_GIVE_WEAPON_CLAYMORES", st_award_mines, { 
 			"@MOD_ENABLED"; "1"; 
 			"@MOD_DISABLED"; "0" 
 		}, ;, when(dvarString("ui_options_game_popup") == "weapon_options"))

@@ -12,12 +12,12 @@
     - [x] Perks & Drops
     - [x] Game Options
     - [ ] Weapon Options
-        - [ ] Give Weapons
-        - [ ] Give Melee Weapon
-        - [ ] Give Claymores
-        - [ ] Give Tacticals
+        - [x] Give Weapons
+        - [x] Give Bowie Knife
+        - [x] Give Claymores
+        - [x] Give Tacticals
         - [ ] Use Config Weapons
-        - [ ] Weapon Preset
+        - [ ] Weapon Presets
     - [ ] Map Specific Options
         - [x] Active Dog Spawns (Der Riese)
         - [ ] Kills Per Shot (Moon, Der Riese, Nacht, Shi No Numa, Ascension, Kino Der Toten)

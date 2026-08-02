@@ -114,21 +114,24 @@ give_weapon_preset()
         return;
     }
 
-    self TakeWeapon( "m1911_zm" );
-
-    for ( i = 0; i < preset.weapons.size; i++ )
+    if ( GetDvar( "st_give_weapons" ) == "1" )
     {
-        if ( i == 2 && !self HasPerk( "specialty_additionalprimaryweapon" ) )
+        self TakeWeapon( "m1911_zm" );
+
+        for ( i = 0; i < preset.weapons.size; i++ )
         {
-            continue;
+            if ( i == 2 && !self HasPerk( "specialty_additionalprimaryweapon" ) )
+            {
+                continue;
+            }
+
+            self give_weapon( preset.weapons[i] );
         }
 
-        self give_weapon( preset.weapons[i] );
-    }
-
-    if ( preset.weapons.size > 0 )
-    {
-        self SwitchToWeapon( preset.weapons[0] );
+        if ( preset.weapons.size > 0 )
+        {
+            self SwitchToWeapon( preset.weapons[0] );
+        }
     }
 
     if ( GetDvar( "st_award_melee" ) == "1" )

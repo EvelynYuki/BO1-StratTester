@@ -105,6 +105,7 @@ zm_init_dvars()
 
 	// weapon options
 	init_dvar( "st_weapon_preset", 				"highround" );
+	init_dvar( "st_give_weapons", 				"1" );
 	init_dvar( "st_award_melee", 				"1" );
 	init_dvar( "st_award_mines", 				"1" );
 	init_dvar( "st_award_tacticals", 			"1" );
