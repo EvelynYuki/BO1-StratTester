@@ -100,6 +100,8 @@ zm_init_dvars()
     init_dvar( "st_starting_points", 			"500000" ); 	// fast_restart required
     init_dvar( "st_turn_power_on", 				"1" ); 			// fast_restart required
     init_dvar( "st_open_doors", 				"1" ); 			// fast_restart required
+
+	init_dvar( "st_fixed_backspeed", 			"1",			::set_backspeed );
 }
 
 zm_on_player_spawned()
@@ -111,6 +113,8 @@ zm_on_player_spawned()
 		player.score = GetDvarInt( "st_starting_points" );
 		player thread scripts\sp\zm\_st_zm_hud::init_player_hud();
 		player thread scripts\sp\zm\_st_zm_perks::give_perks();
+		
+		player thread set_backspeed( GetDvar( "st_fixed_backspeed" ) );
 	}
 }
 
@@ -258,5 +262,20 @@ override_next_special_round()
 		level.next_monkey_round = level.round_number + 1;
 		level.prev_thief_round = level.next_thief_round;
 		break;
+	}
+}
+
+set_backspeed( value )
+{
+    level endon( "end_game" );
+    self endon( "disconnect" );
+
+	if ( value == "1" )
+	{
+    	self SetClientDvars( "player_backSpeedScale", "1", "player_strafeSpeedScale", "1" );
+	}
+	else
+	{
+    	self SetClientDvars( "player_backSpeedScale", "0.7", "player_strafeSpeedScale", "0.8" );
 	}
 }

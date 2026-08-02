@@ -10,14 +10,7 @@
     - [x] Round Options
     - [x] Box Options
     - [x] Perks & Drops
-    - [ ] Game Options
-        - [x] Starting Points
-        - [x] Mule Kick
-        - [x] Power
-        - [x] Open Doors
-        - [ ] Open Windows
-        - [ ] Fixed Backspeed
-        - [x] Infinite Ammo (use player_sustainAmmo instead)
+    - [x] Game Options
     - [ ] Weapon Options
         - [ ] Give Weapons
         - [ ] Give Melee Weapon

@@ -226,9 +226,9 @@
 				setDvar st_weapon_preset "highround";
 			}
 
-			if (dvarString(st_backspeed_fix) == "")
+			if (dvarString(st_fixed_backspeed) == "")
 			{
-				setDvar st_backspeed_fix "1";
+				setDvar st_fixed_backspeed "1";
 			}
 
 			if (dvarString(st_perfect_trades) == "")
@@ -547,7 +547,7 @@
 		CHOICE_DVARSTRINGLIST_VIS(2, "@MOD_POWER_ON", st_turn_power_on, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
 		CHOICE_DVARSTRINGLIST_VIS(3, "@MOD_DOORS_OPEN", st_open_doors, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
 		CHOICE_DVARSTRINGLIST_VIS(4, "@MOD_WINDOWS_OPEN", st_open_windows, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
-		CHOICE_DVARSTRINGLIST_VIS(5, "@MOD_BACKSPEED_ENABLED", st_backspeed_fix, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
+		CHOICE_DVARSTRINGLIST_VIS(5, "@MOD_BACKSPEED_ENABLED", st_fixed_backspeed, { "@MOD_ON"; "1"; "@MOD_OFF"; "0" }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
 		CHOICE_DVARSTRINGLIST_VIS(6, "@MOD_INFINITE_AMMO", player_sustainAmmo, { "@MOD_ON"; 1; "@MOD_OFF"; 0 }, ;, when(dvarString("ui_options_game_popup") == "game_options"))
 
 
