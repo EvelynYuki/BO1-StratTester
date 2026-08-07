@@ -12,8 +12,6 @@ zm_init()
 	zm_init_hooks();
 	zm_init_dvars();
 
-	level.game_started = 0; // this is needed for moon, apparently
-
 	scripts\sp\_st_callbacks::register_callback( "between_round_over", ::override_next_special_round );
 
 	scripts\sp\zm\_st_zm_hud::init_hud();
@@ -48,8 +46,8 @@ zm_init_hooks()
 	replace_func_safe( "maps/_zombiemode", "ai_calculate_health", scripts\sp\zm\hooks\_st_zombiemode::ai_calculate_health_hook, -1 );
 	
 	// kill out of bounds and weapons monitors
-	replace_func_safe( "maps/_zombiemode", "player_too_many_weapons_monitor", scripts\sp\_st_utility::nullstub, -1 );
-	replace_func_safe( "maps/_zombiemode", "player_out_of_playable_area_monitor", scripts\sp\_st_utility::nullstub, -1 );
+	replace_func_safe( "maps/_zombiemode", "player_too_many_weapons_monitor", scripts\sp\_st_utility::nullsub, -1 );
+	replace_func_safe( "maps/_zombiemode", "player_out_of_playable_area_monitor", scripts\sp\_st_utility::nullsub, -1 );
 	
 	// dont take mule weapon on down
 	replace_func_safe( "maps/_zombiemode", "take_additionalprimaryweapon", scripts\sp\zm\hooks\_st_zombiemode::take_additionalprimaryweapon_hook, -1 );
@@ -72,10 +70,16 @@ zm_init_hooks()
 
 	// moon astro toggle
 	replace_func_safe( "maps/_zombiemode_ai_astro", "astro_zombie_manager", scripts\sp\zm\hooks\_st_zombiemode_ai_astro::astro_zombie_manager_hook, -1 );
+
+	// kill excavator vox on moon
+	replace_func_safe( "maps/zombie_moon_digger", "play_digger_start_vox", scripts\sp\zm\hooks\_st_zombie_moon_digger::play_digger_start_vox_hook, -1 );
+	replace_func_safe( "maps/zombie_moon_digger", "play_timer_vox", scripts\sp\zm\hooks\_st_zombie_moon_digger::play_timer_vox_hook, -1 );
 }
 
 zm_init_dvars()
 {
+	level.game_started = 0;
+
 	// vanilla dvars
 	init_dvar( "magic_chest_movable", 						"1", 					::chest_movable_callback );
     init_dvar( "scr_zm_extra_perk_all", 					"1" ); 					// fast_restart required
@@ -122,11 +126,14 @@ zm_init_dvars()
 	init_dvar( "st_award_tacticals", 						"1" );
 
 	// map options
-    init_dvar( "st_zombie_pentagon_disabled_window1", 		"conference_ne", 		::windows_changed_callback ); // five
-    init_dvar( "st_zombie_pentagon_disabled_window2", 		"hallway_e", 			::windows_changed_callback ); // five
-	init_dvar( "st_novas_active", 							"0" ); // kino, five, moon
-	init_dvar( "st_shang_special_zombies", 					"0",					::shang_special_zombies_changed_callback ); // shang
-	init_dvar( "st_astro_active", 							"0",					::astro_changed_callback ); // moon
+    init_dvar( "st_zombie_pentagon_disabled_window1", 		"conference_ne", 		::windows_changed_callback );
+    init_dvar( "st_zombie_pentagon_disabled_window2", 		"hallway_e", 			::windows_changed_callback );
+	init_dvar( "st_novas_active", 							"0" );
+	init_dvar( "st_shang_special_zombies", 					"0",					::shang_special_zombies_changed_callback );
+	init_dvar( "st_astro_active", 							"0",					::astro_changed_callback );
+	init_dvar( "st_digger_bio", 							"0" );
+	init_dvar( "st_digger_t6", 								"0" );
+	init_dvar( "st_digger_t11", 							"0" );
 }
 
 zm_on_player_spawned()
@@ -153,9 +160,17 @@ pre_round_start()
 	// disable powerups
 	disable_powerups_callback( GetDvar( "st_disable_powerups" ) );
 
+	// make the excavators haul ass
+	level.diggers_global_time = 5;
+
 	// game options
 	level thread scripts\sp\zm\_st_zm_power::turn_on_power();
 	level thread scripts\sp\zm\_st_zm_blockers::open_blockers();
+
+	if ( level.script == "zombie_moon" )
+	{
+		level thread scripts\sp\zm\_st_zm_excavators::excavator_watcher();
+	}
 
 	// some vanilla values have to be set here, such as level.zombie_ai_limit
 	keys = GetArrayKeys( level._st_dvar_watchers );

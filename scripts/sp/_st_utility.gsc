@@ -56,6 +56,6 @@ set_timer( timer_dvar, seconds )
 	}
 }
 
-nullstub()
+nullsub()
 {
 }
