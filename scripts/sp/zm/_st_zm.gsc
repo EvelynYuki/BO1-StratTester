@@ -12,6 +12,8 @@ zm_init()
 	zm_init_hooks();
 	zm_init_dvars();
 
+	level.game_started = 0; // this is needed for moon, apparently
+
 	scripts\sp\_st_callbacks::register_callback( "between_round_over", ::override_next_special_round );
 
 	scripts\sp\zm\_st_zm_hud::init_hud();
@@ -37,6 +39,7 @@ zm_init_hooks()
 	
 	// various round options
 	replace_func_safe( "maps/_zombiemode", "round_think", scripts\sp\zm\hooks\_st_zombiemode::round_think_hook, -1 );
+	replace_func_safe( "maps/zombie_moon", "moon_round_think_func", scripts\sp\zm\hooks\_st_zombie_moon::moon_round_think_func_hook, -1 );
 	
 	// make window bleedouts count towards sph
 	replace_func_safe( "maps/_zombiemode", "round_spawn_failsafe", scripts\sp\zm\hooks\_st_zombiemode::round_spawn_failsafe_hook, -1 );
@@ -191,10 +194,14 @@ pre_round_think()
 	}
 
 	// starting delay, but only if its not 0 (refactor change)
-	start_delay = GetDvarInt( "st_start_delay" );
-	if ( start_delay > 0 )
+	// do not do this here on moon, as it requires the player to teleport
+	if ( level.script != "zombie_moon" )
 	{
-		[[ getFunction( "maps/_zombiemode", "round_pause" ) ]]( start_delay );
+		start_delay = GetDvarInt( "st_start_delay" );
+		if ( start_delay > 0 )
+		{
+			[[ getFunction( "maps/_zombiemode", "round_pause" ) ]]( start_delay );
+		}
 	}
 
 	// have to wait on five, as the doc rounds get reset

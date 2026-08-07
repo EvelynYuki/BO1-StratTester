@@ -28,7 +28,7 @@ astro_zombie_manager_hook()
         }
 
 		// Strat Tester: automatically spawn the astronaut when they enable it
-		if ( [[ getFunction( "maps/_zombiemode_ai_astro", "astro_zombie_can_spawn" ) ]]() || GetDvar( "st_astro_active" ) == "1" )
+		if ( [[ getFunction( "maps/_zombiemode_ai_astro", "astro_zombie_can_spawn" ) ]]() && GetDvar( "st_astro_active" ) == "1" )
 		{
 			astro = spawner [[ getFunction( "maps/_zombiemode_ai_astro", "astro_zombie_spawn" ) ]]();
 			if ( !spawn_failed( astro ) )
