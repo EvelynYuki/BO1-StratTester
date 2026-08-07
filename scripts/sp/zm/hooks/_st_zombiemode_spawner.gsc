@@ -67,6 +67,13 @@ zombie_death_event_hook( zombie )
 		attacker = zombie.attacker;
 		weapon = zombie.damageWeapon;
 
+		if ( zombie [[ getFunction( "maps/_zombiemode_weap_tesla", "enemy_killed_by_tesla" ) ]]() ||
+		 	zombie [[ getFunction( "maps/_zombiemode_weap_thundergun", "enemy_killed_by_thundergun" ) ]]() ||
+			is_true( zombie.microwavegun_death ) )
+		{
+			zombie.attacker.wonder_weapon_kills++;
+		}
+
 		bbPrint( "zombie_kills: round %d zombietype zombie damagetype %s damagelocation %s playername %s playerweapon %s playerx %f playery %f playerz %f zombiex %f zombiey %f zombiez %f",
 				level.round_number, damagemod, damageloc, attacker.playername, weapon, attacker.origin, zombie.origin );
 	}

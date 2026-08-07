@@ -59,7 +59,7 @@ zm_init_hooks()
 	replace_func_safe( "maps/_zombiemode_powerups", "get_valid_powerup", scripts\sp\zm\hooks\_st_zombiemode_powerups::get_valid_powerup_hook, -1 );
 	replace_func_safe( "maps/_zombiemode_powerups", "watch_for_drop", scripts\sp\zm\hooks\_st_zombiemode_powerups::watch_for_drop_hook, -1 );
 	
-	// sph hud
+	// sph and kills per shot
 	replace_func_safe( "maps/_zombiemode_spawner", "zombie_death_event", scripts\sp\zm\hooks\_st_zombiemode_spawner::zombie_death_event_hook, -1 );
 	
 	// stop large amounts of dogs from spawning in on der riese

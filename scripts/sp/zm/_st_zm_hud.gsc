@@ -18,6 +18,7 @@ init_hud()
 	level._st_hud[ level._st_hud.size ] = ::zombie_counter;
 	level._st_hud[ level._st_hud.size ] = ::current_zone;
 	level._st_hud[ level._st_hud.size ] = ::health_bar;
+	level._st_hud[ level._st_hud.size ] = ::kills_per_shot;
 
 	level._st_round_over = false;
 
@@ -34,6 +35,8 @@ init_player_hud()
 	{
 		self thread [[ level._st_hud[i] ]]();
 	}
+
+	self thread wonder_weapon_shots_watcher();
 }
 
 round_start_callback()
@@ -41,6 +44,13 @@ round_start_callback()
 	level._st_round_kills = 0;
 	level._st_round_over = false;
 	level._st_round_start_time = Int( GetTime() / 1000 );
+
+	players = GetPlayers();
+	for ( i = 0; i < players.size; i++ )
+	{
+		players[i].wonder_weapon_shots = 0;
+		players[i].wonder_weapon_kills = 0;	
+	}
 }
 
 round_end_callback()
@@ -199,5 +209,49 @@ active_dog_spawns()
 
 		prev_count = count;
 		self SetClientDvar( "st_hud_active_dog_spawns_value", count );
+	}
+}
+
+kills_per_shot()
+{
+	level endon( "end_game" );
+
+	prev_average = 0;
+
+	for ( ;; )
+	{
+		wait_network_frame();
+
+		average = 0;
+		if ( self.wonder_weapon_kills > 0 && self.wonder_weapon_shots > 0 )
+		{
+			average = Int( self.wonder_weapon_kills / self.wonder_weapon_shots * 100 ) / 100; // only 2 decimal places
+		}
+
+		if ( average == prev_average )
+		{
+			continue;
+		}
+
+		prev_average = average;
+		self SetClientDvar( "st_hud_kills_per_shot", average );
+	}
+}
+
+wonder_weapon_shots_watcher()
+{
+	self.wonder_weapon_shots = 0;
+	self.wonder_weapon_kills = 0;
+
+	for ( ;; )
+	{
+		self waittill( "weapon_fired", weapon );
+
+		if ( weapon == "thundergun_zm" || weapon == "thundergun_upgraded_zm" ||
+			weapon == "tesla_gun_zm" || weapon == "tesla_gun_upgraded_zm" ||
+			weapon == "microwavegun_zm" || weapon == "microwavegun_upgraded_zm" )
+		{
+			self.wonder_weapon_shots++;
+		}
 	}
 }

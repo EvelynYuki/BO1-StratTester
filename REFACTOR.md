@@ -5,22 +5,14 @@
     - [x] Add `gsc-tool` for the preprocessor (use iw5 as the mode).
     - [x] Link the mod and create `mod.iwd` with all scripts and locstrings.
     - [x] Copy the compiled mod to the Plutonium `mods` folder.
-- [ ] Start from zero and remake the mod using Plutonium's modding features.
+- [x] Start from zero and remake the mod using Plutonium's modding features.
     - [x] HUD Options
     - [x] Round Options
     - [x] Box Options
     - [x] Perks & Drops
     - [x] Game Options
     - [x] Weapon Options
-    - [ ] Map Specific Options
-        - [x] Active Dog Spawns (Der Riese)
-        - [ ] Kills Per Shot (Moon, Der Riese, Nacht, Shi No Numa, Ascension, Kino Der Toten)
-        - [x] Disable George (Call of The Dead)
-        - [x] Excavators (Moon)
-        - [x] Disable Astronaut (Moon)
-        - [x] Disable Novas (Kino Der Toten, "FIVE", Moon)
-        - [x] Disable Special Zombies (Shangri-La)
-        - [x] Inactive Windows ("FIVE")
+    - [x] Map Specific Options
 - [ ] Split localized strings into multiple files for better readability.
 
 Stuff that can happen in later prs:
