@@ -115,9 +115,11 @@ zm_init_dvars()
 	init_dvar( "st_award_mines", 							"1" );
 	init_dvar( "st_award_tacticals", 						"1" );
 
-	// five windows
-    init_dvar( "st_zombie_pentagon_disabled_window1", 		"conference_ne", 		::windows_changed_callback );
-    init_dvar( "st_zombie_pentagon_disabled_window2", 		"hallway_e", 			::windows_changed_callback );
+	// map options
+    init_dvar( "st_zombie_pentagon_disabled_window1", 		"conference_ne", 		::windows_changed_callback ); // five
+    init_dvar( "st_zombie_pentagon_disabled_window2", 		"hallway_e", 			::windows_changed_callback ); // five
+	init_dvar( "st_novas_active", 							"0" ); // kino, five, moon
+	init_dvar( "st_shang_special_zombies", 					"0" ); // shang
 }
 
 zm_on_player_spawned()
@@ -172,6 +174,26 @@ disable_powerups_callback( new_value )
 	level.mutators[ "mutator_noPowerups" ] = new_value == "1";
 }
 
+backspeed_changed_callback( value )
+{
+    level endon( "end_game" );
+    self endon( "disconnect" );
+
+	if ( value == "1" )
+	{
+    	self SetClientDvars( "player_backSpeedScale", "1", "player_strafeSpeedScale", "1" );
+	}
+	else
+	{
+    	self SetClientDvars( "player_backSpeedScale", "0.7", "player_strafeSpeedScale", "0.8" );
+	}
+}
+
+windows_changed_callback( value )
+{
+	[[ getFunction( "maps/_zombiemode_zone_manager", "reinit_zone_spawners" ) ]]();
+}
+
 pre_round_start()
 {
 	// max out the perk limit depending on whats in the map, customs can have a ton more
@@ -184,6 +206,7 @@ pre_round_start()
 	// game options
 	level thread scripts\sp\zm\_st_zm_power::turn_on_power();
 	level thread scripts\sp\zm\_st_zm_blockers::open_blockers();
+	level thread disable_special_zombies();
 
 	// some vanilla values have to be set here, such as level.zombie_ai_limit
 	keys = GetArrayKeys( level._st_dvar_watchers );
@@ -282,22 +305,14 @@ override_next_special_round()
 	}
 }
 
-set_backspeed( value )
+disable_special_zombies()
 {
-    level endon( "end_game" );
-    self endon( "disconnect" );
-
-	if ( value == "1" )
+	if ( GetDvar( "st_shang_special_zombies" ) == "1" || level.script != "zombie_temple" )
 	{
-    	self SetClientDvars( "player_backSpeedScale", "1", "player_strafeSpeedScale", "1" );
+		return;
 	}
-	else
-	{
-    	self SetClientDvars( "player_backSpeedScale", "0.7", "player_strafeSpeedScale", "0.8" );
-	}
-}
 
-windows_changed_callback( value )
-{
-	[[ getFunction( "maps/_zombiemode_zone_manager", "reinit_zone_spawners" ) ]]();
+	flag_wait( "all_players_spawned" );
+	level.napalm_zombie_spawners = [];
+	level.sonic_zombie_spawners = [];
 }

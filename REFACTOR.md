@@ -19,7 +19,7 @@
         - [ ] Excavators (Moon)
         - [ ] Disable Astronaut (Moon)
         - [x] Disable Novas (Kino Der Toten, "FIVE", Moon)
-        - [ ] Disable Special Zombies (Shangri-La)
+        - [x] Disable Special Zombies (Shangri-La)
         - [x] Inactive Windows ("FIVE")
 - [ ] Split localized strings into multiple files for better readability.
 
