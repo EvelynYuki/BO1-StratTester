@@ -155,16 +155,16 @@ Remove the "upgraded" for none papped version
 - `/give m14_upgraded_zm` Upgraded m14
 
 # Contributing
+1. Install Mod Tools ([video guide](https://www.youtube.com/watch?v=PoeU7zFN2WM))
+1. You'll want to fork and then clone the project, if you are on Windows you need some form of git client, such as GitHub Desktop.
+    - You can also clone with `git clone https://github.com/<your-github-user>/BO1-Strat_Tester.git`
+    - You'll want to clone the project into your `mods` folder of your mod tools install for the compile script to work.
+1. Edit the mod to implement whatever features you desire using your favorite editor.
+1. Place [`gsc-tool.exe`](https://github.com/xensik/gsc-tool/releases/latest) in the root of the project, right next to the `mod.csv` file.
+1. Run `compile.py` as admin (or run VS Code as admin and run it from there), it needs elevated permissions due to how game_mod's launcher works.
+1. Compiled mod will automatically get moved to `%LocalAppData%\Plutonium\storage\t5\mods\Strat Tester` for convenience.
 
-To contribute to the project, you need to first clone the repo. (If you are on Windows you need somme form of git client, such as GitHub Desktop)
-
-First, you'll want to fork and then clone the project. 
-
-```git clone https://github.com/<your-github-user>/BO1-Strat_Tester.git```
-
-Then, you need to make sure you have game_mod installed on your BO1 client. Put the BO1-Strat_Tester folder into a folder called `mods` in the root of your BO1 directory.
-
-You can edit the code to implement whatever featuers you desire using your favorite editor, then testing the changes by executing `/map_restart`. Every time that command is executed, all scripts get re-compiled. For UI changes to take effect, you will need to build the FastFile for the mod. To do so, download the BO1 Mod Tools in the Tools section of your Steam Library. In the mod builder tab. Make sure the drop down menu has Strat Tester selected. Then, in Build Mod, check `Link FastFile`, then click Build Mod. You will need to reload the mod using the `MODS` option on the TV for changes to appear in the menu (Note: if you are having issues building the mod, make sure `BO1-Strat_Tester` is the name of the folder for the mod.)
+Something to note, when calling functions from vanilla scritpts, use `getFunction` as it will allow the mod to work across each different mode. 
 
 When you've made your changes, submit a pull request to the repo to be reviewed/tested.
 
