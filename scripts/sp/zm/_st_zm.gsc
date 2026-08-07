@@ -7,6 +7,8 @@
 
 zm_init()
 {
+	printf( ">>>>>>>>>>> ZM INIT" );
+
 	zm_init_hooks();
 	zm_init_dvars();
 

@@ -70,11 +70,11 @@ init_gametype()
 {
 	gametype = undefined;
 
-	if ( GetDvar( "zombiemode" ) == "1" ) // zombies
+	if ( IsSubStr( GetDvar( "mapname" ), "zombie_" ) ) // zombies
 	{
 		gametype = "zm";	
 	}
-	else if ( GetDvar( "zombietron" ) == "1" ) // dead ops
+	else if ( level.script == "zombietron" ) // dead ops
 	{
 		gametype = "zt";
 	}

@@ -7,5 +7,5 @@
 
 sp_init()
 {
-    
+	printf( ">>>>>>>>>>> SP INIT" );
 }

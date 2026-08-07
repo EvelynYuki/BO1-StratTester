@@ -7,5 +7,5 @@
 
 zt_init()
 {
-    
+	printf( ">>>>>>>>>>> ZT INIT" );
 }
