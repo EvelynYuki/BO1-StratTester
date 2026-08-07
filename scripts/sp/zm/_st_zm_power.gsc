@@ -45,6 +45,23 @@ pentagon_power_on()
 {
     hit_power_switch();
     flag_set( "power_on" );
+
+    player = GetPlayers()[0];
+
+    trap_batteries = GetEntArray( "trigger_trap_piece", "targetname" );
+    for ( i = 0; i < trap_batteries.size; i++ )
+    {
+        trap_batteries[i] notify( "trigger", player );
+    }
+
+    traps = GetEntArray( "trigger_battery_trap_fix", "targetname" );
+
+	for ( i = 0; i < traps.size; i++ )
+	{
+		player._trap_piece = 1;
+        traps[i] notify( "trigger", player );
+	    wait 1;
+	}
 }
 
 cosmodrome_power_on()
@@ -75,17 +92,19 @@ asylum_power_on()
 
 sumpf_power_on()
 {
-    // do nothing, zipline = bad for the main strat
+    wait 3;
+    zipline_trigger = GetEnt( "zip_lever_trigger", "targetname" );
+    zipline_trigger notify( "trigger" );
 }
 
 factory_power_on()
 {
-    trig = GetEnt( "use_power_switch", "targetname" );
-    trig notify( "trigger" );
+    power_trigger = GetEnt( "use_power_switch", "targetname" );
+    power_trigger notify( "trigger" );
 
     wait 0.5;
 
-    trigger = GetEnt( "trigger_teleport_core", "targetname" );
+    mainframe = GetEnt( "trigger_teleport_core", "targetname" );
     for ( i = 0; i < 3; i++ )
     {
         while ( level.is_cooldown )
@@ -95,6 +114,6 @@ factory_power_on()
 
         level.teleporter_pad_trig[i] notify( "trigger" );
         wait 0.05;
-        trigger notify( "trigger" );
+        mainframe notify( "trigger" );
     }
 }
