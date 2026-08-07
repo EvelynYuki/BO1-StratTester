@@ -11,22 +11,16 @@
     - [x] Box Options
     - [x] Perks & Drops
     - [x] Game Options
-    - [ ] Weapon Options
-        - [x] Give Weapons
-        - [x] Give Bowie Knife
-        - [x] Give Claymores
-        - [x] Give Tacticals
-        - [ ] Use Config Weapons
-        - [x] Weapon Preset
+    - [x] Weapon Options
     - [ ] Map Specific Options
         - [x] Active Dog Spawns (Der Riese)
         - [ ] Kills Per Shot (Moon, Der Riese, Nacht, Shi No Numa, Ascension, Kino Der Toten)
         - [ ] Disable George (Call of The Dead)
         - [ ] Excavators (Moon)
         - [ ] Disable Astronaut (Moon)
-        - [ ] Disable Novas (Kino Der Toten, "FIVE", Moon)
+        - [x] Disable Novas (Kino Der Toten, "FIVE", Moon)
         - [ ] Disable Special Zombies (Shangri-La)
-        - [ ] Inactive Windows ("FIVE")
+        - [x] Inactive Windows ("FIVE")
 - [ ] Split localized strings into multiple files for better readability.
 
 Stuff that can happen in later prs:

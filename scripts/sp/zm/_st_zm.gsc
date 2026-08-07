@@ -61,54 +61,61 @@ zm_init_hooks()
 	
 	// stop large amounts of dogs from spawning in on der riese
 	replace_func_safe( "maps/zombie_cod5_factory_teleporter", "player_teleporting", scripts\sp\zm\hooks\_st_zombie_cod5_factory_teleporter::player_teleporting_hook, -1 );
+
+	// setting five windows
+	replace_func_safe( "maps/_zombiemode_zone_manager", "create_spawner_list", scripts\sp\zm\hooks\_st_zombiemode_zone_manager::create_spawner_list_hook, -1 );
 }
 
 zm_init_dvars()
 {
 	// vanilla dvars
-	init_dvar( "magic_chest_movable", 			"1", 			::chest_movable_callback );
-    init_dvar( "scr_zm_extra_perk_all", 		"1" ); 			// fast_restart required
+	init_dvar( "magic_chest_movable", 						"1", 					::chest_movable_callback );
+    init_dvar( "scr_zm_extra_perk_all", 					"1" ); 					// fast_restart required
 
 	// hud options
-	init_dvar( "st_hud_command_print_offset", 	"0" );
-    init_dvar( "st_game_timer", 				"1" );
-    init_dvar( "st_round_timer", 				"1" );
-    init_dvar( "st_hud_zombie_counter", 		"0" );
-    init_dvar( "st_hud_sph", 					"0" );
-    init_dvar( "st_hud_kills_per_shot_on", 		"0" );
-    init_dvar( "st_hud_zone_health_bar", 		"none" );
-    init_dvar( "st_hud_sprint_meter", 			"0" );
+	init_dvar( "st_hud_command_print_offset", 				"0" );
+    init_dvar( "st_game_timer", 							"1" );
+    init_dvar( "st_round_timer", 							"1" );
+    init_dvar( "st_hud_zombie_counter", 					"0" );
+    init_dvar( "st_hud_sph", 								"0" );
+    init_dvar( "st_hud_kills_per_shot_on", 					"0" );
+    init_dvar( "st_hud_zone_health_bar", 					"none" );
+    init_dvar( "st_hud_sprint_meter", 						"0" );
 
 	// round options
-	init_dvar( "st_round_number", 				"100" ); 		// fast_restart required
-    init_dvar( "st_start_delay", 				"3" ); 			// fast_restart required
-    init_dvar( "st_zombies_per_horde", 			"24", 			::horde_count_callback );
-    init_dvar( "st_insta_round", 				"normal", 		::insta_round_callback );
-    init_dvar( "st_next_special_round", 		"0", 			::next_special_callback );
-    init_dvar( "st_finish_round", 				"0", 			::insta_round_callback );
+	init_dvar( "st_round_number", 							"100" ); 				// fast_restart required
+    init_dvar( "st_start_delay", 							"3" ); 					// fast_restart required
+    init_dvar( "st_zombies_per_horde", 						"24", 					::horde_count_callback );
+    init_dvar( "st_insta_round", 							"normal", 				::insta_round_callback );
+    init_dvar( "st_next_special_round", 					"0", 					::next_special_callback );
+    init_dvar( "st_finish_round", 							"0", 					::insta_round_callback );
 
 	// perk options
-	init_dvar( "st_perk_setup", 				"setup" );
-	init_dvar( "st_retain_perks", 				"1" );
+	init_dvar( "st_perk_setup", 							"setup" );
+	init_dvar( "st_retain_perks", 							"1" );
 
 	// powerup options
-    init_dvar( "st_disable_powerups", 			"1", 			::disable_powerups_callback );
-    init_dvar( "st_disable_carpenter", 			"1" );
-    init_dvar( "st_disable_firesale", 			"1" );
-    init_dvar( "st_disable_death_machine", 		"1" );
+    init_dvar( "st_disable_powerups", 						"1", 					::disable_powerups_callback );
+    init_dvar( "st_disable_carpenter", 						"1" );
+    init_dvar( "st_disable_firesale", 						"1" );
+    init_dvar( "st_disable_death_machine", 					"1" );
 
 	// game options
-    init_dvar( "st_starting_points", 			"500000" ); 	// fast_restart required
-    init_dvar( "st_turn_power_on", 				"1" ); 			// fast_restart required
-    init_dvar( "st_open_doors", 				"1" ); 			// fast_restart required
-	init_dvar( "st_fixed_backspeed", 			"1",			::set_backspeed );
+    init_dvar( "st_starting_points", 						"500000" ); 			// fast_restart required
+    init_dvar( "st_turn_power_on", 							"1" ); 					// fast_restart required
+    init_dvar( "st_open_doors", 							"1" ); 					// fast_restart required
+	init_dvar( "st_fixed_backspeed", 						"1",					::set_backspeed );
 
 	// weapon options
-	init_dvar( "st_weapon_preset", 				"highround" );
-	init_dvar( "st_give_weapons", 				"1" );
-	init_dvar( "st_award_melee", 				"1" );
-	init_dvar( "st_award_mines", 				"1" );
-	init_dvar( "st_award_tacticals", 			"1" );
+	init_dvar( "st_weapon_preset", 							"highround" );
+	init_dvar( "st_give_weapons", 							"1" );
+	init_dvar( "st_award_melee", 							"1" );
+	init_dvar( "st_award_mines", 							"1" );
+	init_dvar( "st_award_tacticals", 						"1" );
+
+	// five windows
+    init_dvar( "st_zombie_pentagon_disabled_window1", 		"conference_ne", 		::windows_changed_callback );
+    init_dvar( "st_zombie_pentagon_disabled_window2", 		"hallway_e", 			::windows_changed_callback );
 }
 
 zm_on_player_spawned()
@@ -286,4 +293,9 @@ set_backspeed( value )
 	{
     	self SetClientDvars( "player_backSpeedScale", "0.7", "player_strafeSpeedScale", "0.8" );
 	}
+}
+
+windows_changed_callback( value )
+{
+	[[ getFunction( "maps/_zombiemode_zone_manager", "reinit_zone_spawners" ) ]]();
 }
