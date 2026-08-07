@@ -17,7 +17,7 @@
         - [ ] Kills Per Shot (Moon, Der Riese, Nacht, Shi No Numa, Ascension, Kino Der Toten)
         - [ ] Disable George (Call of The Dead)
         - [ ] Excavators (Moon)
-        - [ ] Disable Astronaut (Moon)
+        - [x] Disable Astronaut (Moon)
         - [x] Disable Novas (Kino Der Toten, "FIVE", Moon)
         - [x] Disable Special Zombies (Shangri-La)
         - [x] Inactive Windows ("FIVE")

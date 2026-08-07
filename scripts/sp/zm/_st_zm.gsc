@@ -66,6 +66,9 @@ zm_init_hooks()
 
 	// setting five windows
 	replace_func_safe( "maps/_zombiemode_zone_manager", "create_spawner_list", scripts\sp\zm\hooks\_st_zombiemode_zone_manager::create_spawner_list_hook, -1 );
+
+	// moon astro toggle
+	replace_func_safe( "maps/_zombiemode_ai_astro", "astro_zombie_manager", scripts\sp\zm\hooks\_st_zombiemode_ai_astro::astro_zombie_manager_hook, -1 );
 }
 
 zm_init_dvars()
@@ -106,7 +109,7 @@ zm_init_dvars()
     init_dvar( "st_starting_points", 						"500000" ); 			// fast_restart required
     init_dvar( "st_turn_power_on", 							"1" ); 					// fast_restart required
     init_dvar( "st_open_doors", 							"1" ); 					// fast_restart required
-	init_dvar( "st_fixed_backspeed", 						"1",					::set_backspeed );
+	init_dvar( "st_fixed_backspeed", 						"1",					::backspeed_changed_callback );
 
 	// weapon options
 	init_dvar( "st_weapon_preset", 							"highround" );
@@ -119,7 +122,8 @@ zm_init_dvars()
     init_dvar( "st_zombie_pentagon_disabled_window1", 		"conference_ne", 		::windows_changed_callback ); // five
     init_dvar( "st_zombie_pentagon_disabled_window2", 		"hallway_e", 			::windows_changed_callback ); // five
 	init_dvar( "st_novas_active", 							"0" ); // kino, five, moon
-	init_dvar( "st_shang_special_zombies", 					"0" ); // shang
+	init_dvar( "st_shang_special_zombies", 					"0",					::shang_special_zombies_changed_callback ); // shang
+	init_dvar( "st_astro_active", 							"0",					::astro_changed_callback ); // moon
 }
 
 zm_on_player_spawned()
@@ -133,65 +137,8 @@ zm_on_player_spawned()
 		player thread scripts\sp\zm\_st_zm_perks::give_perks();
 		player thread scripts\sp\zm\_st_zm_weapons::give_weapon_preset();
 		
-		player thread set_backspeed( GetDvar( "st_fixed_backspeed" ) );
+		player thread backspeed_changed_callback( GetDvar( "st_fixed_backspeed" ) );
 	}
-}
-
-chest_movable_callback( new_value )
-{
-	if ( new_value != "0" && level.script == "zombie_cod5_prototype" )
-	{
-		SetDvar( "magic_chest_movable", "0" );
-	}
-}
-
-horde_count_callback( new_value )
-{
-	limit = Int( new_value );
-
-	// the engine limits this to 32, but idk if script does
-	if ( limit > 32 )
-	{
-		limit = 32;
-	}
-
-	level.zombie_ai_limit = limit;
-	SetAILimit( level.zombie_ai_limit );
-}
-
-insta_round_callback( new_value )
-{
-	scripts\sp\zm\_st_zm_utility::finish_round();
-}
-
-next_special_callback( new_value )
-{
-	override_next_special_round();
-}
-
-disable_powerups_callback( new_value )
-{
-	level.mutators[ "mutator_noPowerups" ] = new_value == "1";
-}
-
-backspeed_changed_callback( value )
-{
-    level endon( "end_game" );
-    self endon( "disconnect" );
-
-	if ( value == "1" )
-	{
-    	self SetClientDvars( "player_backSpeedScale", "1", "player_strafeSpeedScale", "1" );
-	}
-	else
-	{
-    	self SetClientDvars( "player_backSpeedScale", "0.7", "player_strafeSpeedScale", "0.8" );
-	}
-}
-
-windows_changed_callback( value )
-{
-	[[ getFunction( "maps/_zombiemode_zone_manager", "reinit_zone_spawners" ) ]]();
 }
 
 pre_round_start()
@@ -206,7 +153,6 @@ pre_round_start()
 	// game options
 	level thread scripts\sp\zm\_st_zm_power::turn_on_power();
 	level thread scripts\sp\zm\_st_zm_blockers::open_blockers();
-	level thread disable_special_zombies();
 
 	// some vanilla values have to be set here, such as level.zombie_ai_limit
 	keys = GetArrayKeys( level._st_dvar_watchers );
@@ -305,14 +251,90 @@ override_next_special_round()
 	}
 }
 
-disable_special_zombies()
+chest_movable_callback( new_value )
 {
-	if ( GetDvar( "st_shang_special_zombies" ) == "1" || level.script != "zombie_temple" )
+	if ( new_value != "0" && level.script == "zombie_cod5_prototype" )
+	{
+		SetDvar( "magic_chest_movable", "0" );
+	}
+}
+
+horde_count_callback( new_value )
+{
+	limit = Int( new_value );
+
+	// the engine limits this to 32, but idk if script does
+	if ( limit > 32 )
+	{
+		limit = 32;
+	}
+
+	level.zombie_ai_limit = limit;
+	SetAILimit( level.zombie_ai_limit );
+}
+
+insta_round_callback( new_value )
+{
+	scripts\sp\zm\_st_zm_utility::finish_round();
+}
+
+next_special_callback( new_value )
+{
+	override_next_special_round();
+}
+
+disable_powerups_callback( new_value )
+{
+	level.mutators[ "mutator_noPowerups" ] = new_value == "1";
+}
+
+backspeed_changed_callback( value )
+{
+    level endon( "end_game" );
+    self endon( "disconnect" );
+
+	if ( value == "1" )
+	{
+    	self SetClientDvars( "player_backSpeedScale", "1", "player_strafeSpeedScale", "1" );
+	}
+	else
+	{
+    	self SetClientDvars( "player_backSpeedScale", "0.7", "player_strafeSpeedScale", "0.8" );
+	}
+}
+
+windows_changed_callback( value )
+{
+	[[ getFunction( "maps/_zombiemode_zone_manager", "reinit_zone_spawners" ) ]]();
+}
+
+shang_special_zombies_changed_callback( value )
+{
+	if ( level.script != "zombie_temple" )
 	{
 		return;
 	}
 
-	flag_wait( "all_players_spawned" );
-	level.napalm_zombie_spawners = [];
-	level.sonic_zombie_spawners = [];
+	if ( value == "1" )
+	{
+		level.napalm_zombie_spawners = GetEntArray( "napalm_zombie_spawner", "script_noteworthy" );
+		level.sonic_zombie_spawners = GetEntArray( "sonic_zombie_spawner", "script_noteworthy" );
+	}
+	else
+	{
+		level.napalm_zombie_spawners = [];
+		level.sonic_zombie_spawners = [];	
+	}
+}
+
+astro_changed_callback( value )
+{
+	if ( value == "0" )
+	{
+		astro = GetEnt( "astronaut_zombie_ai", "targetname" );
+		if ( IsDefined( astro ) )
+		{
+			astro DoDamage( astro.health + 1, astro.origin );
+		}
+	}
 }
