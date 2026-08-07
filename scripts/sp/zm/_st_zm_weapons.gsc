@@ -134,17 +134,17 @@ give_weapon_preset()
         self apply_weapons( index, preset );
     }
 
-    if ( GetDvar( "st_award_melee" ) == "1" )
+    if ( GetDvar( "st_give_melee" ) == "1" )
     {
-        self award_melee_weapon();
+        self give_melee_weapon();
     }
 
-    if ( GetDvar( "st_award_mines" ) == "1" )
+    if ( GetDvar( "st_give_mines" ) == "1" )
     {
-        self award_mines();
+        self give_mines();
     }
 
-    if ( GetDvar( "st_award_tacticals" ) == "1" )
+    if ( GetDvar( "st_give_tacticals" ) == "1" )
     {
         self thread give_tactical( get_player_tactical( index, preset ) );
     }
@@ -169,6 +169,11 @@ apply_weapons( index, preset )
     if ( weapons.size > 0 )
     {
         self SwitchToWeapon( weapons[0] );
+    }
+
+    if ( level.script == "zombie_moon" )
+    {
+        self give_hacker();
     }
 }
 
@@ -273,7 +278,7 @@ give_weapon( weapon )
     self GiveMaxAmmo( weapon );
 }
 
-award_melee_weapon()
+give_melee_weapon()
 {
     weapon = level._st_melee_weapon;
 
@@ -283,7 +288,7 @@ award_melee_weapon()
     }
 }
 
-award_mines()
+give_mines()
 {
     targetname = level._st_mine_trigger;
 
@@ -307,14 +312,14 @@ give_tactical( tactical )
 
     level waittill( "start_of_round" );
 
-    func = get_tacticle_func( tactical );
+    func = get_tactical_func( tactical );
     if ( IsDefined( func ) )
     {
         self [[ func ]]();
     }
 }
 
-get_tacticle_func( tactical )
+get_tactical_func( tactical )
 {
     switch ( tactical )
     {
@@ -329,5 +334,18 @@ get_tacticle_func( tactical )
 
         default:
             return getFunction( "maps/_zombiemode_weap_cymbal_monkey", "player_give_cymbal_monkey" );
+    }
+}
+
+give_hacker()
+{
+    hacker_triggers = GetEntArray( "zombie_equipment_upgrade", "targetname" ); 
+
+    for ( i = 0; i < hacker_triggers.size; i++ ) 
+    { 
+        if ( IsDefined( hacker_triggers[i].zombie_equipment_upgrade ) && hacker_triggers[i].zombie_equipment_upgrade == "equip_hacker_zm" )
+        {
+            hacker_triggers[i] notify( "trigger", self ); 
+        }
     }
 }
