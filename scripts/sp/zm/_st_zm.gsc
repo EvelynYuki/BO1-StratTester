@@ -68,6 +68,10 @@ zm_init_hooks()
 	// setting five windows
 	replace_func_safe( "maps/_zombiemode_zone_manager", "create_spawner_list", scripts\sp\zm\hooks\_st_zombiemode_zone_manager::create_spawner_list_hook, -1 );
 
+	// disable director
+	replace_func_safe( "maps/zombie_coast", "coast_spawn_init_delay", scripts\sp\zm\hooks\_st_zombie_coast::coast_spawn_init_delay_hook, -1 );
+	replace_func_safe( "maps/_zombiemode_ai_director", "director_zombie_spawn", scripts\sp\zm\hooks\_st_zombiemode_ai_director::director_zombie_spawn_hook, -1 );
+
 	// moon astro toggle
 	replace_func_safe( "maps/_zombiemode_ai_astro", "astro_zombie_manager", scripts\sp\zm\hooks\_st_zombiemode_ai_astro::astro_zombie_manager_hook, -1 );
 
@@ -126,10 +130,14 @@ zm_init_dvars()
 	init_dvar( "st_give_tacticals", 						"1" );
 
 	// map options
+	init_dvar( "st_novas_active", 							"0" );
+
     init_dvar( "st_zombie_pentagon_disabled_window1", 		"conference_ne", 		::windows_changed_callback );
     init_dvar( "st_zombie_pentagon_disabled_window2", 		"hallway_e", 			::windows_changed_callback );
-	init_dvar( "st_novas_active", 							"0" );
+
+	init_dvar( "st_director_active", 						"0" );
 	init_dvar( "st_shang_special_zombies", 					"0",					::shang_special_zombies_changed_callback );
+
 	init_dvar( "st_astro_active", 							"0",					::astro_changed_callback );
 	init_dvar( "st_digger_bio", 							"0" );
 	init_dvar( "st_digger_t6", 								"0" );

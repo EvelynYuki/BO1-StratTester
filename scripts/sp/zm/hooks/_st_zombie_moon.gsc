@@ -38,7 +38,7 @@ moon_round_think_func_hook()
 
         if ( !flag( "teleporter_used" ) || level.first_round == true )
         {
-            level thread [[ getFunction( "maps/_zombiemode", "give_grenades_for_survivors" ) ]]();
+            level thread [[ getFunction( "maps/_zombiemode", "award_grenades_for_survivors" ) ]]();
         }
 
         bbprint( "zombie_rounds: round %d player_count %d", level.round_number, players.size );

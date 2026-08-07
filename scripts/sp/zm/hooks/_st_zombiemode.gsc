@@ -69,7 +69,7 @@ round_think_hook()
 		players = get_players();
 		array_thread( players, getFunction( "maps/_zombiemode_blockers", "rebuild_barrier_reward_reset" ) );
 
-		level thread [[ getFunction( "maps/_zombiemode", "give_grenades_for_survivors" ) ]]();
+		level thread [[ getFunction( "maps/_zombiemode", "award_grenades_for_survivors" ) ]]();
 
 		bbPrint( "zombie_rounds: round %d player_count %d", level.round_number, players.size );
 
