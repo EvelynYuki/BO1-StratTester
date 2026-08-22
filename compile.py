@@ -5,6 +5,7 @@ import zipfile
 
 CWD = os.path.dirname(os.path.abspath(__file__))
 LOCALAPPDATA = os.environ.get("LOCALAPPDATA") or ""
+ZONE_SOURCE_DIR = os.path.abspath(os.path.join(CWD, "..", "..", "zone_source"))
 
 GSC_TOOL = os.path.join(CWD, "gsc-tool.exe")
 PARSED_DIR = os.path.join(CWD, "parsed", "iw5")
@@ -26,6 +27,9 @@ def move_to_pluto():
 
 # runs the launcher command for linking the menu files and localized strings
 def link_fastfile():
+    mod_csv_path = os.path.join("mod.csv")
+    shutil.copy2(mod_csv_path, ZONE_SOURCE_DIR)
+
     bin_dir = os.path.abspath(os.path.join(CWD, "..", "..", "bin"))
     launcher = os.path.join(bin_dir, "launcher_ldr.exe")
 
