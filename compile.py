@@ -99,7 +99,6 @@ def main():
     preprocess_scripts()
 
     create_mod_iwd([
-        "localizedstrings\\en_code_post_gfx.str",
         ("parsed\\iw5\\sp", "scripts\\sp")
     ])
 

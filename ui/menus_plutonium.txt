@@ -1,0 +1,6 @@
+// new plutonium menu defs
+{
+	loadMenu { "ui/mods.menu" }
+	loadMenu { "ui/serverbrowser.menu" }
+	loadMenu { "ui_mp/serverinfo.menu" }
+}
