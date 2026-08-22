@@ -6,7 +6,6 @@
 init_hud()
 {
 	level._st_hud = [];
-	level._st_bleedouts = [];
 
 	// campaign
 	

@@ -2,7 +2,7 @@
 
 init()
 {
-	registerSystem( "client_systems", ::client_systems_message_handler );
+	registerSystem( "st_client_system", ::client_systems_message_handler );
 	register_client_system( "hud_anim_handler", ::hud_message_handler );
 }
 

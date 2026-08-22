@@ -1,20 +1,6 @@
 #include maps\_utility;
 #include common_scripts\utility;
 
-// self = zombie
-did_zombie_bleedout()
-{
-	for ( i = 0; i < level._st_bleedouts.size; i++ )
-	{
-		if ( self.entity_num == level._st_bleedouts[ i ] )
-		{
-			return true;
-		}
-	}
-
-	return false;
-}
-
 get_zombie_count()
 {
 	return level.zombie_total + [[ getFunction( "maps/_zombiemode_utility", "get_enemy_count" ) ]]();
@@ -103,7 +89,7 @@ get_wonder_weapon()
 
 finish_round()
 {
-    level endon("end_game");
+    level endon( "end_game" );
 
 	if ( IsDefined( level.on_the_moon ) && !is_true( level.on_the_moon ) )
 	{
@@ -146,7 +132,7 @@ finish_round()
 
 			ai[i] DoDamage( damage, ai[i].origin );
 
-			if ( IsAlive( ai[ i ] ) )
+			if ( IsAlive( ai[i] ) )
 			{
 				test_ent = ai[i];
 			}

@@ -22,6 +22,7 @@ zm_init()
 
 	level thread scripts\sp\zm\_st_zm_box::watch_for_new_box_location();
 	level thread zm_on_player_spawned();
+	level thread init_client_dvars();
 }
 
 zm_init_hooks()
@@ -146,6 +147,25 @@ zm_init_dvars()
 	init_dvar( "st_digger_t11", 							"0" );
 }
 
+init_client_dvars()
+{
+	flag_wait( "all_players_connected" );
+
+    players = get_players();
+    for ( i = 0; i < players.size; i++ )
+    {
+        players[i] init_client_dvar( "st_hud_game_timer_value", 			"0:00" );
+        players[i] init_client_dvar( "st_hud_round_timer_value", 			"0:00" );
+        players[i] init_client_dvar( "st_hud_zombie_counter_value", 		"0" );
+        players[i] init_client_dvar( "st_hud_sph_value", 					"0" );
+        players[i] init_client_dvar( "st_hud_kills_per_shot", 				"0" );
+        players[i] init_client_dvar( "st_hud_zone_name", 					"" );
+        players[i] init_client_dvar( "st_hud_health_bar_value", 			"100" );
+        players[i] init_client_dvar( "st_hud_health_bar_width", 			"100" );
+		players[i] init_client_dvar( "st_has_longersprint", 				"0" );
+    }
+}
+
 zm_on_player_spawned()
 {
 	for ( ;; )
@@ -153,6 +173,7 @@ zm_on_player_spawned()
 		level waittill( "st_spawned_player", player );
 
 		player.score = GetDvarInt( "st_starting_points" );
+		
 		player thread scripts\sp\zm\_st_zm_hud::init_player_hud();
 		player thread scripts\sp\zm\_st_zm_perks::give_perks();
 		player thread scripts\sp\zm\_st_zm_weapons::give_weapon_preset();
@@ -186,7 +207,7 @@ pre_round_start()
 	keys = GetArrayKeys( level._st_dvar_watchers );
 	for ( i = 0; i < level._st_dvar_watchers.size; i++ )
 	{
-		[[ level._st_dvar_watchers[ keys[ i ] ].callback ]]( GetDvar( keys[ i ] ) );
+		[[ level._st_dvar_watchers[ keys[i] ].callback ]]( GetDvar( keys[i] ) );
 	}
 }
 
@@ -246,40 +267,40 @@ override_next_special_round()
 
 	switch ( GetDvarInt( "st_next_special_round" ) )
 	{
-	case 1: // 1 => 4/5 rounders like normal
-		level.next_dog_round = level.round_number + RandomIntRange( 3, 5 );
-		level.next_thief_round = level.round_number + RandomIntRange( 3, 5 );
-		level.next_monkey_round = level.round_number + RandomIntRange( 3, 5 );
-		level.prev_thief_round = level.next_thief_round;
-		break;
+		case 1: // 1 => 4/5 rounders like normal
+			level.next_dog_round = level.round_number + RandomIntRange( 3, 5 );
+			level.next_thief_round = level.round_number + RandomIntRange( 3, 5 );
+			level.next_monkey_round = level.round_number + RandomIntRange( 3, 5 );
+			level.prev_thief_round = level.next_thief_round;
+			break;
 
-	case 2: // 2 => 4 rounders
-		level.next_dog_round = level.round_number + 3;
-		level.next_thief_round = level.round_number + 3;
-		level.next_monkey_round = level.round_number + 3;
-		level.prev_thief_round = level.next_thief_round;
-		break;
+		case 2: // 2 => 4 rounders
+			level.next_dog_round = level.round_number + 3;
+			level.next_thief_round = level.round_number + 3;
+			level.next_monkey_round = level.round_number + 3;
+			level.prev_thief_round = level.next_thief_round;
+			break;
 
-	case 3: // 3 => 5 rounders
-		level.next_dog_round = level.round_number + 4;
-		level.next_thief_round = level.round_number + 4;
-		level.next_monkey_round = level.round_number + 4;
-		level.prev_thief_round = level.next_thief_round;
-		break;
+		case 3: // 3 => 5 rounders
+			level.next_dog_round = level.round_number + 4;
+			level.next_thief_round = level.round_number + 4;
+			level.next_monkey_round = level.round_number + 4;
+			level.prev_thief_round = level.next_thief_round;
+			break;
 
-	case 4: // 4 => every round
-		level.next_dog_round = level.round_number;
-		level.next_thief_round = level.round_number;
-		level.next_monkey_round = level.round_number;
-		level.prev_thief_round = level.next_thief_round;
-		break;
+		case 4: // 4 => every round
+			level.next_dog_round = level.round_number;
+			level.next_thief_round = level.round_number;
+			level.next_monkey_round = level.round_number;
+			level.prev_thief_round = level.next_thief_round;
+			break;
 
-	default:
-		level.next_dog_round = level.round_number + 1;
-		level.next_thief_round = level.round_number + 1;
-		level.next_monkey_round = level.round_number + 1;
-		level.prev_thief_round = level.next_thief_round;
-		break;
+		default:
+			level.next_dog_round = level.round_number + 1;
+			level.next_thief_round = level.round_number + 1;
+			level.next_monkey_round = level.round_number + 1;
+			level.prev_thief_round = level.next_thief_round;
+			break;
 	}
 }
 
@@ -324,6 +345,11 @@ backspeed_changed_callback( value )
 {
     level endon( "end_game" );
     self endon( "disconnect" );
+
+	if ( !IsPlayer( self ) )
+	{
+		return;
+	}
 
 	if ( value == "1" )
 	{

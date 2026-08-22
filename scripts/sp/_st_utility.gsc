@@ -7,7 +7,7 @@ send_message_to_csc( name, message )
 
 	if( IsDefined( self ) && IsPlayer( self ) )
 	{
-		SetClientSysState( "client_systems", csc_message, self );
+		SetClientSysState( "st_client_system", csc_message, self );
 	}
 	else
 	{
@@ -15,7 +15,7 @@ send_message_to_csc( name, message )
 
 		for ( i = 0; i < players.size; i++ )
 		{
-			SetClientSysState( "client_systems", csc_message, players[i] );
+			SetClientSysState( "st_client_system", csc_message, players[i] );
 		}
 	}
 }
