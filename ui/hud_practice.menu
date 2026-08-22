@@ -97,7 +97,7 @@
 			type				ITEM_TYPE_TEXT
 			rect 				0 0 0 0		
 			exp					rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_zombie_counter) ) * HUD_OFFSET + (dvarInt(st_hud_active_dog_spawns_counter_on)) * HUD_OFFSET )
-			exp 				text(locString("MOD_SPH") + dvarString("st_hud_sph_value"))		//multiple exp's (expressions?) can be defined for different functions
+			exp 				text(locString("MOD_SECONDS_PER_HORDE") + dvarString("st_hud_sph_value"))		//multiple exp's (expressions?) can be defined for different functions
 			forecolor			1 1 1 1
 			textscale			TEXTSIZE_DEFAULT
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
@@ -142,8 +142,8 @@
 			backcolor 0.0 0.0 0.0 .8
 			ownerdraw CG_PLAYER_SPRINT_BACK
 			decoration
-			exp rect W(62 * (dvarInt("has_longersprint") + 1))
-			exp rect X(-62 * (dvarInt("has_longersprint") + 1) / 2)
+			exp rect W(62 * (dvarInt("st_has_longersprint") + 1))
+			exp rect X(-62 * (dvarInt("st_has_longersprint") + 1) / 2)
 			exp rect Y(30 + ((dvarInt(st_hud_sprint_meter) - 1) * 135))
 		}
 
@@ -157,7 +157,7 @@
 			forecolor 0.6 0.6 0.6 .8
 			ownerdraw CG_PLAYER_SPRINT_METER
 			decoration
-			exp rect X(-60 * (dvarInt("has_longersprint") + 1) / 2)
+			exp rect X(-60 * (dvarInt("st_has_longersprint") + 1) / 2)
 			exp rect Y(30 + ((dvarInt(st_hud_sprint_meter) - 1) * 135) + 1)
 		}
 	}
@@ -195,7 +195,7 @@
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_TOP_RIGHT
-			exp 				text(locString("MOD_GAME_TIME") + dvarString("st_hud_game_timer_value"))
+			exp 				text(locString("MOD_TOTAL_TIME") + dvarString("st_hud_game_timer_value"))
 			visible				when(dvarInt(st_game_timer) > 0 )
 			decoration
 		}
@@ -235,7 +235,7 @@
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_LEFT
-			exp					text(toUpper(dvarString("st_hud_zone_name")))
+			exp					text(locString(toUpper(dvarString("st_hud_zone_name"))))
 			visible				1
 			decoration
 

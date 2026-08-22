@@ -132,7 +132,7 @@ current_zone()
 
 		self send_message_to_csc( "hud_anim_handler", "hud_zone_name_out" );
 		wait .25;
-		self SetClientDvar( "st_hud_zone_name", name );
+		self SetClientDvar( "st_hud_zone_name", "mod_" + level.script + "_" + name );
 		self send_message_to_csc( "hud_anim_handler", "hud_zone_name_in" );
 	}
 }

@@ -43,6 +43,7 @@ init_client_dvars()
         players[i] init_client_dvar( "st_hud_zone_name", 					"" );
         players[i] init_client_dvar( "st_hud_health_bar_value", 			"100" );
         players[i] init_client_dvar( "st_hud_health_bar_width", 			"100" );
+		players[i] init_client_dvar( "st_has_longersprint", 				"0" );
     }
 }
 

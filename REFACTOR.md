@@ -13,10 +13,8 @@
     - [x] Game Options
     - [x] Weapon Options
     - [x] Map Specific Options
-- [ ] Split localized strings into multiple files for better readability.
 
-Stuff that can happen in later prs:
-- [ ] Add Dead Ops Arcade support.
+- [ ] Add Dead Ops Arcade support
     - [ ] Round Options
         - [ ] Round Number
         - [ ] Persistent Boss Rounds
@@ -30,12 +28,6 @@ Stuff that can happen in later prs:
         - [ ] Lives
         - [ ] Nukes
         - [ ] Boosts
-- [ ] Add Campaign support by allowing to skip to certain points of a mission.
-- [ ] Remove weapon presets system, create menu that allows players to select which weapons they want given.
-- [ ] Remove perks option and replace with a menu that allows players to select which perks they want given.
-- [ ] Remove "Open Doors" option and replace with a menu that allows players to select which doors they want opened.
 
-## Compiling
-1. Place [`gsc-tool.exe`](https://github.com/xensik/gsc-tool) in the root of the project, right next to the `mod.csv` file.
-2. Run `compile.py` as admin (or run VS Code as admin and run it from there), it needs elevated permissions due to how game_mod's launcher works.
-3. Files will automatically get moved to `%LocalAppData%\Plutonium\storage\t5\mods\Strat Tester` for convenience.
+- [ ] Add Campaign Support
+    - [ ] Skipping to certain parts of the current mission

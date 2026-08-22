@@ -35,6 +35,12 @@ give_perks()
             continue;
         }
 
+        // needed so that the sprint meter resizes correctly
+        if ( perks[i] == "specialty_longersprint" )
+        {
+            self SetClientDvar( "st_has_longersprint", "1" );
+        }
+
         self [[ getFunction( "maps/_zombiemode_perks", "give_perk" ) ]]( perks[i], true );
     }
 
