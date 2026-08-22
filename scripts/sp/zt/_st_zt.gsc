@@ -9,3 +9,8 @@ zt_init()
 {
 	printf( ">>>>>>>>>>> ZT INIT" );
 }
+
+zt_init_dvars()
+{
+	
+}

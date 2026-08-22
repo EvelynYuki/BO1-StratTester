@@ -120,10 +120,12 @@ zm_init_dvars()
     init_dvar( "st_starting_points", 						"500000" ); 			// fast_restart required
     init_dvar( "st_turn_power_on", 							"1" ); 					// fast_restart required
     init_dvar( "st_open_doors", 							"1" ); 					// fast_restart required
+	init_dvar( "st_open_windows", 							"1" );					// fast_restart required
 	init_dvar( "st_fixed_backspeed", 						"1",					::backspeed_changed_callback );
 
 	// weapon options
 	init_dvar( "st_weapon_preset", 							"highround" );
+	init_dvar( "st_use_cfg_weapons", 						"0" );
 	init_dvar( "st_give_weapons", 							"1" );
 	init_dvar( "st_give_melee", 							"1" );
 	init_dvar( "st_give_mines", 							"1" );

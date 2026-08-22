@@ -9,3 +9,8 @@ sp_init()
 {
 	printf( ">>>>>>>>>>> SP INIT" );
 }
+
+sp_init_dvars()
+{
+	
+}

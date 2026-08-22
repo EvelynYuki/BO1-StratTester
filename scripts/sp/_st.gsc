@@ -20,6 +20,16 @@ init()
 	SetDvar( "sv_cheats",  "1" );
 	SetDvar( "st_version", ST_VERSION );
 
+	// init all dvars for every mode so we don't have to do it in the menu files later
+	if ( GetDvar( "st_initialized" ) == "" )
+	{
+		[[ getFunction( "scripts/sp/sp/_st_sp", "sp_init_dvars" ) ]]();
+		[[ getFunction( "scripts/sp/zm/_st_zm", "zm_init_dvars" ) ]]();
+		[[ getFunction( "scripts/sp/zt/_st_zt", "zt_init_dvars" ) ]]();
+
+		SetDvar( "st_initialized", "1" );
+	}
+
 	// specific modes require specific setup
 	init_gametype();
 
