@@ -7,6 +7,10 @@ zombie_death_event_hook( zombie )
 {
 	zombie waittill( "death" );
 
+	// Strat Tester: count any zombies that die for now
+	// TODO: need to figure out what flags there are to prevent bleedouts from counting
+	level._st_round_kills++;
+
 	// Need to check in case he got deleted earlier
 	if ( !IsDefined( zombie ) )
 	{
@@ -40,9 +44,6 @@ zombie_death_event_hook( zombie )
 	// this is controlling killstreak voice over in the asylum.gsc
 	if(isdefined (zombie.attacker) && isplayer(zombie.attacker) )
 	{
-		// Strat Tester: only count kills from a player
-		level._st_round_kills++;
-
 		//this tracks the zombies killed by a player for stat tracking
 		level.zombie_player_killed_count++;
 		
