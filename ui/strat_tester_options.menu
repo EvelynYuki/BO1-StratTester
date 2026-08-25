@@ -19,20 +19,26 @@
 #define OPTIONS_GAME_HEIGHT			332
 #define OPTIONS_GAME_WIDTH			OPTIONS_GAME_HEIGHT * FRAME_ASPECT_RATIO
 
-#define HUD_OPTIONS_POPUP_ID 		"hud_options"
-#define ROUND_OPTIONS_POPUP_ID 		"round_options"
-#define BOX_OPTIONS_POPUP_ID 		"box_options"
-#define PERK_OPTIONS_POPUP_ID 		"perk_options"
-#define POWERUP_OPTIONS_POPUP_ID 	"powerup_options"
-#define WEAPON_OPTIONS_POPUP_ID 	"weapon_options"
-#define MISC_OPTIONS_POPUP_ID 		"misc_options"
-#define MAP_OPTIONS_POPUP_ID 		"map_specific_options"
+#define SP_MISSION_OPTIONS_POPUP_ID 	"sp_mission_options"
+
+#define ZT_HUD_OPTIONS_POPUP_ID 		"zt_hud_options"
+#define ZT_ROUND_OPTIONS_POPUP_ID 		"zt_round_options"
+#define ZT_EQUIPMENT_OPTIONS_POPUP_ID 	"zt_equipment_options"
+
+#define HUD_OPTIONS_POPUP_ID 			"hud_options"
+#define ROUND_OPTIONS_POPUP_ID 			"round_options"
+#define BOX_OPTIONS_POPUP_ID 			"box_options"
+#define PERK_OPTIONS_POPUP_ID 			"perk_options"
+#define POWERUP_OPTIONS_POPUP_ID 		"powerup_options"
+#define WEAPON_OPTIONS_POPUP_ID 		"weapon_options"
+#define MISC_OPTIONS_POPUP_ID 			"misc_options"
+#define MAP_OPTIONS_POPUP_ID 			"map_specific_options"
 
 #define POPUP_ID_MATCHES( id ) \
 	dvarString( "st_ui_popup_id" ) == id
 
 #define SHOW_MAP_OPTIONS \
-	dvarString( "mapname" ) == "zombie_theater" || 			\
+	( dvarString( "mapname" ) == "zombie_theater" || 		\
 	dvarString( "mapname" ) == "zombie_pentagon" || 		\
 	dvarString( "mapname" ) == "zombie_cosmodrome" || 		\
 	dvarString( "mapname" ) == "zombie_coast" || 			\
@@ -40,7 +46,7 @@
 	dvarString( "mapname" ) == "zombie_moon" || 			\
 	dvarString( "mapname" ) == "zombie_cod5_prototype" || 	\
 	dvarString( "mapname" ) == "zombie_cod5_sumpf" || 		\
-	dvarString( "mapname" ) == "zombie_cod5_factory"
+	dvarString( "mapname" ) == "zombie_cod5_factory" )
 
 {
 	menuDef 
@@ -54,9 +60,7 @@
 		onOpen
 		{	
 			LOCAL_CLOSE_ALL_BUT( MENUDEF_NAME )
-			
 			setLocalVarBool ui_hideBack 1;
-
 			uiScript getLanguage;
 			
 			if ( IsInGame() )
@@ -123,19 +127,22 @@
 		#define	CHOICE_CAPTION_TEXT_COLOR_HL		0 0 0 1
 
 		FRAME_CHOICE_SECTION_TITLE( 21, "@MOD_SECTION_CAMPAIGN" )
+		FRAME_CHOICE_BUTTON_VIS( 	22, "@MOD_MISSION_OPTIONS_CAPS", 	setDvar st_ui_popup_id ZT_ROUND_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )
 
 		FRAME_CHOICE_SECTION_TITLE( 23, "@MOD_SECTION_ZOMBIETRON" )
+		FRAME_CHOICE_BUTTON_VIS( 	24, "@MOD_HUD_OPTIONS_CAPS", 		setDvar st_ui_popup_id ZT_HUD_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )
+		FRAME_CHOICE_BUTTON_VIS( 	25, "@MOD_ROUND_OPTIONS_CAPS", 		setDvar st_ui_popup_id ZT_ROUND_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )
+		FRAME_CHOICE_BUTTON_VIS( 	26, "@MOD_EQUIPMENT_OPTIONS_CAPS", 	setDvar st_ui_popup_id ZT_EQUIPMENT_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )
 
-		FRAME_CHOICE_SECTION_TITLE( 25, "@MOD_SECTION_ZOMBIES" )
-
-		FRAME_CHOICE_BUTTON_VIS( 26, "@MOD_HUD_OPTIONS_CAPS", setDvar st_ui_popup_id HUD_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )
-		FRAME_CHOICE_BUTTON_VIS( 27, "@MOD_ROUND_OPTIONS_CAPS", setDvar st_ui_popup_id ROUND_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )		
-		FRAME_CHOICE_BUTTON_VIS( 28, "@MOD_BOX_OPTIONS_CAPS", setDvar st_ui_popup_id BOX_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )	
-		FRAME_CHOICE_BUTTON_VIS( 29, "@MOD_PERK_OPTIONS_CAPS", setDvar st_ui_popup_id PERK_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )	
-		FRAME_CHOICE_BUTTON_VIS( 30, "@MOD_POWERUP_OPTIONS_CAPS", setDvar st_ui_popup_id POWERUP_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )	
-		FRAME_CHOICE_BUTTON_VIS( 31, "@MOD_WEAPON_OPTIONS_CAPS", setDvar st_ui_popup_id WEAPON_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )	
-		FRAME_CHOICE_BUTTON_VIS( 32, "@MOD_MISC_OPTIONS_CAPS", setDvar st_ui_popup_id MISC_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )	
-		FRAME_CHOICE_BUTTON_VIS( 33, "@MOD_MAP_OPTIONS_CAPS", setDvar st_ui_popup_id MAP_OPTIONS_POPUP_ID; open strat_tester_popup, SHOW_MAP_OPTIONS )
+		FRAME_CHOICE_SECTION_TITLE( 27, "@MOD_SECTION_ZOMBIES" )
+		FRAME_CHOICE_BUTTON_VIS( 	28, "@MOD_HUD_OPTIONS_CAPS", 		setDvar st_ui_popup_id HUD_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )
+		FRAME_CHOICE_BUTTON_VIS( 	29, "@MOD_ROUND_OPTIONS_CAPS", 		setDvar st_ui_popup_id ROUND_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )		
+		FRAME_CHOICE_BUTTON_VIS( 	30, "@MOD_BOX_OPTIONS_CAPS", 		setDvar st_ui_popup_id BOX_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )	
+		FRAME_CHOICE_BUTTON_VIS( 	31, "@MOD_PERK_OPTIONS_CAPS", 		setDvar st_ui_popup_id PERK_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )	
+		FRAME_CHOICE_BUTTON_VIS( 	32, "@MOD_POWERUP_OPTIONS_CAPS", 	setDvar st_ui_popup_id POWERUP_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )	
+		FRAME_CHOICE_BUTTON_VIS( 	33, "@MOD_WEAPON_OPTIONS_CAPS", 	setDvar st_ui_popup_id WEAPON_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )	
+		FRAME_CHOICE_BUTTON_VIS( 	34, "@MOD_MISC_OPTIONS_CAPS", 		setDvar st_ui_popup_id MISC_OPTIONS_POPUP_ID; open strat_tester_popup, 1 )	
+		FRAME_CHOICE_BUTTON_VIS( 	35, "@MOD_MAP_OPTIONS_CAPS", 		setDvar st_ui_popup_id MAP_OPTIONS_POPUP_ID; open strat_tester_popup, SHOW_MAP_OPTIONS )
 	}
 	
 #undef	CHOICE_TEXT_COLOR_NO_HL
@@ -176,11 +183,26 @@
 
 		POPUP_SETUP_VIS( -180, -120, 320, 260, strat_tester_popup, ;, ;, 0 0 0 0.85, 4.4, 1 )
 		POPUP_GLOW( 320, 260, POPUP_GLOW_WHITE, 1 )
+
+		////////////////////////
+		//   ZT HUD OPTIONS   //
+		////////////////////////
+
+		ST_POPUP_TITLE_VIS( "@MOD_HUD_OPTIONS_CAPS", when( POPUP_ID_MATCHES( ZT_HUD_OPTIONS_POPUP_ID ) ) )
+		CHOICE_DVARFLOATLIST_VIS( 1, "@MOD_TOTAL_TIMER_CAPS", st_zt_game_timer, {
+			"@MOD_ON_CAPS" 1
+			"@MOD_OFF_CAPS" 0
+		}, ;, when( POPUP_ID_MATCHES( ZT_HUD_OPTIONS_POPUP_ID ) ) )
+
+		CHOICE_DVARFLOATLIST_VIS( 2, "@MOD_ROUND_TIMER_CAPS", st_zt_round_timer, {
+			"@MOD_ON_CAPS" 1
+			"@MOD_OFF_CAPS" 0
+		}, ;, when( POPUP_ID_MATCHES( ZT_HUD_OPTIONS_POPUP_ID ) ) )
 		
 
-		/////////////////////
-		//   HUD OPTIONS   //
-		/////////////////////
+		////////////////////////
+		//   ZM HUD OPTIONS   //
+		////////////////////////
 
 		ST_POPUP_TITLE_VIS( "@MOD_HUD_OPTIONS_CAPS", when( POPUP_ID_MATCHES( HUD_OPTIONS_POPUP_ID ) ) )
 		CHOICE_DVARFLOATLIST_VIS( 1, "@MOD_TOTAL_TIMER_CAPS", st_game_timer, {
@@ -217,9 +239,9 @@
 		}, ;, when( POPUP_ID_MATCHES( HUD_OPTIONS_POPUP_ID ) ) )
 	
 
-		///////////////////////
-		//   ROUND OPTIONS   //
-		///////////////////////
+		//////////////////////////
+		//   ZM ROUND OPTIONS   //
+		//////////////////////////
 
 		ST_POPUP_TITLE_VIS( "@MOD_ROUND_OPTIONS_CAPS", when( POPUP_ID_MATCHES( ROUND_OPTIONS_POPUP_ID ) ) )
 		
@@ -249,9 +271,9 @@
 		}, ;, when( POPUP_ID_MATCHES( ROUND_OPTIONS_POPUP_ID ) ) )
 
 
-		/////////////////////
-		//   BOX OPTIONS   //
-		/////////////////////
+		////////////////////////
+		//   ZM BOX OPTIONS   //
+		////////////////////////
 
 		ST_POPUP_TITLE_VIS( "@MOD_BOX_OPTIONS_CAPS", when( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) )
 
@@ -359,9 +381,9 @@
 		}, ;, when( ( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) && dvarString( "mapname" ) == "zombie_cod5_prototype" ) )
 
 
-		//////////////////////
-		//   PERK OPTIONS   //
-		//////////////////////
+		/////////////////////////
+		//   ZM PERK OPTIONS   //
+		/////////////////////////
 
 		ST_POPUP_TITLE_VIS( "@MOD_PERK_OPTIONS_CAPS", when( POPUP_ID_MATCHES( PERK_OPTIONS_POPUP_ID ) ) )
 
@@ -411,9 +433,9 @@
 		}, ;, when( POPUP_ID_MATCHES( POWERUP_OPTIONS_POPUP_ID ) && dvarInt( st_disable_powerups ) == 0 ) )
 
 
-		////////////////////////
-		//   WEAPON OPTIONS   //
-		////////////////////////
+		///////////////////////////
+		//   ZM WEAPON OPTIONS   //
+		///////////////////////////
 
 		ST_POPUP_TITLE_VIS( "@MOD_WEAPON_OPTIONS_CAPS", when( POPUP_ID_MATCHES( WEAPON_OPTIONS_POPUP_ID ) ) )
 
@@ -467,9 +489,9 @@
 		}, ;, when( POPUP_ID_MATCHES( WEAPON_OPTIONS_POPUP_ID ) && dvarString( "mapname" ) == "zombie_coast" ) )
 
 
-		//////////////////////
-		//   MISC OPTIONS   //
-		//////////////////////
+		/////////////////////////
+		//   ZM MISC OPTIONS   //
+		/////////////////////////
 
 		ST_POPUP_TITLE_VIS( "@MOD_MISC_OPTIONS_CAPS", when( POPUP_ID_MATCHES( MISC_OPTIONS_POPUP_ID ) ) )
 
@@ -504,9 +526,9 @@
 		}, ;, when( POPUP_ID_MATCHES( MISC_OPTIONS_POPUP_ID ) ) )
 
 
-		//////////////////////////////
-		//   MAP SPECIFIC OPTIONS   //
-		//////////////////////////////
+		/////////////////////////////////
+		//   ZM MAP SPECIFIC OPTIONS   //
+		/////////////////////////////////
 
 		ST_POPUP_TITLE_VIS( "@MOD_MAP_OPTIONS_CAPS", when( POPUP_ID_MATCHES( MAP_OPTIONS_POPUP_ID ) ) )
 

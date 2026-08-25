@@ -22,7 +22,7 @@ zm_init()
 
 	level thread scripts\sp\zm\_st_zm_box::watch_for_new_box_location();
 	level thread zm_on_player_spawned();
-	level thread init_client_dvars();
+	level thread zm_init_client_dvars();
 }
 
 zm_init_hooks()
@@ -39,9 +39,6 @@ zm_init_hooks()
 	// various round options
 	replace_func_safe( "maps/_zombiemode", "round_think", scripts\sp\zm\hooks\_st_zombiemode::round_think_hook, -1 );
 	replace_func_safe( "maps/zombie_moon", "moon_round_think_func", scripts\sp\zm\hooks\_st_zombie_moon::moon_round_think_func_hook, -1 );
-	
-	// make window bleedouts count towards sph
-	replace_func_safe( "maps/_zombiemode", "round_spawn_failsafe", scripts\sp\zm\hooks\_st_zombiemode::round_spawn_failsafe_hook, -1 );
 	
 	// insta kill rounds
 	replace_func_safe( "maps/_zombiemode", "ai_calculate_health", scripts\sp\zm\hooks\_st_zombiemode::ai_calculate_health_hook, -1 );
@@ -147,7 +144,7 @@ zm_init_dvars()
 	init_dvar( "st_digger_t11", 							"0" );
 }
 
-init_client_dvars()
+zm_init_client_dvars()
 {
 	flag_wait( "all_players_connected" );
 

@@ -46,6 +46,20 @@ LANG_ENGLISH    "OFF"
 REFERENCE       UNCHANGED_CAPS
 LANG_ENGLISH    "UNCHANGED"
 
+//////////////////////////
+//   CAMPAIGN OPTIONS   //
+//////////////////////////
+
+REFERENCE       MISSION_OPTIONS_CAPS
+LANG_ENGLISH    "MISSION OPTIONS"
+
+/////////////////////
+//   DOA OPTIONS   //
+/////////////////////
+
+REFERENCE       EQUIPMENT_OPTIONS_CAPS
+LANG_ENGLISH    "EQUIPMENT OPTIONS"
+
 /////////////////////
 //   HUD OPTIONS   //
 /////////////////////

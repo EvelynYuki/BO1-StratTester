@@ -6,39 +6,39 @@
 		name "my_cool_menu_def"
 		rect x-pos y-pos width height x-alignment y-alignment
 		fullscreen 0|1
-		visible (boolean expression)
+		visible ( boolean expression )
 	}
 
 	within these menuDefs are itemDefs, these contain options and parameter specific to a hud element
 	itemDef {
 		name "my_cool_item_def"
 		rect x-pos y-pos width height x-alignment y-alignment
-		fullscreen (bool (expression))
-		visible (bool or boolean expression)
+		fullscreen ( bool ( expression ) )
+		visible ( bool or boolean expression )
 		forecolor r g b a ?
-		textscale (float)
-		textstyle (enum ?)
-		text font (enum ?)
-		textalign (enum ? )
-		background (texture name ?) 
-		exp (can be a variety of functions, multiple are allowed per itemDef)
-		visible (boolean)
+		textscale ( float )
+		textstyle ( enum ? )
+		text font ( enum ? )
+		textalign ( enum ? )
+		background ( texture name ? ) 
+		exp ( can be a variety of functions, multiple are allowed per itemDef )
+		visible ( boolean )
 	}
 
-	multiple exp's (expressions?) can belong to one itemDef, and typically have the following functions
-		W(float) - dynamically calculate width
-		H(float) - dynamically calculate height
-		X(float) - dynamically calculate X-pos
-		Y(float) - dynamically calculate y-pos
-		text(string) - dynamically alter text
+	multiple exp's ( expressions? ) can belong to one itemDef, and typically have the following functions
+		W( float ) - dynamically calculate width
+		H( float ) - dynamically calculate height
+		X( float ) - dynamically calculate X-pos
+		Y( float ) - dynamically calculate y-pos
+		text( string ) - dynamically alter text
 
 	some formatting functions:
-		locString() - Grab localized string from key (key MUST start with "<str_filename>_" 
-			where <str_filename> is the name of the .str file that holds the key/value pair)
-		toUpper() - Capitalize first letter of each word in a string
-		dvarString() - get dvar value as a string
-		dvarBool() - get dvar value as a bool
-		dvarInt() - get dvar value as an int
+		locString(  ) - Grab localized string from key ( key MUST start with "<str_filename>_" 
+			where <str_filename> is the name of the .str file that holds the key/value pair )
+		toUpper(  ) - Capitalize first letter of each word in a string
+		dvarString(  ) - get dvar value as a string
+		dvarBool(  ) - get dvar value as a bool
+		dvarInt(  ) - get dvar value as an int
 
 */
 
@@ -69,9 +69,9 @@
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_TOP_LEFT
-			exp 				text(locString("MOD_ZOMBIES_LEFT") + dvarString("st_hud_zombie_counter_value"))	
-			exp 				rect Y(dvarInt(st_hud_command_print_offset) * 50)
-			visible				when(dvarInt(st_hud_zombie_counter) > 0)
+			exp 				text( locString( "MOD_ZOMBIES_LEFT" ) + dvarString( "st_hud_zombie_counter_value" ) )	
+			exp 				rect Y( dvarInt( st_hud_command_print_offset ) * 50 )
+			visible				when( dvarInt( st_hud_zombie_counter ) > 0 && dvarInt( zombiemode ) > 0 )
 			decoration
 		}
 
@@ -85,9 +85,9 @@
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_TOP_LEFT
-			exp 				text(locString("MOD_ACTIVE_DOG_SPAWNS") + dvarString("st_hud_active_dog_spawns_value"))	
-			exp 				rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_zombie_counter) ) * HUD_OFFSET )
-			visible				when(dvarInt(st_hud_active_dog_spawns_counter_on) > 0)
+			exp 				text( locString( "MOD_ACTIVE_DOG_SPAWNS" ) + dvarString( "st_hud_active_dog_spawns_value" ) )	
+			exp 				rect Y( ( dvarInt( st_hud_command_print_offset ) * 50 ) + ( dvarInt( st_hud_zombie_counter ) ) * HUD_OFFSET )
+			visible				when( dvarInt( st_hud_active_dog_spawns_counter_on ) > 0 && dvarInt( zombiemode ) > 0 )
 			decoration
 		}
 
@@ -96,14 +96,14 @@
 			name				"sph_text"
 			type				ITEM_TYPE_TEXT
 			rect 				0 0 0 0		
-			exp					rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_zombie_counter) ) * HUD_OFFSET + (dvarInt(st_hud_active_dog_spawns_counter_on)) * HUD_OFFSET )
-			exp 				text(locString("MOD_SECONDS_PER_HORDE") + dvarString("st_hud_sph_value"))		//multiple exp's (expressions?) can be defined for different functions
+			exp					rect Y( ( dvarInt( st_hud_command_print_offset ) * 50 ) + ( dvarInt( st_hud_zombie_counter ) ) * HUD_OFFSET + ( dvarInt( st_hud_active_dog_spawns_counter_on ) ) * HUD_OFFSET )
+			exp 				text( locString( "MOD_SECONDS_PER_HORDE" ) + dvarString( "st_hud_sph_value" ) )		//multiple exp's ( expressions? ) can be defined for different functions
 			forecolor			1 1 1 1
 			textscale			TEXTSIZE_DEFAULT
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_TOP_LEFT
-			visible				when(dvarInt(st_hud_sph) > 0)
+			visible				when( dvarInt( st_hud_sph ) > 0 && dvarInt( zombiemode ) > 0 )
 			decoration
 		}
 
@@ -112,14 +112,14 @@
 			name				"kills_text"
 			type				ITEM_TYPE_TEXT
 			rect 				0 0 0 0		
-			exp					rect Y((dvarInt(st_hud_command_print_offset) * 50) + (dvarInt(st_hud_zombie_counter)) * HUD_OFFSET + (dvarInt(st_hud_active_dog_spawns_counter_on)) * HUD_OFFSET + (dvarInt(st_hud_sph)) * HUD_OFFSET )
-			exp 				text(locString("MOD_KILLS_PER_SHOT") + dvarString("st_hud_kills_per_shot"))		//multiple exp's (expressions?) can be defined for different functions
+			exp					rect Y( ( dvarInt( st_hud_command_print_offset ) * 50 ) + ( dvarInt( st_hud_zombie_counter ) ) * HUD_OFFSET + ( dvarInt( st_hud_active_dog_spawns_counter_on ) ) * HUD_OFFSET + ( dvarInt( st_hud_sph ) ) * HUD_OFFSET )
+			exp 				text( locString( "MOD_KILLS_PER_SHOT" ) + dvarString( "st_hud_kills_per_shot" ) )		//multiple exp's ( expressions? ) can be defined for different functions
 			forecolor			1 1 1 1
 			textscale			TEXTSIZE_DEFAULT
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_TOP_LEFT
-			visible				when(dvarInt(st_hud_kills_per_shot_on) > 0)
+			visible				when( dvarInt( st_hud_kills_per_shot_on ) > 0 && dvarInt( zombiemode ) > 0 )
 			decoration
 		}
 	}
@@ -128,7 +128,7 @@
 	{
 		name "sprintMeter"
 		fullScreen MENU_FALSE
-		visible when(dvarInt(st_hud_sprint_meter) > 0)
+		visible when( dvarInt( st_hud_sprint_meter ) > 0 && dvarInt( zombiemode ) > 0 )
 		rect 0 0 40 10 HORIZONTAL_ALIGN_CENTER VERTICAL_ALIGN_CENTER
 
 		itemDef 
@@ -142,9 +142,9 @@
 			backcolor 0.0 0.0 0.0 .8
 			ownerdraw CG_PLAYER_SPRINT_BACK
 			decoration
-			exp rect W(62 * (dvarInt("st_has_longersprint") + 1))
-			exp rect X(-62 * (dvarInt("st_has_longersprint") + 1) / 2)
-			exp rect Y(30 + ((dvarInt(st_hud_sprint_meter) - 1) * 135))
+			exp rect W( 62 * ( dvarInt( "st_has_longersprint" ) + 1 ) )
+			exp rect X( -62 * ( dvarInt( "st_has_longersprint" ) + 1 ) / 2 )
+			exp rect Y( 30 + ( ( dvarInt( st_hud_sprint_meter ) - 1 ) * 135 ) )
 		}
 
 		itemDef 
@@ -157,8 +157,8 @@
 			forecolor 0.6 0.6 0.6 .8
 			ownerdraw CG_PLAYER_SPRINT_METER
 			decoration
-			exp rect X(-60 * (dvarInt("st_has_longersprint") + 1) / 2)
-			exp rect Y(30 + ((dvarInt(st_hud_sprint_meter) - 1) * 135) + 1)
+			exp rect X( -60 * ( dvarInt( "st_has_longersprint" ) + 1 ) / 2 )
+			exp rect Y( 30 + ( ( dvarInt( st_hud_sprint_meter ) - 1 ) * 135 ) + 1 )
 		}
 	}
 
@@ -179,8 +179,8 @@
 			textscale 	TEXTSIZE_TITLE
 			textfont	UI_FONT_EXTRABIG
 			textalign	ITEM_ALIGN_TOP_RIGHT
-			exp			rect Y(2 + (dvarInt("cg_drawFPS") * 18) + (dvarInt("cg_drawFPS") * dvarInt("onlinegame") * 9) + dvarInt("cg_drawreset") * 35)
-			exp			text("Strat Tester " + dvarString("st_version"));
+			exp			rect Y( 2 + ( dvarInt( "cg_drawFPS" ) * 18 ) + ( dvarInt( "cg_drawFPS" ) * dvarInt( "onlinegame" ) * 9 ) + dvarInt( "cg_drawreset" ) * 35 )
+			exp			text( "Strat Tester " + dvarString( "st_version" ) );
 			visible		1	
 		}
 
@@ -189,14 +189,14 @@
 			name				"total_timer"
 			type				ITEM_TYPE_TEXT
 			rect 				0 0 0 0
-			exp					rect Y(2 + (dvarInt("cg_drawFPS") * 18) + (dvarInt("cg_drawFPS") * dvarInt("onlinegame") * 9) + dvarInt("cg_drawreset") * 35 + 25)
+			exp					rect Y( 2 + ( dvarInt( "cg_drawFPS" ) * 18 ) + ( dvarInt( "cg_drawFPS" ) * dvarInt( "onlinegame" ) * 9 ) + dvarInt( "cg_drawreset" ) * 35 + 25 )
 			forecolor			1 1 1 1
 			textscale			TEXTSIZE_DEFAULT
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_TOP_RIGHT
-			exp 				text(locString("MOD_TOTAL_TIME") + dvarString("st_hud_game_timer_value"))
-			visible				when(dvarInt(st_game_timer) > 0 )
+			exp 				text( locString( "MOD_TOTAL_TIME" ) + dvarString( "st_hud_game_timer_value" ) )
+			visible				when( dvarInt( st_game_timer ) > 0 || ( dvarInt( st_zt_game_timer ) > 0 && dvarInt( zombietron ) > 0 ) )
 			decoration
 		}
 
@@ -204,15 +204,15 @@
 		{
 			name		"round_timer"
 			rect 		0 0 0 0
-			exp			rect Y(2 + (dvarInt("cg_drawFPS") * 18) + (dvarInt("cg_drawFPS") * dvarInt("onlinegame") * 9) + (dvarInt("st_game_timer") * HUD_OFFSET) + 25 + dvarInt("cg_drawreset") * 35)
+			exp			rect Y( 2 + ( dvarInt( "cg_drawFPS" ) * 18 ) + ( dvarInt( "cg_drawFPS" ) * dvarInt( "onlinegame" ) * 9 ) + ( dvarInt( "st_game_timer" ) * HUD_OFFSET ) + 25 + dvarInt( "cg_drawreset" ) * 35 )
 			forecolor 	1 1 1 1
 			type 		ITEM_TYPE_TEXT
 			textstyle	ITEM_TEXTSTYLE_SHADOWED
 			textscale 	TEXTSIZE_DEFAULT
 			textfont	UI_FONT_NORMAL
 			textalign	ITEM_ALIGN_TOP_RIGHT
-			exp			text(locString("MOD_ROUND_TIME") + dvarString("st_hud_round_timer_value"))
-			visible 	when(dvarInt(st_round_timer) > 0)	
+			exp			text( locString( "MOD_ROUND_TIME" ) + dvarString( "st_hud_round_timer_value" ) )
+			visible 	when( dvarInt( st_round_timer ) > 0 || ( dvarInt( st_zt_round_timer ) > 0 && dvarInt( zombietron ) > 0 ) )	
 			decoration
 		}
 	}
@@ -222,20 +222,20 @@
 		name				"zone_name"
 		rect				0 0 0 0 HORIZONTAL_ALIGN_USER_LEFT VERTICAL_ALIGN_USER_BOTTOM
 		fullscreen			0
-		visible				when(dvarString("st_hud_zone_health_bar") =="zone" || dvarString("st_hud_zone_health_bar") == "both")
+		visible				when( ( dvarString( "st_hud_zone_health_bar" ) =="zone" || dvarString( "st_hud_zone_health_bar" ) == "both" ) && dvarInt( zombiemode ) > 0 )
 
 		itemDef
 		{
 			name				"zone_name_text"
 			type				ITEM_TYPE_TEXT
 			rect 				1.5 -112.5 0 0
-			exp					rect Y(-96.5 - ((dvarString("st_hud_zone_health_bar") == "both") * 12))
+			exp					rect Y( -96.5 - ( ( dvarString( "st_hud_zone_health_bar" ) == "both" ) * 12 ) )
 			forecolor			1 1 1 1
 			textscale			TEXTSIZE_DEFAULT
 			textstyle			ITEM_TEXTSTYLE_SHADOWED
 			textfont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_LEFT
-			exp					text(locString(toUpper(dvarString("st_hud_zone_name"))))
+			exp					text( locString( toUpper( dvarString( "st_hud_zone_name" ) ) ) )
 			visible				1
 			decoration
 
@@ -255,25 +255,25 @@
 
 	#define HEALTH_BAR_W	110
 	#define HEALTH_BAR_H	5
-	#define HEALTH_VALUE_X	(HEALTH_BAR_W + 5.5)
-	#define HEALTH_VALUE_Y	(HEALTH_Y + 10.2)
+	#define HEALTH_VALUE_X	( HEALTH_BAR_W + 5.5 )
+	#define HEALTH_VALUE_Y	( HEALTH_Y + 10.2 )
 	#define HEALTH_Y		-107
 	#define HEALTH_X		1.5
-	#define HEALTH_BOARDER	(HEALTH_X * 2)
+	#define HEALTH_BOARDER	( HEALTH_X * 2 )
 
 	menuDef
 	{
 		name				"health_bar"
 		rect				0 0 0 0 HORIZONTAL_ALIGN_USER_LEFT VERTICAL_ALIGN_USER_BOTTOM
 		fullscreen			0
-		visible				when(dvarString("st_hud_zone_health_bar") == "health" || dvarString("st_hud_zone_health_bar") == "both")
+		visible				when( ( dvarString( "st_hud_zone_health_bar" ) == "health" || dvarString( "st_hud_zone_health_bar" ) == "both" ) && dvarInt( zombietron ) > 0 )
 
 		itemDef
 		{
 			name				"health_bar_background_image"
 			type				ITEM_TYPE_IMAGE
 			style				WINDOW_STYLE_SHADER
-			rect				0 HEALTH_Y (HEALTH_BAR_W + HEALTH_BOARDER) (HEALTH_BAR_H + HEALTH_BOARDER)
+			rect				0 HEALTH_Y ( HEALTH_BAR_W + HEALTH_BOARDER ) ( HEALTH_BAR_H + HEALTH_BOARDER )
 			foreColor			0 0 0 0.35
 			background			"black"
 			visible				1
@@ -285,8 +285,8 @@
 			name				"health_bar_image"
 			type				ITEM_TYPE_IMAGE
 			style				WINDOW_STYLE_SHADER
-			rect				HEALTH_X (HEALTH_Y + HEALTH_X) HEALTH_BAR_W HEALTH_BAR_H
-			exp					rect W(dvarInt("st_hud_health_bar_width"))
+			rect				HEALTH_X ( HEALTH_Y + HEALTH_X ) HEALTH_BAR_W HEALTH_BAR_H
+			exp					rect W( dvarInt( "st_hud_health_bar_width" ) )
 			foreColor			1 1 1 0.85
 			background			"white"
 			visible				1
@@ -303,7 +303,7 @@
 			textStyle			ITEM_TEXTSTYLE_SHADOWED
 			textFont			UI_FONT_NORMAL
 			textalign			ITEM_ALIGN_LEFT
-			exp					text(dvarInt("st_hud_health_bar_value"))
+			exp					text( dvarInt( "st_hud_health_bar_value" ) )
 			visible				1
 			decoration
 		}
