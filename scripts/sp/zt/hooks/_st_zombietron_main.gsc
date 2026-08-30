@@ -63,13 +63,13 @@ begin_game_hook()
                 level thread [[ getFunction( "maps/_zombietron_pickups", "spawn_bonus_room" ) ]]();
             }
 
-            open_exits();
+            [[ getFunction( "maps/_zombietron_main", "open_exits" ) ]]();
             level.magical_exit_taken = false;
             level.magical_exit_armory = undefined;
-            update_next_arena();
+            [[ getFunction( "maps/_zombietron_main", "update_next_arena" ) ]]();
             [[ getFunction( "maps/_zombietron_pickups", "clear_all_pickups" ) ]]();
             [[ getFunction( "maps/_zombietron_pickups", "spawn_mines" ) ]]();
-            move_players_to_start();
+            [[ getFunction( "maps/_zombietron_main", "move_players_to_start" ) ]]();
             level notify( "change_music_state" );
             [[ getFunction( "maps/_zombietron_utility", "fade_in" ) ]]();
             continue;

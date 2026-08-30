@@ -22,6 +22,9 @@ zt_init_hooks()
 {
 	// give their lives and equipment
 	replace_func_safe( "maps/_zombietron_main", "player_reset_score", scripts\sp\zt\hooks\_st_zombietron_main::player_reset_score_hook, -1 );
+
+	// round value changes
+	replace_func_safe( "maps/_zombietron_main", "begin_game", scripts\sp\zt\hooks\_st_zombietron_main::begin_game_hook, -1 );
 }
 
 zt_init_dvars()
