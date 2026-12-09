@@ -161,9 +161,10 @@ Remove the "upgraded" for none papped version
 - `/give m14_upgraded_zm` Upgraded m14
 
 ## Compiling
-1. You'll want to fork and then clone the project, if you are on Windows you need some form of git client, such as GitHub Desktop. You can also clone with the `git clone https://github.com/<your-github-user>/T5-StratTester.git` command.
+1. You'll want to fork and then clone the project, if you are on Windows you need some form of git client, such as [GitHub Desktop](https://github.com/apps/desktop).
+    - You can also clone with the `git clone https://github.com/<your-github-user>/BO1-StratTester.git` command. If you do it this way, you'll also need to clone the submodules with the `git submodule update --init` command.
 1. Run `compile.py` and select your `Call of Duty Black Ops` path, then let it do it's thing. It will install [Zi0's fork of OpenAssetTools](https://github.com/Zi0MIX/OpenAssetTools) for menu pre-processing, as well as [gsc-tool](https://github.com/xensik/gsc-tool) for parsing purposes.
-1. The compiled mod files can be found at `mod/zone_out`
+1. The compiled mod files can be found in the `mod/zone_out` folder.
 
 ## Contributing
 Before reading this, it is recommended to read the [compiling section](#compiling) first.
