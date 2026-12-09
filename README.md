@@ -22,8 +22,10 @@ These are the following things that were changed from 2.4:
 - [ ] Change weapon presets menu to allow each player to select their own weapons, again similar to `Create a Class` from Multiplayer.
 
 ## Compiling
+You will need [Plutonium Oldstable](https://b2.wtf/tools/competitive-launcher) and [the game from Steam](https://store.steampowered.com/app/42700/Call_of_Duty_Black_Ops/) installed.
+
 1. You'll want to fork and then clone the project, if you are on Windows you need some form of git client, such as GitHub Desktop. You can also clone with the `git clone https://github.com/<your-github-user>/T5-StratTester.git` command.
-1. Run `compile.py` and let it do it's thing. It will install [Zi0's fork of OpenAssetTools](https://github.com/Zi0MIX/OpenAssetTools) for menu pre-processing, as well as [gsc-tool](https://github.com/xensik/gsc-tool) for parsing purposes.
+1. Run `compile.py` and give it your `Call of Duty Black Ops` path, then let it do it's thing. It will install [Zi0's fork of OpenAssetTools](https://github.com/Zi0MIX/OpenAssetTools) for menu pre-processing, as well as [gsc-tool](https://github.com/xensik/gsc-tool) for parsing purposes.
 1. The compiled mod will automatically get moved to `%LocalAppData%\Plutonium-oldstable\storage\t5\mods\Strat Tester` for convenience.
 
 ## Contributing
