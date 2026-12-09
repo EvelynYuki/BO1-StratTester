@@ -2,31 +2,31 @@
 >name,mod
 
 // MENUS
-menufile,ui_mp/leftside_options.inc
-menufile,ui/strat_tester_options.menu
-menufile,ui/hud_practice.menu
-menufile,ui/hud_zombie.menu
-menufile,ui/hud_zombie.txt
-menufile,ui/menus.txt
+menulist,ui_mp/leftside_options.inc
+menulist,ui/strat_tester_options.menu
+menulist,ui/hud_practice.menu
+menulist,ui/hud_zombie.menu
+menulist,ui/hud_zombie.txt
+menulist,ui/menus.txt
 
 // UNMODIFIED VANILLA MENUS - have to recompile these for the updated leftside_options
-menufile,ui/options_new_pc.menu
-menufile,ui/options_sound_pc.menu
-menufile,ui/options_graphics_defaults.menu
-menufile,ui_mp/options_voice.menu
+menulist,ui/options_new_pc.menu
+menulist,ui/options_sound_pc.menu
+menulist,ui/options_graphics_defaults.menu
+menulist,ui_mp/options_voice.menu
 
 // PLUTO MENUS - have to recompile these for the updated leftside_options as well
-menufile,ui/menus_plutonium.txt
-menufile,ui/menus_plutonium_ingame.txt
-menufile,ui/xboxlive.menu
-menufile,ui/main.menu
-menufile,ui/levels.menu
-menufile,ui/settings.menu
-menufile,ui/xboxlive_privatelobby.menu
-menufile,ui/options_game_pc.menu
-menufile,ui/options_graphics_pc.menu
-menufile,ui/options_look_pc.menu
-menufile,ui/options_gamepad_pc.menu
+menulist,ui/menus_plutonium.txt
+menulist,ui/menus_plutonium_ingame.txt
+menulist,ui/xboxlive.menu
+menulist,ui/main.menu
+menulist,ui/levels.menu
+menulist,ui/settings.menu
+menulist,ui/xboxlive_privatelobby.menu
+menulist,ui/options_game_pc.menu
+menulist,ui/options_graphics_pc.menu
+menulist,ui/options_look_pc.menu
+menulist,ui/options_gamepad_pc.menu
 
 // STRINGS
 localize,mod
