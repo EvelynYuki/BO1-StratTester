@@ -63,10 +63,10 @@ def move_to_pluto():
 def link_fastfile():
     oat_command = [
         f"{OAT_PATH}\\Linker.exe",
-        "--base-folder",            MOD_DIR,
-        "--add-asset-search-path",  MOD_DIR,
-        "--add-asset-search-path",  f"{CWD}\\stock-menus\\raw",
-        "--output-folder",          ZONE_OUT_DIR,
+        "--base-folder",                MOD_DIR,
+        "--add-source-search-path",     MOD_DIR,
+        "--add-asset-search-path",      f"{CWD}\\stock-menus\\raw",
+        "--output-folder",              ZONE_OUT_DIR,
         "mod"
     ]
     
