@@ -21,14 +21,12 @@ These are the following things that were changed from 2.4:
 - [ ] Change perk options to a menu similar to `Create a Class` from Multiplayer, allowing each player to have their own set of perks.
 - [ ] Change weapon presets menu to allow each player to select their own weapons, again similar to `Create a Class` from Multiplayer.
 
-## Building
-1. Install Mod Tools ([video guide](https://www.youtube.com/watch?v=PoeU7zFN2WM))
-1. You'll want to fork and then clone the project, if you are on Windows you need some form of git client, such as GitHub Desktop.
-    - You can also clone with `git clone https://github.com/<your-github-user>/T5-StratTester.git`
-    - You'll want to clone the project into your `mods` folder of your mod tools install for the compile script to work.
-1. Edit the mod to implement whatever features you desire using your favorite editor.
-1. Place [`gsc-tool.exe`](https://github.com/xensik/gsc-tool/releases/latest) in the root of the project, right next to the `mod.csv` file.
-1. Run `compile.py` as admin (or run VS Code as admin and run it from there), it needs elevated permissions due to how game_mod's launcher works.
-1. Compiled mod will automatically get moved to `%LocalAppData%\Plutonium-oldstable\storage\t5\mods\Strat Tester` for convenience.
+## Compiling
+1. You'll want to fork and then clone the project, if you are on Windows you need some form of git client, such as GitHub Desktop. You can also clone with the `git clone https://github.com/<your-github-user>/T5-StratTester.git` command.
+1. Run `compile.py` and let it do it's thing. It will install [Zi0's fork of OpenAssetTools](https://github.com/Zi0MIX/OpenAssetTools) for menu pre-processing, as well as [gsc-tool](https://github.com/xensik/gsc-tool) for parsing purposes.
+1. The compiled mod will automatically get moved to `%LocalAppData%\Plutonium-oldstable\storage\t5\mods\Strat Tester` for convenience.
 
-Something to note, when calling functions from vanilla scripts, use `getFunction` as it will allow the mod to work across each different mode.
+## Contributing
+Pull Requests are always welcome, however:
+- When calling functions from vanilla scripts, use `getFunction` as it will allow the mod to work across each different mode. You can see examples of how this is done can be found throughout the existing source code.
+- This is built with Plutonium only in mind, have a look at [their documentation](https://plutonium.pw/docs/) when working on the mod.
