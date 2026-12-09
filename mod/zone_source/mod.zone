@@ -1,3 +1,6 @@
+>game,T5
+>name,mod
+
 // MENUS
 menufile,ui_mp/leftside_options.inc
 menufile,ui/strat_tester_options.menu

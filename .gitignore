@@ -5,7 +5,7 @@
 *.log
 
 parsed/
-gsc-tool.exe
+tools/
 
 missingasset.csv
 weapons/sp/desktop.ini
