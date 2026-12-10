@@ -140,7 +140,7 @@ Where value specifies the number of a grenade. `1` for Monkeys, `2` for Gersh, `
 - `/setviewpos x y z` teleport to "x y z" coordinates
 
 ### List of Useful Binds
-Add to the strat tester config (%LocalAppData%\Plutonium-oldstable\storage\t5\players\mods\Strat Tester\config.cfg)
+Add to the strat tester config (`%LocalAppData%\Plutonium-oldstable\storage\t5\players\mods\Strat Tester\config.cfg`)
 
 - `bind F1 "god"` binds godmode to F1
 - `bind F2 "noclip"` binds noclip to F2
@@ -161,7 +161,8 @@ Remove the "upgraded" for none papped version
 ## Compiling
 1. You'll want to fork and then clone the project, if you are on Windows you need some form of git client, such as [GitHub Desktop](https://github.com/apps/desktop).
     - You can also clone with the `git clone https://github.com/<your-github-user>/BO1-StratTester.git` command. If you do it this way, you'll also need to clone the submodules with the `git submodule update --init` command.
-1. Run `compile.py` and select your `Call of Duty Black Ops` path, then let it do it's thing. It will install [Zi0's fork of OpenAssetTools](https://github.com/Zi0MIX/OpenAssetTools) for menu pre-processing, as well as [gsc-tool](https://github.com/xensik/gsc-tool) for parsing purposes.
+1. Run `compile.py` and select your `Call of Duty Black Ops` path, then let it do it's thing. It will install [Zi0's fork of OpenAssetTools](https://github.com/Zi0MIX/OpenAssetTools) for menu pre-processing and fastfile building.
+    - You will need Python 3.13 or later installed.
 1. The compiled mod files can be found in the `mod/zone_out` folder.
 
 ## Contributing
