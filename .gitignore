@@ -1,13 +1,15 @@
-*.files
 *.tmp
-*.iwd
-*.ff
 *.log
+*.ff
 
 config.json
 
-parsed/
+# plutonium fastfiles, needed to maintain menu compatibility
+!mod/zone/plutonium_ui.ff
+!mod/zone/plutonium_mp.ff
+
 tools/
+mod/zone_out/
 
 missingasset.csv
 weapons/sp/desktop.ini

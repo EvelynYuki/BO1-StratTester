@@ -1,6 +1,55 @@
 >game,T5
 >name,mod
 
+// GLOBAL SCRIPTS
+rawfile,scripts/sp/_st.csc
+rawfile,scripts/sp/_st.gsc
+rawfile,scripts/sp/_st_callbacks.gsc
+rawfile,scripts/sp/_st_dvars.gsc
+rawfile,scripts/sp/_st_hooks.gsc
+rawfile,scripts/sp/_st_utility.gsc
+
+// CAMPAIGN SCRIPTS
+rawfile,scripts/sp/sp/_st_sp.gsc
+
+// ZOMBIES SCRIPTS
+rawfile,scripts/sp/zm/_st_zm.gsc
+rawfile,scripts/sp/zm/_st_zm_blockers.gsc
+rawfile,scripts/sp/zm/_st_zm_box.gsc
+rawfile,scripts/sp/zm/_st_zm_excavators.gsc
+rawfile,scripts/sp/zm/_st_zm_hud.gsc
+rawfile,scripts/sp/zm/_st_zm_perks.gsc
+rawfile,scripts/sp/zm/_st_zm_power.gsc
+rawfile,scripts/sp/zm/_st_zm_utility.gsc
+rawfile,scripts/sp/zm/_st_zm_weapons.gsc
+rawfile,scripts/sp/zm/hooks/_st_zombiemode.gsc
+rawfile,scripts/sp/zm/hooks/_st_zombiemode_ai_astro.gsc
+rawfile,scripts/sp/zm/hooks/_st_zombiemode_ai_director.gsc
+rawfile,scripts/sp/zm/hooks/_st_zombiemode_powerups.gsc
+rawfile,scripts/sp/zm/hooks/_st_zombiemode_spawner.gsc
+rawfile,scripts/sp/zm/hooks/_st_zombiemode_weapons.gsc
+rawfile,scripts/sp/zm/hooks/_st_zombiemode_zone_manager.gsc
+rawfile,scripts/sp/zm/hooks/_st_zombie_coast.gsc
+rawfile,scripts/sp/zm/hooks/_st_zombie_cod5_factory_teleporter.gsc
+rawfile,scripts/sp/zm/hooks/_st_zombie_moon.gsc
+rawfile,scripts/sp/zm/hooks/_st_zombie_moon_digger.gsc
+rawfile,scripts/sp/zm/presets/_st_preset_zombie_coast.gsc
+rawfile,scripts/sp/zm/presets/_st_preset_zombie_cod5_asylum.gsc
+rawfile,scripts/sp/zm/presets/_st_preset_zombie_cod5_factory.gsc
+rawfile,scripts/sp/zm/presets/_st_preset_zombie_cod5_prototype.gsc
+rawfile,scripts/sp/zm/presets/_st_preset_zombie_cod5_sumpf.gsc
+rawfile,scripts/sp/zm/presets/_st_preset_zombie_cosmodrome.gsc
+rawfile,scripts/sp/zm/presets/_st_preset_zombie_moon.gsc
+rawfile,scripts/sp/zm/presets/_st_preset_zombie_pentagon.gsc
+rawfile,scripts/sp/zm/presets/_st_preset_zombie_temple.gsc
+rawfile,scripts/sp/zm/presets/_st_preset_zombie_theater.gsc
+
+// DOA SCRIPTS
+rawfile,scripts/sp/zt/_st_zt.gsc
+rawfile,scripts/sp/zt/_st_zt_hud.gsc
+rawfile,scripts/sp/zt/_st_zt_utility.gsc
+rawfile,scripts/sp/zt/hooks/_st_zombietron_main.gsc
+
 // MENUS
 menulist,ui_mp/leftside_options.inc
 menulist,ui/strat_tester_options.menu

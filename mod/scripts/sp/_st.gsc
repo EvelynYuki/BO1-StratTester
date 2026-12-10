@@ -10,15 +10,13 @@
 #include scripts\sp\zt\_st_zt;
 #include scripts\sp\sp\_st_sp;
 
-#define ST_VERSION "2.5"
-
 init()
 {
 	registerClientSys( "st_client_system" ); // used for the hud across all modes
 
 	// automatically enable cheats because its annoying to retype that every time
 	SetDvar( "sv_cheats",  "1" );
-	SetDvar( "st_version", ST_VERSION );
+	SetDvar( "st_version", "2.5" );
 	SetDvar( "cg_debuginfocorneroffset", "0 60" ); // make drawfps etc draw below the watermark
 
 	// init all dvars for every mode so we don't have to do it in the menu files later
