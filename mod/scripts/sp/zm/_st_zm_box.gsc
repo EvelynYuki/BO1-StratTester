@@ -3,7 +3,7 @@
 
 on_location_changed()
 {
-	if ( GetDvar( "st_" + level.script + "_boxlocation" ) == "" )
+	if ( GetDvar( "st_box_location" ) == "" )
 	{
 		return;
 	}
@@ -28,7 +28,7 @@ choose_next_chest_location()
 	{
 		printf( level.chests[i].script_noteworthy );
 
-		if ( level.chests[i].script_noteworthy == GetDvar( "st_" + level.script + "_boxlocation" ) )
+		if ( level.chests[i].script_noteworthy == GetDvar( "st_box_location" ) )
 		{
 			level.chest_index = i;
 			printf( "switching to ", i );
@@ -36,7 +36,7 @@ choose_next_chest_location()
 		}
 	}
 
-	SetDvar( "st_" + level.script + "_boxlocation", "" );
+	SetDvar( "st_box_location", "" );
 }
 
 hide_current_chest()
@@ -49,5 +49,5 @@ hide_current_chest()
 
 	self SetVisibleToAll();
 	self [[ getFunction( "maps/_zombiemode_weapons", "hide_chest" ) ]]();
-	self [[ getFunction( "maps/_zombiemode_weapons", "hide_rubble" ) ]]();
+	self [[ getFunction( "maps/_zombiemode_weapons", "show_rubble" ) ]]();
 }

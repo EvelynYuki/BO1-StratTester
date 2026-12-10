@@ -287,7 +287,7 @@
 			"@MENU_NO_CAPS" 0
 		}, ;, when( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) )
 
-		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_zombie_theater_boxlocation, {
+		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_box_location, {
 			"@MPUI_RANDOM_CAPS"; "random";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_THEATER_CREMATORIUM"; "crematorium_chest";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_THEATER_START"; "start_chest";
@@ -300,7 +300,7 @@
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_THEATER_FOYER"; "foyer_chest"
 		}, ;, when( ( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) && dvarString( "mapname" ) == "zombie_theater" ) )
 
-		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_zombie_pentagon_boxlocation, {
+		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_box_location, {
 			"@MPUI_RANDOM_CAPS"; "random";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_PENTAGON_START3"; "start_chest3";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_PENTAGON_START2"; "start_chest2";
@@ -309,7 +309,7 @@
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_PENTAGON_LEVEL1_CHEST2"; "level1_chest2"
 		}, ;, when( ( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) && dvarString( "mapname" ) == "zombie_pentagon" ) )
 
-		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_zombie_cosmodrome_boxlocation, {
+		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_box_location, {
 			"@MPUI_RANDOM_CAPS"; "random";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_COSMODROME_START"; "start_chest";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_COSMODROME_BASE_ENTRY"; "base_entry_chest";
@@ -321,7 +321,7 @@
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_COSMODROME_WAREHOUSE_CHEST"; "warehouse_lander_chest";
 		}, ;, when( ( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) && dvarString( "mapname" ) == "zombie_cosmodrome" ) )
 
-		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_zombie_coast_boxlocation, {
+		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_box_location, {
 			"@MPUI_RANDOM_CAPS"; "random";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_COAST_RESIDENCE"; "residence_chest";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_COAST_SHIPHOUSE"; "shiphouse_chest";
@@ -331,7 +331,7 @@
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_COAST_LIGHTHOUSE"; "lighthouse_chest"
 		}, ;, when( ( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) && dvarString( "mapname" ) == "zombie_coast" ) )
 
-		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_zombie_temple_boxlocation, {
+		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_box_location, {
 			"@MPUI_RANDOM_CAPS"; "random";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_TEMPLE_CAVES1"; "caves1_chest";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_TEMPLE_BRIDGE"; "bridge_chest";
@@ -339,7 +339,7 @@
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_TEMPLE_SPAWN"; "blender_chest"
 		}, ;, when( ( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) && dvarString( "mapname" ) == "zombie_temple" ) )
 
-		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_zombie_moon_boxlocation, {
+		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_box_location, {
 			"@MPUI_RANDOM_CAPS"; "random";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_MOON_START"; "start_chest";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_MOON_FOREST"; "forest_chest";
@@ -347,7 +347,7 @@
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_MOON_BRIDGE"; "bridge_chest"
 		}, ;, when( ( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) && dvarString( "mapname" ) == "zombie_moon" ) )
 
-		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_zombie_cod5_asylum_boxlocation, {
+		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_box_location, {
 			"@MPUI_RANDOM_CAPS"; "random";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_ASYLUM_START"; "start_chest";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_ASYLUM_BATHROOM"; "magic_box_bathroom";
@@ -356,7 +356,7 @@
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_ASYLUM_OPENED"; "opened_chest"
 		}, ;, when( ( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) && dvarString( "mapname" ) == "zombie_cod5_asylum" ) )
 
-		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_zombie_cod5_sumpf_boxlocation, {
+		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_box_location, {
 			"@MPUI_RANDOM_CAPS"; "random";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_SUMPF_START"; "start_chest";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_SUMPF_ATTIC"; "attic_chest";
@@ -366,7 +366,7 @@
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_SUMPF_NE"; "ne_chest"
 		}, ;, when( ( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) && dvarString( "mapname" ) == "zombie_cod5_sumpf" ) )
 		
-		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_zombie_cod5_factory_boxlocation, {
+		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_box_location, {
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_FACTORY_POWER"; "start_chest";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_FACTORY_HALLWAY"; "chest4";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_FACTORY_THOMPSON"; "chest5";
@@ -375,7 +375,7 @@
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_FACTORY_MP40"; "chest1"
 		}, ;, when( ( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) && dvarString( "mapname" ) == "zombie_cod5_factory" ) )
 
-		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_zombie_cod5_prototype_boxlocation, {
+		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_CURRENT_LOCATION_CAPS", st_box_location, {
 			"THOMPSON"; "2";
 			"@MOD_MAGICBOX_LOCATION_ZOMBIE_PROTOTYPE"; "3"
 		}, ;, when( ( POPUP_ID_MATCHES( BOX_OPTIONS_POPUP_ID ) ) && dvarString( "mapname" ) == "zombie_cod5_prototype" ) )

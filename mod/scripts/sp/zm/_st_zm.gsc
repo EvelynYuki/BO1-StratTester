@@ -80,6 +80,7 @@ zm_init_hooks()
 zm_init_dvars()
 {
 	level.game_started = 0;
+	SetDvar( "st_box_location", "" ); // reset here, that way its not trying to switch to a box from another map
 
 	// vanilla dvars
 	init_dvar( "magic_chest_movable", 						"1", 					::chest_movable_callback );
@@ -142,7 +143,7 @@ zm_init_dvars()
 	init_dvar( "st_digger_t6", 								"0" );
 	init_dvar( "st_digger_t11", 							"0" );
 
-	init_dvar( "st_" + level.script + "_boxlocation", 		"", 					scripts\sp\zm\_st_zm_box::on_location_changed );
+	init_dvar( "st_box_location", 							"", 					scripts\sp\zm\_st_zm_box::on_location_changed );
 }
 
 zm_init_client_dvars()
