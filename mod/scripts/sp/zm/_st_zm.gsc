@@ -20,7 +20,6 @@ zm_init()
 	scripts\sp\zm\_st_zm_blockers::init_excluded_blockers();
 	scripts\sp\zm\_st_zm_weapons::init_weapon_presets();
 
-	level thread scripts\sp\zm\_st_zm_box::watch_for_new_box_location();
 	level thread zm_on_player_spawned();
 	level thread zm_init_client_dvars();
 }
@@ -142,6 +141,8 @@ zm_init_dvars()
 	init_dvar( "st_digger_bio", 							"0" );
 	init_dvar( "st_digger_t6", 								"0" );
 	init_dvar( "st_digger_t11", 							"0" );
+
+	init_dvar( "st_" + level.script + "_boxlocation", 		"", 					scripts\sp\zm\_st_zm_box::on_location_changed );
 }
 
 zm_init_client_dvars()
