@@ -199,6 +199,35 @@
 			"@MOD_OFF_CAPS" 0
 		}, ;, when( POPUP_ID_MATCHES( ZT_HUD_OPTIONS_POPUP_ID ) ) )
 		
+		//////////////////////////
+		//   ZT ROUND OPTIONS   //
+		//////////////////////////
+
+		ST_POPUP_TITLE_VIS( "@MOD_ROUND_OPTIONS_CAPS", when( POPUP_ID_MATCHES( ZT_ROUND_OPTIONS_POPUP_ID ) ) )
+		
+#define BG_BACKCOLOR		0 0 0 0.1
+		FRAME_CHOICE_DVAREDIT_NUMERIC_VIS( 1, "@MOD_ROUND_NUMBER_CAPS", 		st_zt_round_number, 	5, ;, ( POPUP_ID_MATCHES( ZT_ROUND_OPTIONS_POPUP_ID ) ) )
+#define BG_BACKCOLOR		0 0 0 0.3 // restore the original
+
+		//////////////////////////////
+		//   ZT EQUIPMENT OPTIONS   //
+		//////////////////////////////
+
+		ST_POPUP_TITLE_VIS( "@MOD_EQUIPMENT_OPTIONS_CAPS", when( POPUP_ID_MATCHES( ZT_EQUIPMENT_OPTIONS_POPUP_ID ) ) )
+
+#define BG_BACKCOLOR		0 0 0 0.1
+		FRAME_CHOICE_DVAREDIT_NUMERIC_VIS( 1, "@MOD_EQUIPMENT_LIVES_CAPS", 		st_zt_lives, 	1, ;, ( POPUP_ID_MATCHES( ZT_EQUIPMENT_OPTIONS_POPUP_ID ) ) )
+		FRAME_CHOICE_DVAREDIT_NUMERIC_VIS( 2, "@MOD_EQUIPMENT_NUKES_CAPS", 		st_zt_nukes, 	1, ;, ( POPUP_ID_MATCHES( ZT_EQUIPMENT_OPTIONS_POPUP_ID ) ) )
+		FRAME_CHOICE_DVAREDIT_NUMERIC_VIS( 3, "@MOD_EQUIPMENT_BOOSTS_CAPS", 	st_zt_boosts, 	1, ;, ( POPUP_ID_MATCHES( ZT_EQUIPMENT_OPTIONS_POPUP_ID ) ) )
+#define BG_BACKCOLOR		0 0 0 0.3 // restore the original
+
+		CHOICE_DVARSTRINGLIST_VIS( 4, "@MOD_EQUIPMENT_FATE_CAPS", st_zt_fate, {
+			"@MOD_NONE_CAPS"; "none";
+			"@MOD_EQUIPMENT_FURIOUS_FEET_CAPS"; "furious_feet";
+			"@MOD_EQUIPMENT_FIREPOWER_CAPS"; "firepower";
+			"@MOD_EQUIPMENT_FORTUNE_CAPS"; "fortune";
+			"@MOD_EQUIPMENT_FRIENDSHIP_CAPS"; "friendship"
+		}, ;, when( POPUP_ID_MATCHES( ZT_EQUIPMENT_OPTIONS_POPUP_ID ) ) )
 
 		////////////////////////
 		//   ZM HUD OPTIONS   //

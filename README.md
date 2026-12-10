@@ -4,7 +4,7 @@
 - [x] Make any numeric option a numerical text input
 - [ ] Dead Ops Arcade support
     - [x] Equipment
-        - [x] Fate
+        - [ ] Fate (per player)
         - [x] Lives
         - [x] Nukes
         - [x] Boosts
