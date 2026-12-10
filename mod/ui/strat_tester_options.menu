@@ -266,7 +266,16 @@
 			"@MOD_HEALTH_BAR_ONLY_CAPS"; "health";
 			"@MOD_BOTH_CAPS"; "both"
 		}, ;, when( POPUP_ID_MATCHES( HUD_OPTIONS_POPUP_ID ) ) )
-	
+
+		CHOICE_DVARFLOATLIST_VIS( 7, "@MOD_KILLS_PER_SHOT_CAPS", st_hud_kills_per_shot_on, {
+			"@MOD_ON_CAPS"; "1";
+			"@MOD_OFF_CAPS"; "0"
+		}, ;, when( POPUP_ID_MATCHES( HUD_OPTIONS_POPUP_ID ) && ( dvarString( "mapname" ) == "zombie_cod5_factory" || dvarString( "mapname" ) == "zombie_moon" || dvarString( "mapname" ) == "zombie_cod5_prototype" || dvarString( "mapname" ) == "zombie_cod5_sumpf" || dvarString( "mapname" ) == "zombie_cosmodrome" || dvarString( "mapname" ) == "zombie_theater" ) ) )
+
+		CHOICE_DVARSTRINGLIST_VIS( 8, "@MOD_ACTIVE_DOG_SPAWNS_CAPS", st_hud_active_dog_spawns_on, {
+			"@MOD_ON_CAPS"; "1";
+			"@MOD_OFF_CAPS"; "0"
+		}, ;, when( dvarString( "mapname" ) == "zombie_cod5_factory" && POPUP_ID_MATCHES( HUD_OPTIONS_POPUP_ID ) ) )
 
 		//////////////////////////
 		//   ZM ROUND OPTIONS   //
@@ -561,11 +570,6 @@
 
 		ST_POPUP_TITLE_VIS( "@MOD_MAP_OPTIONS_CAPS", when( POPUP_ID_MATCHES( MAP_OPTIONS_POPUP_ID ) ) )
 
-		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_ACTIVE_DOG_SPAWNS_CAPS", st_hud_active_dog_spawns_on, {
-			"@MOD_ON_CAPS"; "1";
-			"@MOD_OFF_CAPS"; "0"
-		}, ;, when( dvarString( "mapname" ) == "zombie_cod5_factory" && POPUP_ID_MATCHES( MAP_OPTIONS_POPUP_ID ) ) )
-
 		CHOICE_DVARSTRINGLIST_VIS( 3, "@MOD_BIODOME_EXCAVATOR_CAPS", st_digger_bio, {
 			"@MOD_ENABLED_CAPS" 1
 			"@MOD_DISABLED_CAPS" 0
@@ -728,11 +732,6 @@
 			"@MOD_ENABLED_CAPS" 1
 			"@MOD_DISABLED_CAPS" 0
 		}, ;, when( dvarString( "mapname" ) == "zombie_temple" && POPUP_ID_MATCHES( MAP_OPTIONS_POPUP_ID ) ) )
-
-		CHOICE_DVARFLOATLIST_VIS( 2, "@MOD_KILLS_PER_SHOT_CAPS", st_hud_kills_per_shot_on, {
-			"@MOD_ENABLED_CAPS" 1
-			"@MOD_DISABLED_CAPS" 0
-		}, ;, when( POPUP_ID_MATCHES( MAP_OPTIONS_POPUP_ID ) && ( dvarString( "mapname" ) == "zombie_cod5_factory" || dvarString( "mapname" ) == "zombie_moon" || dvarString( "mapname" ) == "zombie_cod5_prototype" || dvarString( "mapname" ) == "zombie_cod5_sumpf" || dvarString( "mapname" ) == "zombie_cosmodrome" || dvarString( "mapname" ) == "zombie_theater" ) ) )
 
 		#undef CHOICE_TEXT_OFFSET_X
 		#define CHOICE_TEXT_OFFSET_X -58
