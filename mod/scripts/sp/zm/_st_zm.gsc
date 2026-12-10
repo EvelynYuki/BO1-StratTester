@@ -95,6 +95,7 @@ zm_init_dvars()
     init_dvar( "st_hud_kills_per_shot_on", 					"0" );
     init_dvar( "st_hud_zone_health_bar", 					"none" );
     init_dvar( "st_hud_sprint_meter", 						"0" );
+	init_dvar( "st_hud_active_dog_spawns_on", 				"0" );
 
 	// round options
 	init_dvar( "st_round_number", 							"100" ); 				// fast_restart required

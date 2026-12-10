@@ -54,7 +54,7 @@
 #define STATS_BASE_Y		( dvarInt( st_hud_command_print_offset ) * 50 )
 #define STATS_Y_ZOMBIES		STATS_BASE_Y
 #define STATS_Y_DOGS		( STATS_Y_ZOMBIES + ROW_HEIGHT_IF( st_hud_zombie_counter ) )
-#define STATS_Y_SPH			( STATS_Y_DOGS + ROW_HEIGHT_IF( st_hud_active_dog_spawns_counter_on ) )
+#define STATS_Y_SPH			( STATS_Y_DOGS + ROW_HEIGHT_IF( st_hud_active_dog_spawns_on ) )
 #define STATS_Y_KILLS		( STATS_Y_SPH + ROW_HEIGHT_IF( st_hud_sph ) )
 
 // ---------------------------------------------------------------------------
@@ -114,7 +114,7 @@
 			"active_dog_spawns_text",
 			STATS_Y_DOGS,
 			locString( "MOD_ACTIVE_DOG_SPAWNS" ) + dvarString( "st_hud_active_dog_spawns_value" ),
-			dvarInt( st_hud_active_dog_spawns_counter_on ) > 0 && ZM_ACTIVE,
+			dvarInt( st_hud_active_dog_spawns_on ) > 0 && ZM_ACTIVE && ( dvarString( "mapname" ) == "zombie_cod5_factory" ),
 			ITEM_ALIGN_TOP_LEFT )
 
 		HUD_TEXT_ITEM(
