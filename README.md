@@ -23,12 +23,12 @@ This is a mod for creating, testing, and learning new strategies in Call of Duty
 This mod is meant to be an all-encompassing mod, with loads of features and options to give yourself the loadout and map setup you need to practice your strategies.
 
 ## Installing
-For those who prefer a video guide, [click here](https://www.youtube.com/watch?v=rTJs7evNRXo&ab_channel=TTS4life)
+For those who prefer a video guide, [click here](https://www.youtube.com/watch?v=rTJs7evNRXo&ab_channel=TTS4life), just be sure to skip the game_mod part.
 
-1. Create a `mods` folder in the `%LocalAppData%\Plutonium-oldstable\storage\t5` folder.
+1. Create a `mods` folder in your Black Ops installation folder.
 1. Head to the [Releases](https://github.com/5and5/BO1-StratTester/releases) page and download the latest version's zip file.
 1. Drag the `Strat Tester` folder into your `mods` folder.
-1. Launch Black Ops 1 using Plutonium.
+1. Launch Black Ops using Plutonium.
 1. Select `MODS` on the TV, and click on `Strat Tester`. Launching through Steam does not give you the `MODS` option on the TV.
 1. Enjoy! Everytime you want to strat tester you will need to start from step 4. Installing new versions will have you start at step 2. 
 
@@ -183,6 +183,7 @@ Some important things to take into account when making changes:
 - 5and5 
 - lveez 
 - Zi0
+- EvelynYuki
 
 ### Others
 - Porterico - Initial mod for Five Windows being set
