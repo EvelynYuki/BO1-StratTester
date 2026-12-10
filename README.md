@@ -37,10 +37,9 @@ For those who prefer a video guide, [click here](https://www.youtube.com/watch?v
 
 ### General
 - 500,000 points on spawn
-- Remove Perk Limit
-- Perks reserved on down
+- Perks reserved on down, or not at all
 - Spawn in with some, all, or no perks
-- Remove out of playable area death barriers 
+- Remove out of playable area death barriers
 
 ### HUD
 - Total Timer
@@ -49,6 +48,7 @@ For those who prefer a video guide, [click here](https://www.youtube.com/watch?v
 - Seconds Per Horde (measured every second)
 - Health Bar
 - Current Zone
+- Active Dog Spawns
 - Sprint meter
     - Sprint meter colors can be customized using the following commands or through the config (if you use the console commands, they are automatically written to config)
         - `/cg_sprintMeterDisabledColor 0.8 0.1 0.1 0.2` - Color of the meter when you deplete your sprint and are recharging your sprint.
@@ -60,7 +60,6 @@ For those who prefer a video guide, [click here](https://www.youtube.com/watch?v
 ### Round Settings
 - Set various starting rounds of your liking.
 - Set a delay to navigate to where you need to start the round at game start
-    - You can set a custom delay by typing `/st_round_start_delay <number>`
 - Toggle the behavior of insta-kill rounds (either leave as is, or force enable / disable them for each round), useful for practicing round 163
 - Set the number of zombies per horde (useful for getting accurate SPH's on maps like COTD or Moon where there are only 23 normal zombies per horde due to a persistent boss holding the 24th slot).
 - Select the frequency of special rounds between every round, every 4 rounds every 5 rounds, or every 4/5 rounds (vanilla)
@@ -85,7 +84,6 @@ For those who prefer a video guide, [click here](https://www.youtube.com/watch?v
 - Enable / Disable fixed backwards speed
 - Enable / Disable infinite ammo
 - Give weapons needed to perform a high-round game (typically the wonder-weapon, tactical grenade, and other weapons typically used in a high round game).
-- Show average amount of zombies killed by each Wunderwaffe shot (Der Riese only)
 
 ### Weapon Options
 - Toggle if weapons are given on spawn
@@ -103,7 +101,7 @@ For those who prefer a video guide, [click here](https://www.youtube.com/watch?v
 - Disable George Romero
 - Disable nova crawlers on Kino, Moon & Five
 - Disable special zombies on Shang
-- Show kills per shot
+- Show average kills per shot
 
 ### Weapon presets
 Players (host only on coop games) can now select weapon preset. Weapon preset will set players current weapons. Changing preset mid-game will result in instant weapon change for all the players. Complete list of presets and what they do for each of the maps will be available soon!
