@@ -37,7 +37,11 @@ zt_init_dvars()
 	init_dvar( "st_zt_lives", 						"9" );
 	init_dvar( "st_zt_nukes", 						"9" );
 	init_dvar( "st_zt_boosts", 						"9" );
-	init_dvar( "st_zt_fate", 						"furious_feet" );
+
+	init_dvar( "st_zt_fate_0", 						"furious_feet" );
+	init_dvar( "st_zt_fate_1", 						"firepower" );
+	init_dvar( "st_zt_fate_2", 						"friendship" );
+	init_dvar( "st_zt_fate_3", 						"fortune" );
 }
 
 zt_on_player_spawned()

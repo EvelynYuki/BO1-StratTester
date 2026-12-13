@@ -5,7 +5,9 @@ give_equipment()
     self.bombs = GetDvarInt( "st_zt_nukes" );
     self.boosters = GetDvarInt( "st_zt_boosts" );
 
-    fate = GetDvar( "st_zt_fate" );
+    num = self GetEntityNumber();
+
+    fate = GetDvar( "st_zt_fate_" + num );
     if ( fate == "none" )
     {
         return;
