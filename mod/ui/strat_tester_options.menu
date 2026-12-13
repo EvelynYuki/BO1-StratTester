@@ -268,8 +268,8 @@
 		}, ;, when( POPUP_ID_MATCHES( HUD_OPTIONS_POPUP_ID ) ) )
 
 		CHOICE_DVARFLOATLIST_VIS( 7, "@MOD_KILLS_PER_SHOT_CAPS", st_hud_kills_per_shot_on, {
-			"@MOD_ON_CAPS"; "1";
-			"@MOD_OFF_CAPS"; "0"
+			"@MOD_ON_CAPS" 1
+			"@MOD_OFF_CAPS" 0
 		}, ;, when( POPUP_ID_MATCHES( HUD_OPTIONS_POPUP_ID ) && ( dvarString( "mapname" ) == "zombie_cod5_factory" || dvarString( "mapname" ) == "zombie_moon" || dvarString( "mapname" ) == "zombie_cod5_prototype" || dvarString( "mapname" ) == "zombie_cod5_sumpf" || dvarString( "mapname" ) == "zombie_cosmodrome" || dvarString( "mapname" ) == "zombie_theater" ) ) )
 
 		CHOICE_DVARSTRINGLIST_VIS( 8, "@MOD_ACTIVE_DOG_SPAWNS_CAPS", st_hud_active_dog_spawns_on, {
