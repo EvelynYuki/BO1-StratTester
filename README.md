@@ -11,7 +11,7 @@
     - [x] Round Options
         - [x] Round Number
         - [ ] Challenge Round (makes every round of the arena its appropriate challenge round)
-        - [ ] Spawn Poles
+        - [x] Spawn Poles
 - [ ] Campaign Support
     - [ ] Skipping to certain parts of the current mission
 - [ ] Change perk options to a menu similar to `Create a Class` from Multiplayer, allowing each player to have their own set of perks.

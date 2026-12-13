@@ -25,6 +25,9 @@ zt_init_hooks()
 
 	// round value changes
 	replace_func_safe( "maps/_zombietron_main", "begin_game", scripts\sp\zt\hooks\_st_zombietron_main::begin_game_hook, -1 );
+
+	// spawn poles option
+	replace_func_safe( "maps/_zombietron_pickups", "spawn_mines", scripts\sp\zt\hooks\_st_zombietron_pickups::spawn_mines_hook, -1 );
 }
 
 zt_init_dvars()

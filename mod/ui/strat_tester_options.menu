@@ -209,6 +209,11 @@
 		FRAME_CHOICE_DVAREDIT_NUMERIC_VIS( 1, "@MOD_ROUND_NUMBER_CAPS", 		st_zt_round_number, 	5, ;, ( POPUP_ID_MATCHES( ZT_ROUND_OPTIONS_POPUP_ID ) ) )
 #define BG_BACKCOLOR		0 0 0 0.3 // restore the original
 
+		CHOICE_DVARFLOATLIST_VIS( 2, "@MOD_SPAWN_POLES_CAPS", st_zt_spawn_poles, {
+			"@MOD_ON_CAPS" 1
+			"@MOD_OFF_CAPS" 0
+		}, ;, when( POPUP_ID_MATCHES( ZT_ROUND_OPTIONS_POPUP_ID ) ) )
+
 		//////////////////////////////
 		//   ZT EQUIPMENT OPTIONS   //
 		//////////////////////////////

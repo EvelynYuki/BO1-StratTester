@@ -49,6 +49,7 @@ rawfile,scripts/sp/zt/_st_zt.gsc
 rawfile,scripts/sp/zt/_st_zt_hud.gsc
 rawfile,scripts/sp/zt/_st_zt_utility.gsc
 rawfile,scripts/sp/zt/hooks/_st_zombietron_main.gsc
+rawfile,scripts/sp/zt/hooks/_st_zombietron_pickups.gsc
 
 // MENUS
 menulist,ui_mp/leftside_options.inc
