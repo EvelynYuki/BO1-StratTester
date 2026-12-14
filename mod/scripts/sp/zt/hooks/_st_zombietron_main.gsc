@@ -180,3 +180,29 @@ begin_game_hook()
         }
     }
 }
+
+make_exit_magical_hook( trigger )
+{
+    level endon( "exit_taken" );
+    trigger waittill( "trigger" );
+
+    if ( GetDvar( "st_zt_special_rounds" ) == "0" )
+    {
+        return;
+    }
+
+    level.lastmagical_exit_taken = level.round_number;
+    level.magical_exit_taken = true;
+    chance = level.zombie_vars["armory_chance"];
+
+    if ( level.round_number >= 20 && !IsDefined( level.lastmagical_armory ) )
+    {
+        chance = 100;
+    }
+
+    if ( level.round_number > 4 && RandomInt( 100 ) < chance )
+    {
+        level.magical_exit_armory = 1;
+        level.lastmagical_armory = level.round_number;
+    }
+}

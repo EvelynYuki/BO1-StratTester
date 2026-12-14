@@ -214,6 +214,11 @@
 			"@MOD_OFF_CAPS" 0
 		}, ;, when( POPUP_ID_MATCHES( ZT_ROUND_OPTIONS_POPUP_ID ) ) )
 
+		CHOICE_DVARFLOATLIST_VIS( 3, "@MOD_SPECIAL_ROUNDS_CAPS", st_zt_special_rounds, {
+			"@MOD_ON_CAPS" 1
+			"@MOD_OFF_CAPS" 0
+		}, ;, when( POPUP_ID_MATCHES( ZT_ROUND_OPTIONS_POPUP_ID ) ) )
+
 		//////////////////////////////
 		//   ZT EQUIPMENT OPTIONS   //
 		//////////////////////////////

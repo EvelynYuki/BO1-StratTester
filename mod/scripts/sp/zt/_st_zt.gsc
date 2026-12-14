@@ -28,13 +28,16 @@ zt_init_hooks()
 
 	// spawn poles option
 	replace_func_safe( "maps/_zombietron_pickups", "spawn_mines", scripts\sp\zt\hooks\_st_zombietron_pickups::spawn_mines_hook, -1 );
+
+	// special rounds option
+	replace_func_safe( "maps/_zombietron_main", "make_exit_magical", scripts\sp\zt\hooks\_st_zombietron_main::make_exit_magical_hook, -1 );
 }
 
 zt_init_dvars()
 {
 	init_dvar( "st_zt_round_number", 				"79" );
 	init_dvar( "st_zt_spawn_poles", 				"1" );
-	init_dvar( "st_zt_all_boss_rounds", 			"0" );
+	init_dvar( "st_zt_special_rounds", 				"0" );
 
 	// equipment
 	init_dvar( "st_zt_lives", 						"9" );

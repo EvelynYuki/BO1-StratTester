@@ -10,8 +10,12 @@
         - [x] Boosts
     - [x] Round Options
         - [x] Round Number
+            - [ ] Fix not starting boss rounds or changing the arena
+            - [ ] Fix appropriate bosses not spawning in with the zombies at higher rounds
         - [ ] Challenge Round (makes every round of the arena its appropriate challenge round)
         - [x] Spawn Poles
+        - [x] Disable Armory/Bonus rounds
+    - [ ] Make the options accessible in-game
 - [ ] Campaign Support
     - [ ] Skipping to certain parts of the current mission
 - [ ] Change perk options to a menu similar to `Create a Class` from Multiplayer, allowing each player to have their own set of perks.
