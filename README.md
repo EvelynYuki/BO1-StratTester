@@ -2,6 +2,7 @@
 - [x] Fix weapon preset issues (Gershes on Ascension, etc.)
 - [x] Reimplement Astronaut toggle so that it is more aligned with vanilla.
 - [x] Make any numeric option a numerical text input
+- [ ] Spawn Zone Visualizer, shows the active spawn locations based where everyone is standing
 - [ ] Dead Ops Arcade support
     - [x] Equipment
         - [x] Fate (per player)
